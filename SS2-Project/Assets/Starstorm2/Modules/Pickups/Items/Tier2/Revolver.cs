@@ -24,7 +24,7 @@ namespace SS2.Items
 
         [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Chance for the item to proc on crit. (1 = 1%)")]
         [FormatToken(token, 1)]
-        public static float procChance = 20f;
+        public static float procChance = 15f;
 
         [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Damage coefficient of each revolver shot. (1 = 1%)")]
         [FormatToken(token, FormatTokenAttribute.OperationTypeEnum.MultiplyByN, 100, 2)]
@@ -37,7 +37,7 @@ namespace SS2.Items
         private static R2API.ModdedProcType revolverProcType;
 
         private static GameObject revolverTurretPrefab;
-        private static Vector3 revolverSpawnOffset = new Vector3(-2.5f, 0.3f, 0f);
+        private static Vector3 revolverSpawnOffset = new Vector3(1f, 0.3f, 0f);
         public override void Initialize()
         {
             revolverProcType = R2API.ProcTypeAPI.ReserveProcType();
@@ -94,10 +94,15 @@ namespace SS2.Items
 
                         RevolverTurretController controller = GameObject.Instantiate(revolverTurretPrefab, attackerBody.corePosition + offset, rotation).GetComponent<RevolverTurretController>();
                         controller.owner = attackerBody.gameObject;
+                        if (victimBody)
+                        {
+                            controller.target = victimBody.gameObject;
+                        }
                         controller.damageValue = damageValue;
                         controller.procCoefficient = procCoefficient;
                         controller.procChainMask = procChainMask;
-                        controller.crit = true;
+                        controller.crit = damageInfo.crit;
+                        controller.GetComponent<TeamFilter>().teamIndex = attackerBody.teamComponent.teamIndex;
 
                         float luck = attackerBody.master ? attackerBody.master.luck : 0;
                         controller.shotCount = RollShotCount(luck, attackerBody.master);

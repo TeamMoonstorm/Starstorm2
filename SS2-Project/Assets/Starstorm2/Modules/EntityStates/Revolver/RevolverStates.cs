@@ -28,6 +28,7 @@ namespace EntityStates.Revolver
 
             Util.PlaySound(enterSoundString, gameObject);
             Util.PlaySound(startLoopSoundString, gameObject);
+            PlayAnimation("Base", "Reload");
 
             Transform fx = FindModelChild("ReloadFX");
             if (fx)
@@ -80,9 +81,11 @@ namespace EntityStates.Revolver
         private static float force = 150f;
         private static float bulletRadius = .1f;
         private static float bulletDistance = 999f;
-        private static float bulletTargetSpread = 5f;
+        private static float bulletTargetSpread = 0f;
         private static float bulletFreeSpread = 25f;
 
+        private static float randomTargetChance = 10f;
+        private static float randomTargetChancePerShot = 12.5f;
         private static float scanDistance = 128f;
         private static float scanAngle = 90f;
 
@@ -90,18 +93,21 @@ namespace EntityStates.Revolver
         public static GameObject tracerPrefab;
         public static GameObject hitEffectPrefab;
         public static GameObject muzzleFlashPrefab;
-        private static string fireSoundString = "Play_bandit2_R_fire"; // NEEWD REVOLVER SOUND D
-        private static float soundPitchFuck = 1.8f;
+        private static string fireSoundString = "Play_item_revolver_fire";
+        private static float soundPitchFuck = 1.0f;
         private static string muzzleString = "Muzzle";
 
+        public int shotsFired;
         public int shotsRemaining;
 
         private GameObject attacker;
+        private GameObject victim;
         private float damageValue;
         private float procCoefficient;
         private bool crit;
         private ProcChainMask procChainMask;
         private HurtBox target;
+        private TeamFilter teamFilter;
         public override void OnSerialize(NetworkWriter writer)
         {
             writer.Write(HurtBoxReference.FromHurtBox(target));
@@ -113,6 +119,8 @@ namespace EntityStates.Revolver
         public override void OnEnter()
         {
             base.OnEnter();
+
+            teamFilter = GetComponent<TeamFilter>();
 
             Transform mesh = FindModelChild("Mesh");
             if (mesh)
@@ -129,6 +137,7 @@ namespace EntityStates.Revolver
             {
                 var controller = GetComponent<RevolverTurretController>();
                 attacker = controller.owner;
+                victim = controller.target;
                 damageValue = controller.damageValue;
                 procCoefficient = controller.procCoefficient;
                 procChainMask = controller.procChainMask;
@@ -148,7 +157,7 @@ namespace EntityStates.Revolver
             {
                 if (shotsRemaining > 0)
                 {
-                    outer.SetNextState(new FireTurret { shotsRemaining = shotsRemaining - 1 });
+                    outer.SetNextState(new FireTurret { shotsRemaining = shotsRemaining - 1, shotsFired = shotsFired + 1 });
                 }
                 else
                 {
@@ -165,27 +174,49 @@ namespace EntityStates.Revolver
 
         private HurtBox SearchForTarget()
         {
-            TeamMask filter = TeamMask.allButNeutral;
-            filter.RemoveTeam(TeamComponent.GetObjectTeam(attacker));
-            BullseyeSearch search = new BullseyeSearch
-            {
-                teamMaskFilter = filter,
-                filterByLoS = true,
-                searchOrigin = transform.position,
-                searchDirection = transform.forward,
-                sortMode = BullseyeSearch.SortMode.DistanceAndAngle,
-                maxDistanceFilter = scanDistance,
-                maxAngleFilter = scanAngle,
-            };
-            search.RefreshCandidates();
-            search.FilterOutGameObject(base.gameObject);
+            // first shot always on initial target, then roll for random targets
+            bool pickRandomTarget = shotsFired > 0 && Util.CheckRoll(randomTargetChance + shotsFired * randomTargetChancePerShot);
+            HurtBox target = null;
 
-            List<HurtBox> targets = new List<HurtBox>();
-            search.GetResults(targets);
-
-            if (targets.Count > 0)
+            if (pickRandomTarget)
             {
-                return targets[UnityEngine.Random.Range(0, targets.Count)];
+                TeamMask filter = TeamMask.allButNeutral;
+                filter.RemoveTeam(teamFilter.teamIndex);
+                Vector3 origin = transform.position;
+                Vector3 direction = transform.forward;
+                if (attacker && attacker.TryGetComponent(out CharacterBody attackerBody))
+                {
+                    origin = attackerBody.aimOrigin;
+                    direction = attackerBody.inputBank.aimDirection;
+                }
+                BullseyeSearch search = new BullseyeSearch
+                {
+                    teamMaskFilter = filter,
+                    filterByLoS = true,
+                    searchOrigin = origin,
+                    searchDirection = direction,
+                    sortMode = BullseyeSearch.SortMode.DistanceAndAngle,
+                    maxDistanceFilter = scanDistance,
+                    maxAngleFilter = scanAngle,
+                };
+                search.RefreshCandidates();
+                search.FilterOutGameObject(base.gameObject);
+
+                List<HurtBox> targets = new List<HurtBox>();
+                search.GetResults(targets);
+
+                if (targets.Count > 0)
+                {
+                    target = targets[UnityEngine.Random.Range(0, targets.Count)];
+                }
+            }
+
+            if (!target && victim && victim.TryGetComponent(out CharacterBody body))
+            {
+                if (body.hurtBoxGroup && body.hurtBoxGroup.hurtBoxes.Length > 0)
+                {
+                    return body.hurtBoxGroup.hurtBoxes[UnityEngine.Random.Range(0, body.hurtBoxGroup.hurtBoxes.Length)];
+                }
             }
             return null;
         }
@@ -261,11 +292,13 @@ namespace EntityStates.Revolver
 
     public class FadeOut : BaseState
     {
-        public static float duration = 0.67f;
+        public static float duration = 1f;
 
-        private static float printTime = 0.67f;
-        private static float printStartHeight = -0.5f;
-        private static float printMaxHeight = -2.1f;
+        private static float printTime = 1.1f;
+        private static float printStartHeight = 5f;
+        private static float printMaxHeight = -14f;
+        private static float printStartBias = 0f;
+        private static float printMaxBias = 0f;
 
         private static float zuh = 0.7f;
         public override void OnEnter()
@@ -282,9 +315,11 @@ namespace EntityStates.Revolver
                     printController.printTime = printTime;
                     printController.startingPrintHeight = printStartHeight;
                     printController.maxPrintHeight = printMaxHeight;
+                    printController.startingPrintBias = printStartBias;
+                    printController.maxPrintBias = printMaxBias;
                     printController.enabled = true;
                 }
-                var animateShaderAlpha = modelTransform.GetComponent<AnimateShaderAlpha>();
+                var animateShaderAlpha = modelTransform.GetComponentInChildren<AnimateShaderAlpha>();
                 if (animateShaderAlpha)
                 {
                     animateShaderAlpha.timeMax = printTime * zuh;
@@ -298,6 +333,11 @@ namespace EntityStates.Revolver
 
             if (NetworkServer.active && fixedAge >= duration)
             {
+                Transform modelTransform = base.GetModelTransform();
+                if (modelTransform)
+                {
+                    Destroy(modelTransform.gameObject);
+                }
                 Destroy(base.gameObject);
             }
         }

@@ -1002,6 +1002,20 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_item_revolver_fire" ID="{D6AC1947-041B-4DA4-92A8-622EF693D038}">
+							<ChildrenList>
+								<Action Name="" ID="{DE2F340B-FF6A-4DB1-ABA6-98F47BF74A4B}" ShortID="87840308">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="revolver_fire" ID="{D3F88139-37FE-4579-A6B5-0B4E90728832}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Event Name="VoidAmbient" ID="{096E8867-684C-49FD-9847-D8B99D9E53EC}">

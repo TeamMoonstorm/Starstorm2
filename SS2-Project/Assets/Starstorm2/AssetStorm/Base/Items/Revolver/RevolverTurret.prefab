@@ -62,8 +62,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 1af2b62b96af97145b617e8f2c8f7906, type: 2}
+  - {fileID: 2100000, guid: 830c7bf8343ab6d4690b0c13f4094aae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 4903087856328666660}
   - component: {fileID: 4903087856328666661}
   - component: {fileID: 5489415819217553909}
+  - component: {fileID: 3744736446564818834}
   m_Layer: 0
   m_Name: RevolverTurret
   m_TagString: Untagged
@@ -330,6 +331,20 @@ MonoBehaviour:
   singletonArrayIndex: -1
   serverPosition: {x: 0, y: 0, z: 0}
   serverRotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3744736446564818834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4903087856328666662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1895344032, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultTeam: -1
+  maintainDefault: 0
 --- !u!1 &5326511790202058138
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,17 +391,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 7d689867906bb2a43800e4dd48ae4975,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.64
+      value: 0.79999995
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7d689867906bb2a43800e4dd48ae4975,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.64
+      value: 0.79999995
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7d689867906bb2a43800e4dd48ae4975,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.64
+      value: 0.79999995
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7d689867906bb2a43800e4dd48ae4975,
         type: 3}
@@ -508,25 +523,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6392921802965651167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5245055005472510082}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -226763392, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  transformPairs:
-  - name: Muzzle
-    transform: {fileID: 1371680809796709413}
-  - name: Mesh
-    transform: {fileID: 8300969109103360811}
-  - name: ReloadFX
-    transform: {fileID: 7114149073868933708}
 --- !u!114 &2912670057689761581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,18 +542,18 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0
@@ -570,13 +566,32 @@ MonoBehaviour:
   materialPrintCutoffPostSkinApplying: 1
   startingPrintHeight: -100
   maxPrintHeight: -100
-  startingPrintBias: 3.33
-  maxPrintBias: 0.9
+  startingPrintBias: 0
+  maxPrintBias: 0
   animateFlowmapPower: 0
   startingFlowmapPower: 0
   maxFlowmapPower: 0
   onlyDisablePrintingWhenFinished: 0
   ignoreMaterialsWithPrintControllers: 0
+--- !u!114 &6392921802965651167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5245055005472510082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -226763392, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transformPairs:
+  - name: Muzzle
+    transform: {fileID: 1371680809796709413}
+  - name: Mesh
+    transform: {fileID: 8300969109103360811}
+  - name: ReloadFX
+    transform: {fileID: 7114149073868933708}
 --- !u!114 &7521376998504132310
 MonoBehaviour:
   m_ObjectHideFlags: 0

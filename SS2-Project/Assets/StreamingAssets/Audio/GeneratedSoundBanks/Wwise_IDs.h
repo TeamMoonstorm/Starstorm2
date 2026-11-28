@@ -43,17 +43,6 @@ namespace AK
         static const AkUniqueID ETHEREALPILLARSPAWN = 2943830540U;
         static const AkUniqueID ETHEREALPILLARSPAWN2 = 1154060502U;
         static const AkUniqueID ETHEREALSPAWN = 4032524928U;
-        static const AkUniqueID EXECUTIONERAIMSECONDARY = 2441657915U;
-        static const AkUniqueID EXECUTIONEREXITSECONDARY = 1442912802U;
-        static const AkUniqueID EXECUTIONERGAINCHARGE = 566193013U;
-        static const AkUniqueID EXECUTIONERMAXCHARGE = 1925425774U;
-        static const AkUniqueID EXECUTIONERPRIMARY = 953642894U;
-        static const AkUniqueID EXECUTIONERPRIMARYCRIT = 429550690U;
-        static const AkUniqueID EXECUTIONERSECONDARY = 2401513682U;
-        static const AkUniqueID EXECUTIONERSPECIALCAST = 1499433712U;
-        static const AkUniqueID EXECUTIONERSPECIALIMPACT = 2308605527U;
-        static const AkUniqueID EXECUTIONERSUPERCHARGE = 3396808549U;
-        static const AkUniqueID EXECUTIONERUTILITY = 2830854628U;
         static const AkUniqueID FOLLOWERCAST = 3057152170U;
         static const AkUniqueID FOLLOWERDEATH = 2120771151U;
         static const AkUniqueID FOLLOWERIDLESTART = 2970410379U;
@@ -103,6 +92,7 @@ namespace AK
         static const AkUniqueID PLAY_CHIRRSPITBOMBLOOP = 2747610824U;
         static const AkUniqueID PLAY_ETHEREAL_FIREPILLAR_LOOP = 1371804952U;
         static const AkUniqueID PLAY_ITEM_PROC_ARMEDBACKPACK = 1624772560U;
+        static const AkUniqueID PLAY_ITEM_REVOLVER_FIRE = 3281564634U;
         static const AkUniqueID PLAY_ITEM_USE_MAGNET_DIG = 4233032477U;
         static const AkUniqueID PLAY_NEMMERC_CLONE_SPAWN = 3212416563U;
         static const AkUniqueID PLAY_NEMMERC_DASH = 280596056U;
@@ -149,9 +139,6 @@ namespace AK
         static const AkUniqueID SWIFTSKATEBOARD = 961366952U;
         static const AkUniqueID UNIVERSALCHARGER = 1435965638U;
         static const AkUniqueID VOIDAMBIENT = 2533932213U;
-        static const AkUniqueID WASTELANDERPRIMARY = 2333188815U;
-        static const AkUniqueID WASTELANDERPRIMARYCRIT = 1319272055U;
-        static const AkUniqueID WASTELANDERSECONDARY = 342360847U;
         static const AkUniqueID WAYFARERATTACK = 2495495812U;
         static const AkUniqueID WAYFARERBIGLAMPDEATH = 1568555694U;
         static const AkUniqueID WAYFARERDEATH = 2635526886U;
