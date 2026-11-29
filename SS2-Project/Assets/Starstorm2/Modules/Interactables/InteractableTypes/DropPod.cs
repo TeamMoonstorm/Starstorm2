@@ -47,15 +47,19 @@ namespace SS2.Interactables
 
             IL.RoR2.SceneDirector.PopulateScene += SceneDirector_PopulateScene;
             SceneDirector.onGenerateInteractableCardSelection += SceneDirector_onGenerateInteractableCardSelection;
+
+            #if DEBUG
+            debug = true;
+            #endif
         }
 
-
+        private static bool debug = false;
         private static int debugSpawnsConsumed = 0;
 
         public static bool higherStage1Weight = true;
-        private static int stage1Weight = 50; // idk why it has to be like 3x more than chests but its the only way they spawn semi-consistently
+        private static int stage1Weight = 80; // idk why it has to be like 3x more than chests but its the only way they spawn semi-consistently
         private static int stage1MaxSpawns = 3;
-        private static int standardWeight = 4;
+        private static int standardWeight = 12; // this is like 3x the weight of equipment barrels but they dont spawn nearly as often ??
         private static int standardMaxSpawns = -1;
         // spawn more early, spawn less later
         // the dccs arg is a duplicate that gets deleted after, so we can modify it safely.
@@ -126,11 +130,11 @@ namespace SS2.Interactables
 
                     if (spawnCard.prefab == interactablePrefab)
                     {
-                        SS2Log.Info("Placing DropPod!");
+                        if (debug) SS2Log.Info("Placing DropPod!");
                         bool foundSpawnPoint = TryGetDropPodSpawnPoint(sceneDirector, out Vector3 spawnPosition, out Quaternion spawnRotation);
                         if (foundSpawnPoint)
                         {
-                            SS2Log.Info("Found SpawnPoint at " + spawnPosition);
+                            if (debug) SS2Log.Info("Found SpawnPoint at " + spawnPosition);
                             directorPlacementRule.placementMode = DirectorPlacementRule.PlacementMode.Direct;
                             directorPlacementRule.position = spawnPosition;
                             directorPlacementRule.rotation = spawnRotation;
@@ -169,7 +173,7 @@ namespace SS2.Interactables
                     if (otherSpawnPoint && otherSpawnPoint != spawnPoint && (otherSpawnPoint.transform.position - position).sqrMagnitude < spawnPointConsumeRadiusSqr)
                     {
                         debugSpawnsConsumed++;
-                        SS2Log.Debug($"DropPod consumed spawnpoint {i} @ {otherSpawnPoint.transform.position} \nTotal spawns consumed: {debugSpawnsConsumed}/{list.Count} ");
+                        if (debug) SS2Log.Debug($"DropPod consumed spawnpoint {i} @ {otherSpawnPoint.transform.position} \nTotal spawns consumed: {debugSpawnsConsumed}/{list.Count} ");
                         
                         otherSpawnPoint.consumed = true;
                     }
@@ -241,7 +245,8 @@ namespace SS2.Interactables
             Transform dropTransform = GameObject.Instantiate(exitTransform.gameObject).transform;
             dropTransform.gameObject.name = "DropPosition";
             dropTransform.parent = exitTransform.parent;
-            dropTransform.localPosition = new Vector3(0, -2.33f, -0.75f);
+            dropTransform.localPosition = new Vector3(0, -2.33f, 0.7f);
+            dropTransform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             dropPodController.itemDropTransform = dropTransform;
 
             dropPodController.itemDropTable = SS2Assets.LoadAsset<BasicPickupDropTable>("dtDropPod", SS2Bundle.Interactables);

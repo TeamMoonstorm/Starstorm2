@@ -5,10 +5,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using static SS2.Components.DropPodController;
+
 namespace SS2.Components
 {
     public sealed class DropPodController : NetworkBehaviour, IInteractable, IDisplayNameProvider
     {
+        private static bool debug = false;
         public enum RewardType : int
         {
             Item = 1,
@@ -37,6 +40,7 @@ namespace SS2.Components
 
         // single monster values
         public int monsterCredit = 12;
+        public float monsterEliteBias = 6.7f;
         public int monsterGoldReward = 25;
         public float monsterExpRewardCoefficient = 0.2f;
         public float monsterSpawnUpVelocity = 7f;
@@ -44,13 +48,14 @@ namespace SS2.Components
 
         // swarm values
         public int swarmMinSpawnCount = 3;
-        public int swarmMaxSpawnCount = 8;
+        public int swarmMaxSpawnCount = 7;
         public int swarmTotalGoldReward = 40;
         public float swarmExpRewardCoefficient = 0.1f;
         public float swarmSpawnUpVelocity = 12f;
         public float swarmSpawnForwardVelocity = 15f;
         public float swarmSpawnSpreadAngle = 100f;
         public float swarmSpawnVelocityVariance = 0.67f;
+        public float swarmEliteBias = 4f;
 
         private Xoroshiro128Plus rng;
 
@@ -71,6 +76,9 @@ namespace SS2.Components
 
         private void Start()
         {
+#if DEBUG
+            debug = true;
+#endif
             if (Run.instance)
             {
                 rng = new Xoroshiro128Plus(Run.instance.stageRng.nextUint);
@@ -164,6 +172,9 @@ namespace SS2.Components
         public void SpawnItem(Transform exitSpot)
         {
             PickupIndex pickupReward = itemDropTable.GeneratePickup(this.rng).pickupIndex;
+
+            if (debug) SS2Log.Info("DropPod SpawnItem: " + PickupCatalog.GetPickupDef(pickupReward).internalName);
+
             if (pickupReward.isValid)
             {
                 PickupDropletController.CreatePickupDroplet(pickupReward, exitSpot.position, Vector3.up * itemDropUpwardVelocity + exitSpot.transform.forward * itemDropForwardVelocity);
@@ -184,11 +195,14 @@ namespace SS2.Components
 
             DirectorCard dCard = directorCards.Evaluate(rng.nextNormalizedFloat);
 
+            if (debug) SS2Log.Info("DropPod SpawnEnemy: " + dCard?.spawnCard.name);
+
             if (dCard != null)
             {
-                int scaledMonsterCredit = (int)(monsterCredit * Run.instance.compensatedDifficultyCoefficient) / 3;
+                int scaledMonsterCredit = (int)(monsterCredit * Run.instance.compensatedDifficultyCoefficient * monsterEliteBias);
                 int extraCredit = scaledMonsterCredit - dCard.cost;
                 EliteDef eliteDef = SelectEliteDef(ref extraCredit, dCard);
+                if (debug) SS2Log.Info("DropPod SpawnEnemy Elite: " + eliteDef?.name);
 
                 DirectorSpawnRequest spawnRequest = new DirectorSpawnRequest(dCard.spawnCard, new DirectorPlacementRule
                 {
@@ -200,6 +214,11 @@ namespace SS2.Components
                 spawnRequest.teamIndexOverride = TeamIndex.Monster;
                 spawnRequest.onSpawnedServer = (Action<SpawnCard.SpawnResult>)Delegate.Combine(spawnRequest.onSpawnedServer, (Action<SpawnCard.SpawnResult>)delegate (SpawnCard.SpawnResult spawnResult)
                 {
+                    if (!spawnResult.spawnedInstance)
+                    {
+                        SS2Log.Error("DropPod spawn failed!");
+                        return;
+                    }
                     var body = spawnResult.spawnedInstance.GetComponent<CharacterMaster>().GetBody();
                     if (body)
                     {
@@ -207,6 +226,12 @@ namespace SS2.Components
                         {
                             body.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
                             body.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
+                            EquipmentIndex equipmentIndex = eliteDef?.eliteEquipmentDef?.equipmentIndex ?? EquipmentIndex.None;
+                            if (equipmentIndex != EquipmentIndex.None)
+                            {
+                                EquipmentLocation location = body.inventory.activeEquipmentLocation;
+                                body.inventory.SetEquipmentIndex(equipmentIndex, in location);
+                            }
                         }
 
                         var rewards = body.GetComponent<DeathRewards>();
@@ -263,19 +288,24 @@ namespace SS2.Components
             }
 
             DirectorCard dCard = directorCards.Evaluate(rng.nextNormalizedFloat);
+            if (debug) SS2Log.Info("DropPod SpawnSwarm: " + dCard?.spawnCard.name);
+
 
             if (dCard != null)
             {
                 int scaledMonsterCredit = (int)(monsterCredit * Run.instance.compensatedDifficultyCoefficient);
                 int minSpawns = swarmMinSpawnCount;
                 int maxSpawns = Mathf.Min(swarmMaxSpawnCount, (int)((float)scaledMonsterCredit / (float)dCard.cost)); // smaller swarms early on, capped at swarmMaxSpawnCount later on
+                maxSpawns = Mathf.Max(minSpawns, maxSpawns);
                 int monsterCount = rng.RangeInt(minSpawns, maxSpawns + 1);
-                int extraCredit = scaledMonsterCredit - (monsterCount * dCard.cost); // leftover credit to create elites with
+                int eliteCredit = (int)(scaledMonsterCredit * swarmEliteBias) - (monsterCount * dCard.cost); // leftover credit to create elites with
+                if (debug) SS2Log.Info($"DropPod SpawnSwarm monsterCount: {monsterCount} scaledMonsterCredit: {scaledMonsterCredit} minSpawns: {minSpawns} maxSpawns: {maxSpawns} eliteCredit: {eliteCredit}");
 
 
                 for (int i = 0; i < monsterCount; i++)
                 {
-                    EliteDef eliteDef = SelectEliteDef(ref extraCredit, dCard);
+                    EliteDef eliteDef = SelectEliteDef(ref eliteCredit, dCard);
+                    if (debug) SS2Log.Info("DropPod SpawnSwarm Elite: " + eliteDef?.name);
 
                     DirectorSpawnRequest spawnRequest = new DirectorSpawnRequest(dCard.spawnCard, new DirectorPlacementRule
                     {
@@ -287,6 +317,11 @@ namespace SS2.Components
                     spawnRequest.teamIndexOverride = TeamIndex.Monster;
                     spawnRequest.onSpawnedServer = (Action<SpawnCard.SpawnResult>)Delegate.Combine(spawnRequest.onSpawnedServer, (Action<SpawnCard.SpawnResult>)delegate (SpawnCard.SpawnResult spawnResult)
                     {
+                        if (!spawnResult.spawnedInstance)
+                        {
+                            SS2Log.Error("DropPod swarm spawn failed!");
+                            return;
+                        }
                         var body = spawnResult.spawnedInstance.GetComponent<CharacterMaster>().GetBody();
                         if (body)
                         {
@@ -294,6 +329,12 @@ namespace SS2.Components
                             {
                                 body.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
                                 body.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
+                                EquipmentIndex equipmentIndex = eliteDef?.eliteEquipmentDef?.equipmentIndex ?? EquipmentIndex.None;
+                                if (equipmentIndex != EquipmentIndex.None)
+                                {
+                                    EquipmentLocation location = body.inventory.activeEquipmentLocation;
+                                    body.inventory.SetEquipmentIndex(equipmentIndex, in location);
+                                }
                             }
                             
 
@@ -351,13 +392,16 @@ namespace SS2.Components
         private EliteDef SelectEliteDef(ref int credit, DirectorCard monsterCard)
         {
             CombatDirector.EliteTierDef tier = null;
-            for (int i = 0; i < CombatDirector.eliteTiers.Length; i++)
+            for (int i = CombatDirector.eliteTiers.Length - 1; i >= 0; i--)
             {
                 CombatDirector.EliteTierDef eliteTierDef = CombatDirector.eliteTiers[i];
-                bool canAfford = eliteTierDef.costMultiplier * monsterCard.cost < (credit / 2);
+                bool canAfford = eliteTierDef.costMultiplier * monsterCard.cost < (credit);
                 bool canSelect = eliteTierDef.CanSelect(monsterCard.GetSpawnCard().eliteRules);
+                if (debug) SS2Log.Debug($"eliteTierDef: {i}\neliteTierDef.costMultiplier: {eliteTierDef.costMultiplier}\nmonsterCard.cost: {monsterCard.cost}\ncredit: {credit}");
+   
                 if (canSelect && canAfford)
                 {
+                    if (debug) SS2Log.Debug($"selected {i}!!!");
                     credit -= (int)(eliteTierDef.costMultiplier * monsterCard.cost);
                     tier = eliteTierDef;
                     break;
@@ -379,6 +423,9 @@ namespace SS2.Components
         {
             var unlockedSurvivors = GetUnlockedSurvivors();
             var randomSurvivor = unlockedSurvivors[rng.RangeInt(0, unlockedSurvivors.Count)];
+
+            if (debug) SS2Log.Info("DropPod SpawnCorpse: " + randomSurvivor?.cachedName);
+
             var instancedSurvivor = Instantiate(randomSurvivor.bodyPrefab, exitSpot);
             var survivorHealthComponent = instancedSurvivor.GetComponent<HealthComponent>();
             if (survivorHealthComponent)
