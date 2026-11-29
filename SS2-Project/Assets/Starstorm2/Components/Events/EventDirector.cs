@@ -69,7 +69,7 @@ namespace SS2
             // nemesis invasions always appear when available.
             if (TryAddNemesisInvader())
             {
-                stormTime += 45f;
+                stormTime += 60f;
             }
             
             if (SS2Config.enableBeta) // FUCK!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -94,7 +94,7 @@ namespace SS2
                         GameObject eventInstance = GameObject.Instantiate(eliteEvent.eventPrefab);
                         NetworkServer.Spawn(eventInstance);
 
-                        stormTime += 45f;
+                        stormTime += 50f;
                     }
                 }
             }

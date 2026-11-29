@@ -13,9 +13,9 @@ namespace SS2.Components
 
         public float lifetime = 24f;
         public float spawnHeight = 2.5f;
-        public float minForwardSpeed = 3f;
-        public float maxForwardSpeed = 20f;
-        public float yVelocityCoefficient = 0.33f;
+        public float minForwardSpeed = 2f;
+        public float maxForwardSpeed = 8f;
+        public float yVelocityCoefficient = 0.2f;
         private Rigidbody rigidbody;
 
         private float stopwatch;
@@ -54,8 +54,9 @@ namespace SS2.Components
                     if (lifetimeExpiredEffectPrefab)
                     {
                         EffectManager.SimpleEffect(lifetimeExpiredEffectPrefab, transform.position, Quaternion.identity, true);
-                        Destroy(gameObject);
                     }
+
+                    Destroy(gameObject);
                 }
             }
             

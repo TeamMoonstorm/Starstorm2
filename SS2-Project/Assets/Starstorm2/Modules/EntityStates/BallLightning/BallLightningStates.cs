@@ -124,9 +124,10 @@ namespace EntityStates.BallLightning
                 }, true);
 
                 float damage = attachedHealthComponent.fullHealth * healthFractionDamage;
-                OrbManager.instance.AddOrb(new AffixStormStrikeOrb
+                OrbManager.instance.AddOrb(new SelfDestructOrb
                 {
                     attacker = networkedBodyAttachment.attachedBody.gameObject,
+                    inflictor = gameObject,
                     damageColorIndex = DamageColorIndex.Electrocution,
                     teamIndex = networkedBodyAttachment.attachedBody.teamComponent.teamIndex,
                     damageValue = damage,

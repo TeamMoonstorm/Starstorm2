@@ -18,7 +18,17 @@ namespace SS2.Components
 
                     if (body.inventory)
                     {
+                        // drop old equipment
+                        if (body.inventory.currentEquipmentIndex != EquipmentIndex.None && body.inventory.currentEquipmentIndex != SS2Content.Equipments.BallLightning.equipmentIndex)
+                        {
+                            var pickupIndex = PickupCatalog.FindPickupIndex(body.inventory.currentEquipmentIndex);
+                            Vector3 randomVelocity = new Vector3(UnityEngine.Random.Range(-4f, 4f), 20f, UnityEngine.Random.Range(-4f, 4f));
+                            PickupDropletController.CreatePickupDroplet(pickupIndex, body.transform.position, randomVelocity);
+                        }
+
+
                         body.inventory.SetEquipmentIndex(SS2Content.Equipments.BallLightning.equipmentIndex);
+                        GenericPickupController.SendPickupMessage(body.master, new UniquePickup { pickupIndex = PickupCatalog.FindPickupIndex(SS2Content.Equipments.BallLightning.equipmentIndex) });
                     }
                     if (pickupEffect)
                     {
@@ -28,6 +38,10 @@ namespace SS2.Components
                         }, true);
                     }
 
+                    if (baseObject.TryGetComponent(out DetachParticlesOnDestroyAndEndEmission bryh))
+                    {
+                        Destroy(bryh);// idk
+                    }
                     GameObject.Destroy(baseObject);
                 }
             }

@@ -51,16 +51,9 @@ namespace SS2.UI
         private static readonly Color labelFadedColor = Color.Lerp(Color.gray, Color.white, 0.5f);
 
         [SerializeField]
-        private string onDifficultyChangeSoundString = "Play_wDifficulty_New";
+        private string onDifficultyChangeSoundString = "Play_UI_weather_alert";
 
-        // Added noise and weather icon values
-        [Header("Noise")]
-        public bool enableNoise = true;
-        public float perlinNoiseCutoffMax = 1f;
-        public float perlinNoiseCutoffMin;
-        public float perlinNoiseStrength;
-        public float perlinNoiseFrequency;
-        public float perlinY = 6.9f;
+        // Added weather icon
         [Header("Weather Icon")]
         public Image weatherIcon;
 
@@ -104,10 +97,7 @@ namespace SS2.UI
         }
         
         // Added hooks
-        public delegate void CalcNoiseDelegate(ref NoiseValues noise);
-        public static event CalcNoiseDelegate calcNoise;
-
-        public delegate void CalcScrollDelegate(ref float scroll);
+        public delegate void CalcScrollDelegate(ref float scroll, float deltaTime);
         public static event CalcScrollDelegate calcScroll;
 
         public delegate void CalcIconLevelDelegate(ref int level);
@@ -119,8 +109,6 @@ namespace SS2.UI
             public float strength;
             public float frequency;
         }
-        private float noiseAge;
-
 
         private class SegmentImageAnimation
         {
@@ -153,28 +141,10 @@ namespace SS2.UI
             if (StormController.instance)
             {
                 scrollValue = StormController.instance.currentLevel + StormController.instance.chargeInCurrentLevel;
-                calcScroll?.Invoke(ref scrollValue);
+                calcScroll?.Invoke(ref scrollValue, deltaTime);
             }
             float maxScrollValue = segmentDefs.Length - 1 + maxFinalScroll;
             scrollValue = Mathf.Min(scrollValue, maxScrollValue);
-            if (enableNoise)
-            {
-                NoiseValues noiseValues = new NoiseValues
-                {
-                    cutoffMax = perlinNoiseCutoffMax,
-                    cutoffMin = perlinNoiseCutoffMin,
-                    frequency = perlinNoiseFrequency,
-                    strength = perlinNoiseStrength,
-                };
-                calcNoise?.Invoke(ref noiseValues);
-
-                noiseAge += deltaTime * noiseValues.frequency;
-                float noise = Mathf.PerlinNoise(noiseAge, perlinY);
-                noise = Util.Remap(noise, noiseValues.cutoffMin, noiseValues.cutoffMax, -1f, 1f);
-                noise *= noiseValues.strength;
-
-                scrollValue += noise;
-            }
 
             if (!Application.isPlaying)
             {
@@ -237,7 +207,7 @@ namespace SS2.UI
             currentSegmentIndex = Mathf.Clamp(Mathf.FloorToInt(segmentScroll), 0, segmentContainer.childCount - 1);
             if (oldSegmentIndex != currentSegmentIndex)
             {
-                OnCurrentSegmentIndexChanged(currentSegmentIndex);
+                OnCurrentSegmentIndexChanged(currentSegmentIndex, currentSegmentIndex > oldSegmentIndex);
             }
             Vector2 offsetMin = segmentContainer.offsetMin;
             offsetMin.x = scrollX;
@@ -269,7 +239,7 @@ namespace SS2.UI
                 }
             }
         }
-        private void OnCurrentSegmentIndexChanged(int newSegmentIndex)
+        private void OnCurrentSegmentIndexChanged(int newSegmentIndex, bool playSound = false)
         {
             if (!Application.isPlaying)
             {
@@ -356,9 +326,12 @@ namespace SS2.UI
                         color0 = difficultyBarBackdrop.color,
                         color1 = ((value < backdropFlashWhiteThreshold) ? Color.white : color)
                     });
-                    if (newSegmentIndex > 0)
+                    if (newSegmentIndex > 0 && playSound)
                     {
-                        Util.PlaySound(onDifficultyChangeSoundString, RoR2Application.instance.gameObject);
+                        if (!StormController.instance || (StormController.instance && StormController.instance.hudActive))
+                        {
+                            Util.PlaySound(onDifficultyChangeSoundString, RoR2Application.instance.gameObject);
+                        }                    
                     }
                 }
             }

@@ -38,9 +38,9 @@ namespace SS2.Items
 
 
                     // FOR TESTING, JUST TO MAKE THEM STRONGER. MAKE A REAL EFFECT LATER(?)
-                    body.inventory.GiveItem(SS2Content.Items.BoostMovespeed, 25);
-                    body.inventory.GiveItem(SS2Content.Items.BoostCharacterSize, 20);
-                    body.inventory.GiveItem(RoR2Content.Items.BoostHp, 25);
+                    body.inventory.GiveItem(SS2Content.Items.BoostMovespeed, 15);
+                    body.inventory.GiveItem(SS2Content.Items.BoostCharacterSize, 25);
+                    body.inventory.GiveItem(RoR2Content.Items.BoostHp, 30);
                     body.inventory.GiveItem(RoR2Content.Items.BoostAttackSpeed, 10);
                 }
 

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4962244506544344937}
   - component: {fileID: 5777490424780163375}
   - component: {fileID: 3210424046090820328}
-  - component: {fileID: 8516127701761440378}
+  - component: {fileID: 7746424952430863360}
   - component: {fileID: 5834442620841309605}
   m_Layer: 8
   m_Name: BallLightningWorldPickup
@@ -153,10 +153,10 @@ MonoBehaviour:
   lifetimeExpiredEffectPrefab: {fileID: 0}
   lifetime: 24
   spawnHeight: 2.5
-  minForwardSpeed: 3
-  maxForwardSpeed: 20
-  yVelocityCoefficient: 0.33
---- !u!114 &8516127701761440378
+  minForwardSpeed: 2
+  maxForwardSpeed: 8
+  yVelocityCoefficient: 0.2
+--- !u!114 &7746424952430863360
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -165,11 +165,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1286383467786319}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6c2065f12b707b41a72f36de2341ec2, type: 3}
+  m_Script: {fileID: 1080798252, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  particleSystems:
-  - {fileID: 6237846477905398693}
+  particleSystem: {fileID: 6237846477905398693}
 --- !u!114 &5834442620841309605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,6 +184,18 @@ MonoBehaviour:
   action:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 6373675086403636436}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 5818629728600650226}
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
@@ -7956,6 +7967,7 @@ GameObject:
   - component: {fileID: 6237846477905398693}
   - component: {fileID: 6239406343419697897}
   - component: {fileID: 319345758225382796}
+  - component: {fileID: 6373675086403636436}
   m_Layer: 10
   m_Name: Particles
   m_TagString: Untagged
@@ -10271,6 +10283,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   trackedParticleSystem: {fileID: 0}
+--- !u!114 &6373675086403636436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6076928032544525416}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1788389205, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 1
+  resetAgeOnDisable: 0
 --- !u!1 &6077300045272520849
 GameObject:
   m_ObjectHideFlags: 0
@@ -10315,7 +10341,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 7
+  m_Radius: 8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6180789535646315487
 MonoBehaviour:

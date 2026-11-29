@@ -207,7 +207,24 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
-				<Folder Name="Events" ID="{A474E84B-734A-4D97-946C-9B5E3E5C502A}" ShortID="514409171"/>
+				<Folder Name="Events" ID="{A474E84B-734A-4D97-946C-9B5E3E5C502A}" ShortID="514409171">
+					<ChildrenList>
+						<Event Name="Play_UI_weather_alert" ID="{98700B88-241A-46EC-B46D-FF7D57DAABA3}">
+							<ChildrenList>
+								<Action Name="" ID="{38685255-950A-41E3-B32D-1D67854BBE14}" ShortID="876803949">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="UI_weather_alert_v2" ID="{A8DE66DB-6768-4699-BBF4-646C9EE977E4}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 				<Folder Name="Nemmando" ID="{DA78C131-F6C3-4EB0-9817-B54B8C36B2A4}" ShortID="707922423">
 					<PropertyList>
 						<Property Name="Color" Type="int16" Value="10"/>

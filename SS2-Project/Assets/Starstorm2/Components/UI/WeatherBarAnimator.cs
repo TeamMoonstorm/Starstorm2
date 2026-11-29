@@ -107,7 +107,7 @@ namespace SS2.UI
             if (StormController.instance)
             {
                 // ???? ?
-                if (StormController.instance.shouldActivateHud)
+                if (StormController.instance.hudActive)
                 {
                     if (!barActive)
                     {

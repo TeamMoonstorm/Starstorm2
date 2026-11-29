@@ -4,10 +4,12 @@ using MSU;
 using UnityEngine.Networking;
 using SS2.UI;
 using SS2;
+using static SS2.UI.WeatherBarController;
+using TreeEditor;
 
 namespace EntityStates.Events
 {
-    // replace the default scrolling and noise of WeatherBarController with fancy animated values. This runs on the StormController object, not the weather bar itself.
+    // replace the default scrolling of WeatherBarController with fancy animated values and noise. This runs on the StormController object, not the weather bar itself.
     public class AnimateWeatherBar : EntityState
     {
         public static AnimationCurve movementCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
@@ -27,6 +29,13 @@ namespace EntityStates.Events
         private static float minFractionEnd = 0.6f;
         private float fractionEnd;
 
+        private static bool enableNoise = true;
+        private static float perlinNoiseCutoffMax = 1f;
+        private static float perlinNoiseCutoffMin = 0f;
+        private static float perlinNoiseStrength = 0.2f;
+        private static float perlinNoiseFrequency = 0.2f;
+        private static float perlinY = 6.7f;
+
         private enum SubState
         {
             SlowDown,
@@ -35,12 +44,13 @@ namespace EntityStates.Events
         }
         private SubState subState;
         private float stopwatch;
+        public float noiseAge;
         public float scrollStart;
 
         public float? targetDuration;
         private float timeMultiplier = 1f;
 
-        private int currentStormLevel;
+        public int stormLevel = -1;
         private float calculatedScroll;
 
         // serialize the randomized values
@@ -62,9 +72,12 @@ namespace EntityStates.Events
         {
             base.OnEnter();
 
-            WeatherBarController.calcNoise += CalculateNoise;
             WeatherBarController.calcScroll += CalculateScroll;
-            currentStormLevel = StormController.instance.currentLevel;
+            // normally passed in from state constructor. use storm controller value otherwise
+            if (stormLevel == -1)
+            {
+                stormLevel = StormController.instance.currentLevel;
+            }
 
             if (isAuthority)
             {
@@ -93,7 +106,6 @@ namespace EntityStates.Events
         {
             base.OnExit();
 
-            WeatherBarController.calcNoise -= CalculateNoise;
             WeatherBarController.calcScroll -= CalculateScroll;
         }
 
@@ -103,10 +115,11 @@ namespace EntityStates.Events
             if ((nextState is AnimateWeatherBar state))
             {
                 state.scrollStart = calculatedScroll;
+                state.noiseAge = noiseAge;
             }
         }
 
-        private void CalculateScroll(ref float scroll)
+        private void CalculateScroll(ref float scroll, float deltaTime)
         {
             if (subState == SubState.SlowDown)
             {
@@ -118,14 +131,38 @@ namespace EntityStates.Events
                 float progress = Mathf.Clamp01(stopwatch / movementDuration);
                 float curvedProgress = movementCurve.Evaluate(progress);
                 // TODO: calculate our own version chargeInCurrentLevel in this state, dont rely on stormcontroller for live values.
-                float scrollEnd = currentStormLevel + Util.Remap(StormController.instance.chargeInCurrentLevel, 0f, 1f, fractionStart, fractionEnd);
+                float scrollEnd = stormLevel + Util.Remap(StormController.instance.chargeInCurrentLevel, 0f, 1f, fractionStart, fractionEnd);
                 scroll = Mathf.Lerp(scrollStart, scrollEnd, curvedProgress);
             }
             else if (subState == SubState.Idle)
             {
                 // Let the scroll bar progress, but remap it
                 float remapScrollFraction = Util.Remap(StormController.instance.chargeInCurrentLevel, 0f, 1f, fractionStart, fractionEnd);
-                scroll = currentStormLevel + remapScrollFraction;
+                scroll = stormLevel + remapScrollFraction;
+            }
+
+            if (enableNoise)
+            {
+                NoiseValues noiseValues = new NoiseValues
+                {
+                    cutoffMax = perlinNoiseCutoffMax,
+                    cutoffMin = perlinNoiseCutoffMin,
+                    frequency = perlinNoiseFrequency,
+                    strength = perlinNoiseStrength,
+                };
+                CalculateNoise(ref noiseValues);
+
+                noiseAge += deltaTime * noiseValues.frequency;
+                float noise = Mathf.PerlinNoise(noiseAge, perlinY);
+                noise = Util.Remap(noise, noiseValues.cutoffMin, noiseValues.cutoffMax, -1f, 1f);
+                noise *= noiseValues.strength;
+
+                scroll += noise;
+
+                //clamp scroll to current storm level segment
+                float scrollMin = stormLevel + Mathf.Epsilon;
+                float scrollMax = stormLevel + 1 - Mathf.Epsilon;
+                scroll = Mathf.Clamp(scroll, scrollMin, scrollMax);
             }
 
             calculatedScroll = scroll;
@@ -148,7 +185,7 @@ namespace EntityStates.Events
             else if (subState == SubState.Idle)
             {
                 // TODO: change noise strength and frequency based on wind and storm level
-                // also, clamp noise within the current segment (weatherbarcontroller should probably handle that itself!)
+
             }
         }
 

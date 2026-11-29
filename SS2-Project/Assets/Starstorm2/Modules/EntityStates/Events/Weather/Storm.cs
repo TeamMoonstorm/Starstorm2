@@ -24,7 +24,7 @@ namespace EntityStates.Events
         {
             var mask = TeamMask.GetEnemyTeams(TeamIndex.Player);
             mask.RemoveTeam(TeamIndex.Neutral);
-            
+
             for (int i = 0; i < CharacterBody.readOnlyInstancesList.Count; i++)
             {
                 var body = CharacterBody.readOnlyInstancesList[i];
@@ -46,19 +46,31 @@ namespace EntityStates.Events
         private static Color textColor = Color.gray;
         private static float warningDuration = 8.5f;
 
+        // an amount of time before a storm starts, where if we decide that it's a good time to start the storm early, we do so
+        private static float stormSkipDuration = 30f;
         private static float hudRevealDuration = 4f;
 
         private bool hasWarned;
         private bool hasRevealed;
+
+        private struct Player
+        {
+            public CharacterMaster master;
+            public Run.FixedTimeStamp lastDamageTime;
+        }
+        private List<Player> players;
+        private Run.FixedTimeStamp startTime;
+        private bool hasSkipped = false;
         public override void OnEnter()
         {
             base.OnEnter();
 
-            duration = stormController.stormStartTime - Run.FixedTimeStamp.now; // bro
+            startTime = stormController.stormStartTime; //////////////////////////////////
+            duration = startTime - Run.FixedTimeStamp.now; // bro
 
             stormController.SetStormLevel(0); // why is the entitystate doing this??
             stormController.StartEffectIntensityLerp(0, 8f);
-            stormController.StartBarAnimation(0f, 0f); // TODO: figure out what to put in this stupdi method
+            stormController.StartBarAnimation(stormLevel: 0);
             stormController.SetBarActive(false); // probably want to hide it later since storm fx is still lerping away?
 
             if (stormController.hasStarted)
@@ -79,8 +91,26 @@ namespace EntityStates.Events
             if (NetworkServer.active)
             {
                 SetBuffCountGlobal(0);
+
+                players = new List<Player>();
+                foreach (PlayerCharacterMasterController player in PlayerCharacterMasterController._instances)
+                {
+                    if (player.master)
+                    {
+                        players.Add(new Player { master = player.master, lastDamageTime = Run.FixedTimeStamp.now });
+                    }
+                }
+                GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             }
         }
+        public override void OnExit()
+        {
+            base.OnExit();
+
+            stormController.SetSceneCombatDirectorsActive(true);
+            GlobalEventManager.onServerDamageDealt -= OnServerDamageDealt;
+        }
+        
 
         public override void FixedUpdate()
         {
@@ -93,14 +123,24 @@ namespace EntityStates.Events
 
             stormController.progressInCurrentLevel = fixedAge / duration; // TODO: stupid fuck.
 
-            Run.FixedTimeStamp warnTime = stormController.stormStartTime - warningDuration;
+            bool inSkipTime = fixedAge >= (duration - stormSkipDuration);
+            bool shouldSkip = inSkipTime && ShouldSkip();
+            if (!hasSkipped && shouldSkip)
+            {
+                hasSkipped = true;
+                startTime = Run.FixedTimeStamp.now + warningDuration;
+                if (StormController.shouldLog) SS2Log.Info("EntityStates.Events.Calm: Skipping to storm!!!");
+            }
+
+            Run.FixedTimeStamp warnTime = startTime - warningDuration;
             if (warnTime.hasPassed && !hasWarned)
             {
                 hasWarned = true;
+                stormController.SetSceneCombatDirectorsActive(false);
                 EnqueueWarningText();
             }
 
-            Run.FixedTimeStamp revealTime = stormController.stormStartTime - hudRevealDuration;
+            Run.FixedTimeStamp revealTime = startTime - hudRevealDuration;
             if (revealTime.hasPassed && !hasRevealed)
             {
                 hasRevealed = true;
@@ -113,6 +153,42 @@ namespace EntityStates.Events
                 {
                     outer.SetNextState(new Storm { stormLevel = 1, lerpDuration = 15f });
                 }
+            }
+        }
+
+        private static float peacefulPlayerFraction = 0.32f;
+        private static float peacefulTime = 7f;
+        // if theres not much going on, start the storm a bit earlier
+        // TODO: mess around with different conditions
+        private bool ShouldSkip()
+        {
+            int peacefulPlayers = 0;
+            foreach (var player in players)
+            {
+                if (player.lastDamageTime.timeSince >= peacefulTime)
+                {
+                    peacefulPlayers++;
+                }
+            }
+            bool tooPeaceful = (float)peacefulPlayers / (float)players.Count >= peacefulPlayerFraction;
+
+            return tooPeaceful;
+        }
+        private void OnServerDamageDealt(DamageReport damageReport)
+        {
+            for (int i = 0; i < players.Count; i++)
+            {
+                Player player = players[i];
+                if (player.master)
+                {
+                    bool tookDamageFromEnemy = damageReport.victimMaster == player.master && damageReport.attacker && damageReport.attackerTeamIndex != damageReport.victimTeamIndex;
+                    bool dealtDamageToEnemy = damageReport.attackerMaster == player.master && damageReport.victimTeamIndex != damageReport.attackerTeamIndex && damageReport.victimTeamIndex != TeamIndex.Neutral;
+                    if (tookDamageFromEnemy || dealtDamageToEnemy)
+                    {
+                        player.lastDamageTime = Run.FixedTimeStamp.now;
+                    }
+                }
+                players[i] = player;
             }
         }
 
@@ -131,7 +207,7 @@ namespace EntityStates.Events
         private bool ShouldCharge()
         {
             bool shouldCharge = !TeleporterInteraction.instance;
-            shouldCharge |= TeleporterInteraction.instance && TeleporterInteraction.instance.isIdle;
+            //shouldCharge |= TeleporterInteraction.instance && TeleporterInteraction.instance.isIdle; /////////////////////////////////////////////////////////////////////////////////////////////
             shouldCharge |= !stormController.hasStarted;
             return shouldCharge;
         }
@@ -144,10 +220,11 @@ namespace EntityStates.Events
         private static float durationVariance = 0.4f;
 
         // Storm elite spawning values
+        private static int eliteDecayDuration = 50;
         private static int bossEliteLevel = 3;
         private static int eliteLevel = 2;
-        private static float eliteChancePerExtraLevelCoefficient = 2f;
-        private static float eliteChancePerSecond = 2.5f;
+        private static float eliteChancePerExtraLevelCoefficient = 1.6f;
+        private static float eliteChancePerSecond = 2f;
         private static float baseEliteChance = 0f;
         private static float maxEliteChanceInterval = 24f;
         private static float minEliteChanceInterval = 4f;
@@ -157,12 +234,38 @@ namespace EntityStates.Events
 
         // Ball lightning spawning values
         private static float ballSpawnAttemptInterval = 3f;
-        private static float ballChancePerSecond = 0.5f;
+        private static float ballChancePerSecond = 0.2f;
         private static float ballMinSpawnDistance = 10f;
         private static float ballMaxSpawnDistance = 120f;
+
+        private static float teleporterBallInitialSpawnTime = 40f;
+        private static float teleporterBallSpawnInterval = 15f;
+        private static float teleporterBallSpawnMaxDistance = 55f;
+
         private float ballSpawnStopwatch;
 
         // Monster wave values
+        // refactor never..................
+        private static float baseMonsterWaveDelay = 6f;
+        private static float baseMonsterWaveCredits = 20f;
+        private static float monsterWaveCreditsPerExtraLevel = 10f;
+        private static float monsterWaveEliteChancePerExtraLevel = 33f;
+        private static int maxMonsters = 6;
+        private static float combatDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.4f;
+        private static float monsterGoldMultiplier = 0.5f;
+        private static float monsterExpMultiplier = 0.2f;
+        private float monsterWaveDelay;
+        private bool hasSpawnedMonsterWave;
+
+        // miniboss wave values
+        private static float minibossWaveAnticipationTime = 8f;
+        private static float minibossWaveInterval = 60f;
+        private static float baseMinibossWaveCredits = 150f;
+        private static int maxMinibossWaves = 4;
+        private static int maxMinibossMonsters = 3;
+        private static float minibossDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.2f;
+        private int minibossWavesSpawned;
+        private float minibossWaveStopwatch;
 
         public float lerpDuration;
         public int stormLevel;
@@ -187,9 +290,17 @@ namespace EntityStates.Events
             base.OnEnter();
 
             stormController.SetStormLevel(stormLevel); // ???????????????????????????? dude
-            this.stormController.StartEffectIntensityLerp(stormLevel, lerpDuration);
-            stormController.StartBarAnimation(stormLevel, lerpDuration);
+            stormController.StartEffectIntensityLerp(stormLevel, lerpDuration);
+            stormController.StartBarAnimation(stormLevel: stormLevel);
             stormController.SetBarActive(true); // in case we skipped calm
+
+            stormController.SetSceneCombatDirectorsActive(false); // delay monster spawning until we spawn our wave. for dramatic effect.
+            monsterWaveDelay = baseMonsterWaveDelay;
+            if (stormLevel == 1) // im just stupid man
+            {
+                // storm1 wave spawns instantly since theres no weather bar animation
+                monsterWaveDelay = 0;
+            }
 
             isPermanent = stormController.IsPermanent && this.stormLevel >= stormController.MaxStormLevel;
 
@@ -207,8 +318,45 @@ namespace EntityStates.Events
                 stormController.progressInCurrentLevel = fixedAge / duration;
             }
 
+            if (NetworkServer.active)
+            {
+                ServerFixedUpdate();
+            }
+        }
 
-            if (!NetworkServer.active) return;
+        private void ServerFixedUpdate()
+        {
+            // spawn monster wave on a cinematic delay
+            if (fixedAge >= monsterWaveDelay && !hasSpawnedMonsterWave)
+            {
+                stormController.SetSceneCombatDirectorsActive(true);
+                float monsterCredit = baseMonsterWaveCredits + monsterWaveCreditsPerExtraLevel * (1 - stormLevel);
+                SpawnMonsterWave(monsterCredit);
+            }
+
+            // spawn miniboss waves, increasing in intensity over time, up to teleporter boss-ish level
+            if (stormLevel >= eliteLevel) /////////////////////////////////////////////////// split into separate states plz
+            {
+                minibossWaveStopwatch += Time.fixedDeltaTime;
+                if (minibossWaveStopwatch >= minibossWaveInterval - minibossWaveAnticipationTime)
+                {
+                    stormController.SetSceneCombatDirectorsActive(false);
+                }
+                if (minibossWaveStopwatch >= minibossWaveInterval)
+                {
+                    minibossWaveStopwatch -= minibossWaveInterval;
+                    minibossWavesSpawned++;
+
+                    stormController.SetSceneCombatDirectorsActive(true);
+                    SpawnBall(null, ballMinSpawnDistance, ballMaxSpawnDistance);
+
+                    int i = Mathf.Min(minibossWavesSpawned, maxMinibossWaves);
+                    float monsterCredit = i * baseMinibossWaveCredits * Mathf.Pow(Run.instance.compensatedDifficultyCoefficient, 0.5f);
+                    SpawnMinibossWave(monsterCredit);
+                }
+            }
+            
+
 
             // Update elite chance
             eliteChanceStopwatch -= Time.fixedDeltaTime;
@@ -224,18 +372,33 @@ namespace EntityStates.Events
             }
 
             // Update ball chance
-            // TODO: guaranteed ball lightning spawns during upgraded tp event
-            ballSpawnStopwatch -= Time.fixedDeltaTime;
-            if (ballSpawnStopwatch <= 0)
+            // guaranteed ball lightning spawns during upgraded tp event
+            if (TeleporterUpgradeController.instance && TeleporterUpgradeController.instance.isStorm
+                && TeleporterInteraction.instance && TeleporterInteraction.instance.isCharging
+                && TeleporterInteraction.instance.bossGroup.combatSquad.defeatedServer == false)
             {
-                ballSpawnStopwatch += ballSpawnAttemptInterval;
-
-                float percentChance = ballChancePerSecond * ballSpawnAttemptInterval * 0.01f;
-                if (stormController.ballRng.nextNormalizedFloat <= percentChance)
+                ballSpawnStopwatch += Time.fixedDeltaTime;
+                if (ballSpawnStopwatch >= teleporterBallInitialSpawnTime)
                 {
-                    SpawnBall();
+                    ballSpawnStopwatch -= teleporterBallSpawnInterval;
+                    SpawnBall(TeleporterInteraction.instance.transform, 0f, teleporterBallSpawnMaxDistance);
                 }
             }
+            else
+            {
+                ballSpawnStopwatch -= Time.fixedDeltaTime;
+                if (ballSpawnStopwatch <= 0)
+                {
+                    ballSpawnStopwatch += ballSpawnAttemptInterval;
+
+                    float percentChance = ballChancePerSecond * ballSpawnAttemptInterval * 0.01f;
+                    if (stormController.ballRng.nextNormalizedFloat <= percentChance)
+                    {
+                        SpawnBall(null, ballMinSpawnDistance, ballMaxSpawnDistance);
+                    }
+                }
+            }
+
 
             if (!isPermanent && fixedAge > duration && ShouldCharge())
             {
@@ -251,6 +414,8 @@ namespace EntityStates.Events
         }
         private bool ShouldCharge()
         {
+            return true;
+
             bool shouldCharge = !TeleporterInteraction.instance;
             shouldCharge |= TeleporterInteraction.instance && TeleporterInteraction.instance.isIdle;
             return shouldCharge;
@@ -263,45 +428,163 @@ namespace EntityStates.Events
             if (nextState is Storm stormState)
             {
                 stormState.currentEliteChance = this.currentEliteChance;
+                stormState.minibossWavesSpawned = minibossWavesSpawned;
             }
         }
 
         public override void OnExit()
         {
             UnsetHooks();
+            stormController.SetSceneCombatDirectorsActive(true);
 
             base.OnExit();
         }
-        private void SpawnBall()
+
+        // copy paste hell DONT CARE!! fuck you
+        private void SpawnMinibossWave(float monsterCredit)
+        {
+            var monsterEncounterPrefab = SS2Assets.LoadAsset<GameObject>("StormMonsterEncounter", SS2Bundle.Events);
+            if (monsterEncounterPrefab && NetworkServer.active)
+            {
+                if (monsterCredit > 0)
+                {
+                    GameObject monsterEncounter = GameObject.Instantiate(monsterEncounterPrefab, transform.position, Quaternion.identity);
+                    NetworkServer.Spawn(monsterEncounter);
+                    CombatDirector combatDirector = monsterEncounter.GetComponent<CombatDirector>();
+                    if (combatDirector && Stage.instance)
+                    {
+                        DirectorCard monsterCard = SelectMonsterCard(monsterCredit, maxMinibossMonsters, 1, combatDirector.rng);
+                        ActivateCombatDirector(combatDirector, monsterCredit, monsterCard);
+                    }
+                }
+            }
+        }
+        private void ActivateMinibossDirector(CombatDirector director, float monsterCredit, DirectorCard directorCard)
+        {
+            director.goldRewardCoefficient = monsterGoldMultiplier;
+            director.expRewardCoefficient = monsterExpMultiplier;
+
+            director.enabled = true;
+            director.monsterCredit += monsterCredit;
+            director.OverrideCurrentMonsterCard(directorCard);
+            director.onSpawnedServer.AddListener(ModifyMinibossWave);
+            director.monsterSpawnTimer = 0;
+
+            if (DirectorCore.instance)
+            {
+                var coreDirectors = DirectorCore.instance.GetComponents<CombatDirector>();
+                foreach (CombatDirector coreDirector in coreDirectors)
+                {
+                    coreDirector.monsterCredit -= monsterCredit * minibossDirectorMonsterCreditSubtractionCoefficientNumberValue;
+                }
+            }
+        }
+        private void ModifyMinibossWave(GameObject masterObject)
+        {
+            CreateStormElite(masterObject, eliteDecayDuration);
+        }
+
+
+
+        private void SpawnMonsterWave(float baseMonsterCredit)
+        {
+            var monsterEncounterPrefab = SS2Assets.LoadAsset<GameObject>("StormMonsterEncounter", SS2Bundle.Events);
+            if (monsterEncounterPrefab && NetworkServer.active)
+            {
+                if (baseMonsterCredit > 0)
+                {
+                    GameObject monsterEncounter = GameObject.Instantiate(monsterEncounterPrefab, transform.position, Quaternion.identity);
+                    NetworkServer.Spawn(monsterEncounter);
+                    CombatDirector combatDirector = monsterEncounter.GetComponent<CombatDirector>();
+                    if (combatDirector && Stage.instance)
+                    {
+                        float monsterCredit = baseMonsterCredit * Stage.instance.entryDifficultyCoefficient;
+                        DirectorCard monsterCard = SelectMonsterCard(monsterCredit, maxMonsters, 1, combatDirector.rng);
+                        ActivateCombatDirector(combatDirector, monsterCredit, monsterCard);
+                    }
+                }
+            }
+        }
+        private DirectorCard SelectMonsterCard(float monsterCredit, int maxMonsters, int minMonsters, Xoroshiro128Plus rng)
+        {
+            var args = new CombatShrineUtils.CreateReasonableDirectorCardSpawnListArgs
+            {
+                minimumToSpawn = minMonsters,
+                maximumNumberToSpawnBeforeSkipping = maxMonsters,
+                availableCredit = monsterCredit,
+            };
+            var weightedSelection = SS2Util.CreateReasonableDirectorCardSpawnList(args, stormController.monsterCards);
+            if (weightedSelection.Count == 0)
+            {
+                return null;
+            }
+            return weightedSelection.Evaluate(rng.nextNormalizedFloat);
+        }
+        private void ActivateCombatDirector(CombatDirector director, float monsterCredit, DirectorCard directorCard)
+        {
+            //director.spawnEffectPrefab = SS2Assets.LoadAsset<GameObject>("StormMonsterEncounterSpawnEffect", SS2Bundle.Events);
+            director.goldRewardCoefficient = monsterGoldMultiplier;
+            director.expRewardCoefficient = monsterExpMultiplier;
+
+            director.enabled = true;
+            director.monsterCredit += monsterCredit;
+            director.OverrideCurrentMonsterCard(directorCard);
+            director.onSpawnedServer.AddListener(ModifyMonsterWave);
+            director.monsterSpawnTimer = 0;
+
+            if (DirectorCore.instance)
+            {
+                var coreDirectors = DirectorCore.instance.GetComponents<CombatDirector>();
+                foreach (CombatDirector coreDirector in coreDirectors)
+                {
+                    coreDirector.monsterCredit -= monsterCredit * combatDirectorMonsterCreditSubtractionCoefficientNumberValue;
+                }
+            }
+        }
+        private void ModifyMonsterWave(GameObject masterObject)
+        {
+            int extraLevels = this.stormLevel - eliteLevel;
+            float chance =  extraLevels * monsterWaveEliteChancePerExtraLevel;
+            if (Util.CheckRoll(chance))
+            {
+                CreateStormElite(masterObject, eliteDecayDuration);
+            }
+        }
+
+
+        private void SpawnBall(Transform target, float minDistance, float maxDistance)
         {
             if (!NetworkServer.active)
             {
                 return;
             }
-            Transform spawnTarget = null;
-            DirectorPlacementRule.PlacementMode placementMode = DirectorPlacementRule.PlacementMode.Random;
+            Transform spawnTarget = target;
+            DirectorPlacementRule.PlacementMode placementMode = spawnTarget ? DirectorPlacementRule.PlacementMode.Approximate : DirectorPlacementRule.PlacementMode.Random;
 
-            // pick random player, then spawn randomly in a radius around it
-            List<GameObject> playerBodyObjects = new List<GameObject>();
-            foreach (PlayerCharacterMasterController player in PlayerCharacterMasterController._instances)
+            if (!target)
             {
-                if (player.master.hasBody)
+                // pick random player, then spawn randomly in a radius around it
+                List<GameObject> playerBodyObjects = new List<GameObject>();
+                foreach (PlayerCharacterMasterController player in PlayerCharacterMasterController._instances)
                 {
-                    playerBodyObjects.Add(player.master.GetBodyObject());
+                    if (player.master.hasBody)
+                    {
+                        playerBodyObjects.Add(player.master.GetBodyObject());
+                    }
+                }
+                var playerBodyObject = stormController.ballRng.NextElementUniform(playerBodyObjects);
+                if (playerBodyObject)
+                {
+                    spawnTarget = playerBodyObject.transform;
+                    placementMode = DirectorPlacementRule.PlacementMode.Approximate;
                 }
             }
-            var playerBodyObject = stormController.ballRng.NextElementUniform(playerBodyObjects);
-            if (playerBodyObject)
-            {
-                spawnTarget = playerBodyObject.transform;
-                placementMode = DirectorPlacementRule.PlacementMode.Approximate;
-            }
 
-            var ballSpawnCard = SS2Assets.LoadAsset<InteractableSpawnCard>("iscBallLightningPickup", SS2Bundle.Events);
+            var ballSpawnCard = SS2Assets.LoadAsset<InteractableSpawnCard>("iscBallLightningPickup", SS2Bundle.Equipments);
             DirectorCore.instance.TrySpawnObject(new DirectorSpawnRequest(ballSpawnCard, new DirectorPlacementRule
             {
-                minDistance = ballMinSpawnDistance,
-                maxDistance = ballMaxSpawnDistance,
+                minDistance = minDistance,
+                maxDistance = maxDistance,
                 placementMode = placementMode,
                 spawnOnTarget = spawnTarget,
             }, stormController.ballRng));
@@ -322,7 +605,7 @@ namespace EntityStates.Events
                 CombatDirector bossDirector = TeleporterInteraction.instance?.bossDirector;
                 if (bossDirector && stormLevel >= bossEliteLevel)
                 {
-                    if (TeleporterUpgradeController.instance) TeleporterUpgradeController.instance.UpgradeStorm(true);
+                    if (TeleporterUpgradeController.instance && TeleporterInteraction.instance.isIdle) TeleporterUpgradeController.instance.UpgradeStorm(true);
                     bossDirector.onSpawnedServer.AddListener(ModifySpawnedBoss);
                 }
 
@@ -373,7 +656,7 @@ namespace EntityStates.Events
             if (Util.CheckRoll(chance))
             {
                 currentEliteChance /= 2f;
-                CreateStormElite(masterObject);
+                CreateStormElite(masterObject, eliteDecayDuration);
             }
         }
         private void ModifySpawnedBoss(GameObject masterObject)
@@ -385,11 +668,15 @@ namespace EntityStates.Events
                 bodyObject.AddComponent<OnBossKilled>();
             }
         }
-        private void CreateStormElite(GameObject masterObject)
+        private void CreateStormElite(GameObject masterObject, int decayTime = -1)
         {
             CharacterMaster master = masterObject.GetComponent<CharacterMaster>();
             if (master.inventory.currentEquipmentIndex == SS2Content.Equipments.AffixEmpyrean.equipmentIndex) return;
-            master.inventory.GiveItem(SS2Content.Items.AffixStorm);
+            master.inventory.GiveItemPermanent(SS2Content.Items.AffixStorm);
+            if (decayTime > 0)
+            {
+                master.inventory.GiveItemPermanent(RoR2Content.Items.HealthDecay, decayTime);
+            }
             GameObject bodyObject = master.GetBodyObject();
             if (bodyObject)
             {
@@ -425,8 +712,4 @@ namespace EntityStates.Events
         }
         #endregion
     }
-
-
 }
-
-

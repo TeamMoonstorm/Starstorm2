@@ -23,6 +23,7 @@ public class BallLightningImpactProjectile : NetworkBehaviour
     public GameObject gigaOrbImpactEffectPrefab;
 
     public static float stormEliteDamageMultiplier = 3f;
+    public static float stormEliteHealthFraction = 0.125f;
     public static float orbDamageCoefficient = 20f;
     public static float orbProcCoefficient = 1f;
     public static float orbBlastRadius = 3f;
@@ -160,6 +161,7 @@ public class BallLightningImpactProjectile : NetworkBehaviour
         if (isGiga)
         {
             damage *= stormEliteDamageMultiplier;
+            damage += hurtBox.healthComponent.fullCombinedHealth * stormEliteHealthFraction;
         }
 
         OrbManager.instance.AddOrb(new BallLightningOrb

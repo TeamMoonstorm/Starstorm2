@@ -18,6 +18,8 @@ namespace SS2
         public static PickupDropTable dropTable;
         
         public static bool debug = false;
+        public static bool shouldLog = false;
+        public static bool debugEnabled = true;
 
         private static Vector3 weatherBarLocalPositionDefault = new Vector3(-15.5f, -106.9f, 0f);
 
@@ -28,6 +30,7 @@ namespace SS2
         {
             #if DEBUG
             debug = true;
+            shouldLog = true;
             #endif
 
             StormController.dropTable = UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<PickupDropTable>("RoR2/Base/Chest1/dtChest1.asset").WaitForCompletion();
@@ -39,11 +42,88 @@ namespace SS2
                 eventStartToken = "SS2_EVENT_THUNDERSTORM_START",
                 eventEndToken = "SS2_EVENT_THUNDERSTORM_END",
             };
+
+            On.RoR2.Run.InstantiateUi += InstantiateUi;
+        }
+
+        private static GameObject InstantiateUi(On.RoR2.Run.orig_InstantiateUi orig, Run self, Transform uiRoot)
+        {
+            var gameObject = orig(self, uiRoot);
+            if(StormController.instance && gameObject)
+            {
+                StormController.instance.OnRunUiInstantiated(self, gameObject.transform);
+            }
+            return gameObject;
+        }
+        #endregion
+
+        #region Commands
+        [ConCommand(commandName = "balllllightning", flags = (ConVarFlags.Cheat), helpText = "Spawns ball.")]
+        private static void CCSpawnBall(ConCommandArgs args)
+        {
+            if (!NetworkServer.active)
+            {
+                return;
+            }
+            Transform spawnTarget = null;
+            DirectorPlacementRule.PlacementMode placementMode = DirectorPlacementRule.PlacementMode.Random;
+
+            var rng = new Xoroshiro128Plus(0L);
+
+            List<GameObject> playerBodyObjects = new List<GameObject>();
+            foreach (PlayerCharacterMasterController player in PlayerCharacterMasterController._instances)
+            {
+                if (player.master.hasBody)
+                {
+                    playerBodyObjects.Add(player.master.GetBodyObject());
+                }
+            }
+            var playerBodyObject = rng.NextElementUniform(playerBodyObjects);
+            if (playerBodyObject)
+            {
+                spawnTarget = playerBodyObject.transform;
+                placementMode = DirectorPlacementRule.PlacementMode.Approximate;
+            }
+
+            var ballSpawnCard = SS2Assets.LoadAsset<InteractableSpawnCard>("iscBallLightningPickup", SS2Bundle.Equipments);
+            DirectorCore.instance.TrySpawnObject(new DirectorSpawnRequest(ballSpawnCard, new DirectorPlacementRule
+            {
+                minDistance = 10f,
+                maxDistance = 120f,
+                placementMode = placementMode,
+                spawnOnTarget = spawnTarget,
+            }, rng));
+        }
+        // START STORM 2!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        [ConCommand(commandName = "start_storm", flags = ConVarFlags.Cheat | ConVarFlags.ExecuteOnServer, helpText = "Sets the current storm level. Zero to disable. Format: start_storm {stormLevel}")]
+        public static void CCSetStormLevel(ConCommandArgs args)
+        {
+            if (!NetworkServer.active) return;
+
+            int level = args.GetArgInt(0);
+            StormController stormController = StormController.instance;
+            if (!stormController)
+            {
+                stormController = GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("StormController", SS2Bundle.Events)).GetComponent<StormController>();
+
+                var evt = stormController.GetComponent<GameplayEvent>();
+                evt.doNotAnnounceEnd = true;
+                evt.doNotAnnounceStart = true;
+
+                NetworkServer.Spawn(stormController.gameObject);
+            }
+            stormController.ForceStormLevel(level);
         }
         [ConCommand(commandName = "storm_debug", flags = (ConVarFlags.Cheat), helpText = "Toggle Storm debugging.")]
         private static void CCToggleDebug(ConCommandArgs args)
         {
             debug = !debug;
+        }
+        [ConCommand(commandName = "storm_enable", flags = (ConVarFlags.Cheat), helpText = "Toggle storm progression.")]
+        private static void CCToggleEnabled(ConCommandArgs args)
+        {
+            debugEnabled = !debugEnabled;
+            if (instance) instance.stormStateMachine.enabled = false;
         }
         #endregion
 
@@ -81,7 +161,7 @@ namespace SS2
         public int MaxStormLevel { get; private set; }
         public bool IsPermanent { get; private set; }
         public float chargeInCurrentLevel { get; private set; }
-        public bool shouldActivateHud { get => _shouldActivateHud ; private set => _shouldActivateHud = value; } // exists for WeatherBarAnimator to listen to. seems weird
+        public bool hudActive { get => _shouldActivateHud ; private set => _shouldActivateHud = value; } // exists for WeatherBarAnimator to listen to. seems weird
 
         private bool _shouldActivateHud;
 
@@ -99,6 +179,9 @@ namespace SS2
 
         [NonSerialized]
         public bool hasStarted;
+
+        private List<CombatDirector> sceneCombatDirectors;
+        public WeightedSelection<DirectorCard> monsterCards { get; private set; }
 
         private void OnEnable()
         {
@@ -120,6 +203,8 @@ namespace SS2
         private void Awake()
         {
             this.stormStateMachine = base.GetComponent<EntityStateMachine>();
+            stormStateMachine.enabled = debugEnabled;
+            sceneCombatDirectors = new List<CombatDirector>();
         }
 
         private void Start()
@@ -138,15 +223,41 @@ namespace SS2
             MaxStormLevel = Mathf.Clamp(MaxStormLevel, 2, 3);
 
             IsPermanent = Run.instance.GetEventFlag("PermanentStorms");
+            if (DirectorCore.instance)
+            {
+                DirectorCore.instance.GetComponentsInChildren<CombatDirector>(sceneCombatDirectors);
+            }
+            GenerateMonsterCardSelection();
 
             ObjectivePanelController.collectObjectiveSources += StormObjective;        
+
+            
         }
 
         private void OnDestroy()
         {
             ObjectivePanelController.collectObjectiveSources -= StormObjective;
         }
+        private WeightedSelection<DirectorCard> GenerateMonsterCardSelection()
+        {
+            DirectorCardCategorySelection directorCardCategorySelection = ScriptableObject.CreateInstance<DirectorCardCategorySelection>();
+            if (ClassicStageInfo.instance && ClassicStageInfo.instance.monsterCategories)
+            {
+                directorCardCategorySelection.CopyFrom(ClassicStageInfo.instance.monsterCategories);
+            }
 
+            foreach (var category in directorCardCategorySelection.categories)
+            {
+                foreach (var card in category.cards)
+                {
+                    card.minimumStageCompletions = 0;
+                }
+            }
+
+            WeightedSelection<DirectorCard> result = directorCardCategorySelection.GenerateDirectorCardWeightedSelection();
+            UnityEngine.Object.Destroy(directorCardCategorySelection);
+            return result;
+        }
         public string GetStartToken()
         {
             return stormVFX.eventStartToken;
@@ -157,20 +268,26 @@ namespace SS2
         }
 
         // TODO: Figure out when to start the animation. We want it slightly inaccurate (offset by a couple seconds).
-        public void StartBarAnimation(float newIntensity, float? duration = null)
+        public void StartBarAnimation(int stormLevel, float? duration = null)
         {
             if (barStateMachine)
             {
                 // TODO: Figure out which values to pass in, or if AnimateWeatherBar should calculate it itself.
-                barStateMachine.SetNextState(new AnimateWeatherBar());
+                barStateMachine.SetNextState(new AnimateWeatherBar { stormLevel = stormLevel, targetDuration = duration });
             }
         }
         // ??
         public void SetBarActive(bool active)
         {
-            shouldActivateHud = active;
+            hudActive = active;
         }
-
+        public void SetSceneCombatDirectorsActive(bool active)
+        {
+            foreach (var combatDirector in sceneCombatDirectors)
+            {
+                combatDirector.enabled = active;
+            }
+        }
         public void StartEffectIntensityLerp(float newIntensity, float lerpDuration)
         {
             this.endLerpIntensity = newIntensity;
@@ -202,6 +319,7 @@ namespace SS2
             }
         }
 
+        private static float sceneWeatherMaxIntensity = 3f;
         public void SetEffectIntensity(float newIntensity)
         {
             newIntensity *= (Storm.EffectIntensity.value / 100f);
@@ -212,6 +330,12 @@ namespace SS2
             foreach(IIntensityScaler scaler in this.intensityScalers)
             {
                 scaler.SetIntensity(newIntensity);
+            }
+
+            if (SceneWeatherController.instance)
+            {
+                float t = newIntensity / sceneWeatherMaxIntensity;
+                SceneWeatherController.instance.weatherLerp = SceneWeatherController.instance.weatherLerpOverChargeTime.Evaluate(t);
             }
         }
 
@@ -265,54 +389,33 @@ namespace SS2
                     cloud.position = Vector3.up * stormVFX.cloudHeight;
                 }
             }
+        }
 
+        public void OnRunUiInstantiated(Run run, Transform uiRoot)
+        {
             // Weather Bar
-            for (int i = 0; i < Run.instance.uiInstances.Count; i++)
+            if (uiRoot)
             {
-                var uiInstance = Run.instance.uiInstances[i];
-                if (uiInstance)
+                if (stormVFX.weatherBarPrefab)
                 {
-                    if (stormVFX.weatherBarPrefab)
-                    {
-                        var weatherBarInstance = GameObject.Instantiate(stormVFX.weatherBarPrefab, uiInstance.transform);
-                        ((RectTransform)weatherBarInstance.transform).anchoredPosition = weatherBarLocalPositionDefault; // TODO: UI mod support
+                    var weatherBarInstance = GameObject.Instantiate(stormVFX.weatherBarPrefab, uiRoot.transform);
+                    ((RectTransform)weatherBarInstance.transform).anchoredPosition = weatherBarLocalPositionDefault; // TODO: UI mod support
 
-                        // set sibling index to directly after DifficultyBar. this matters for ui layering
-                        Transform difficultyBar = uiInstance.transform.Find("DifficultyBar");
-                        if (difficultyBar)
-                        {
-                            int siblingIndex = difficultyBar.GetSiblingIndex();
-                            weatherBarInstance.transform.SetSiblingIndex(siblingIndex + 1);
-                        }
-                    }
-                    else
+                    // set sibling index to directly after DifficultyBar. this matters for ui layering
+                    Transform difficultyBar = uiRoot.Find("DifficultyBar");
+                    if (difficultyBar)
                     {
-                        SS2Log.Error("WeatherBar prefab is null!");
+                        int siblingIndex = difficultyBar.GetSiblingIndex();
+                        weatherBarInstance.transform.SetSiblingIndex(siblingIndex + 1);
                     }
+                }
+                else
+                {
+                    SS2Log.Error("WeatherBar prefab is null!");
                 }
             }
         }
-
-        // START STORM 2!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        [ConCommand(commandName = "start_storm", flags = ConVarFlags.Cheat | ConVarFlags.ExecuteOnServer, helpText = "Sets the current storm level. Zero to disable. Format: start_storm {stormLevel}")]
-        public static void CCSetStormLevel(ConCommandArgs args)
-        {
-            if (!NetworkServer.active) return;
-
-            int level = args.GetArgInt(0);
-            StormController stormController = StormController.instance;
-            if (!stormController)
-            {
-                stormController = GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("StormController", SS2Bundle.Events)).GetComponent<StormController>();
-
-                var evt = stormController.GetComponent<GameplayEvent>();
-                evt.doNotAnnounceEnd = true;
-                evt.doNotAnnounceStart = true;
-
-                NetworkServer.Spawn(stormController.gameObject);
-            }
-            stormController.ForceStormLevel(level);
-        }
+        
         private void StormObjective(CharacterMaster master, List<ObjectivePanelController.ObjectiveSourceDescriptor> dest)
         {
             if (debug)
@@ -332,50 +435,13 @@ namespace SS2
             {
                 StormController instance = StormController.instance;
                 float intensity = (float)Math.Round(instance.effectIntensity, 1);
-                return string.Format("effectIntensity: {0} hehe storm level {1}, {2}%", intensity, instance.currentLevel, Mathf.FloorToInt(instance.chargeInCurrentLevel * 100f));
+                return string.Format("effectIntensity: {0}\nstorm level {1}, {2}%", intensity, instance.currentLevel, Mathf.FloorToInt(instance.chargeInCurrentLevel * 100f));
             }
 
             public override bool IsDirty()
             {
                 return true;
             }
-        }
-
-        [ConCommand(commandName = "balllllightning", flags = (ConVarFlags.Cheat), helpText = "Spawns ball.")]
-        private static void CCSpawnBall(ConCommandArgs args)
-        {
-            if (!NetworkServer.active)
-            {
-                return;
-            }
-            Transform spawnTarget = null;
-            DirectorPlacementRule.PlacementMode placementMode = DirectorPlacementRule.PlacementMode.Random;
-
-            var rng = new Xoroshiro128Plus(0L);
-
-            List<GameObject> playerBodyObjects = new List<GameObject>();
-            foreach (PlayerCharacterMasterController player in PlayerCharacterMasterController._instances)
-            {
-                if (player.master.hasBody)
-                {
-                    playerBodyObjects.Add(player.master.GetBodyObject());
-                }
-            }
-            var playerBodyObject = rng.NextElementUniform(playerBodyObjects);
-            if (playerBodyObject)
-            {
-                spawnTarget = playerBodyObject.transform;
-                placementMode = DirectorPlacementRule.PlacementMode.Approximate;
-            }
-
-            var ballSpawnCard = SS2Assets.LoadAsset<InteractableSpawnCard>("iscBallLightningPickup", SS2Bundle.Events);
-            DirectorCore.instance.TrySpawnObject(new DirectorSpawnRequest(ballSpawnCard, new DirectorPlacementRule
-            {
-                minDistance = 10f,
-                maxDistance = 120f,
-                placementMode = placementMode,
-                spawnOnTarget = spawnTarget,
-            }, rng));
         }
     }
 }
