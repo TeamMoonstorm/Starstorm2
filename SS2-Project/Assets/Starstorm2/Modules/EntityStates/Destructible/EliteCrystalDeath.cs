@@ -180,7 +180,7 @@ namespace EntityStates.Destructible
         private static float _baseMonsterCredit = 30f;
         private static int _maxMonsters = 6;
 
-        private static int _maxPickups = 1;
+        private static int _maxPickups = 3;
         public override void OnEnter()
         {
             eventProgress = _eventProgress;

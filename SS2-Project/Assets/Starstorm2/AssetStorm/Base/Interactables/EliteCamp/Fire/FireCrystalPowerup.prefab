@@ -242,8 +242,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buffDef: {fileID: 11400000, guid: d1ee6cb17947bb743a549cb177a4a1cb, type: 2}
-  buffDuration: 30
-  maxStacks: -1
+  buffDuration: 12
+  buffStacks: 1
+  maxStacks: 60
   countdown: 1
   baseObject: {fileID: 2997962151866441876}
   teamFilter: {fileID: 2885585885900353231}

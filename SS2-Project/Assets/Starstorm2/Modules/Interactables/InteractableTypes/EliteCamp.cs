@@ -23,10 +23,6 @@ namespace SS2.Interactables
             return SS2Config.enableBeta;
         }
 
-        public static float powerupMovementSpeed = 0.3f;
-        public static float powerupAttackSpeed = 0.25f;
-        public static float powerupDamage = 0.2f;
-
         public static Color fireColor = new Color(255f / 255f, 19f / 255f, 3f / 255f);
         public static Color iceColor = new Color(117f / 255f, 255f / 255f, 241f / 255f);
         public static Color lightningColor = new Color(72f / 255f, 72f / 255f, 255f / 255f);
@@ -41,10 +37,17 @@ namespace SS2.Interactables
         public static GameObject icePowerupEffect;
         public static GameObject lightningPowerupEffect;
         public static GameObject earthPowerupEffect;
+
+        public static GameObject fireOrbEffect;
+        public static GameObject iceOrbEffect;
+        public static GameObject lightningOrbEffect;
+        public static GameObject earthOrbEffect;
+
+        private static R2API.ModdedProcType EliteOrb;
         public override void Initialize()
         {
-            R2API.RecalculateStatsAPI.GetStatCoefficients += GetStatCoefficients;
-            IL.RoR2.HealthComponent.HandleDamageDealt += AddDamageNumbers;
+            GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
+            RecalculateStatsAPI.GetStatCoefficients += GetStatCoefficients;
 
             fireDamageColor = R2API.ColorsAPI.RegisterDamageColor(fireColor);
             iceDamageColor = R2API.ColorsAPI.RegisterDamageColor(iceColor);
@@ -55,91 +58,118 @@ namespace SS2.Interactables
             icePowerupEffect = SS2Assets.LoadAsset<GameObject>("IcePowerupEffect", SS2Bundle.Interactables);
             lightningPowerupEffect = SS2Assets.LoadAsset<GameObject>("LightningPowerupEffect", SS2Bundle.Interactables);
             earthPowerupEffect = SS2Assets.LoadAsset<GameObject>("EarthPowerupEffect", SS2Bundle.Interactables);
+
+            fireOrbEffect = SS2Assets.LoadAsset<GameObject>("FireOrbEffect", SS2Bundle.Interactables);
+            iceOrbEffect = SS2Assets.LoadAsset<GameObject>("IceOrbEffect", SS2Bundle.Interactables);
+            lightningOrbEffect = SS2Assets.LoadAsset<GameObject>("LightningOrbEffect", SS2Bundle.Interactables);
+            earthOrbEffect = SS2Assets.LoadAsset<GameObject>("EarthOrbEffect", SS2Bundle.Interactables);
+
+            EliteOrb = ProcTypeAPI.ReserveProcType();
         }
+
+
+        
+
+
 
         #region Powerup Buff
+
+        private static float missileChance = 25f;
+        private static float missileDamageCoefficient = 2.0f;
+        private static float missileProcCoefficient = 0.0f;
+        private static float powerupMovespeed = 0.3f;
         private void GetStatCoefficients(CharacterBody sender, RecalculateStatsAPI.StatHookEventArgs args)
         {
-            int buffCount = 0;
-            if (sender.HasBuff(SS2Content.Buffs.bdPowerupFire)) buffCount++;
-            if (sender.HasBuff(SS2Content.Buffs.bdPowerupIce)) buffCount++;
-            if (sender.HasBuff(SS2Content.Buffs.bdPowerupLightning)) buffCount++;
-            if (sender.HasBuff(SS2Content.Buffs.bdPowerupEarth)) buffCount++;
-
-            if (buffCount > 0)
+            bool hasPowerup = sender.HasBuff(SS2Content.Buffs.bdPowerupFire) ||
+                            sender.HasBuff(SS2Content.Buffs.bdPowerupIce) ||
+                            sender.HasBuff(SS2Content.Buffs.bdPowerupLightning) ||
+                            sender.HasBuff(SS2Content.Buffs.bdPowerupEarth);
+            if (hasPowerup)
             {
-                args.damageMultAdd += powerupDamage * buffCount;
-                args.attackSpeedMultAdd += powerupAttackSpeed * buffCount;
-                args.moveSpeedMultAdd += powerupMovementSpeed * buffCount;
+                args.moveSpeedMultAdd += powerupMovespeed;
             }
         }
-
-
-
-        private void AddDamageNumbers(ILContext il)
+        private void OnServerDamageDealt(DamageReport damageReport)
         {
-            ILCursor c = new ILCursor(il);
-            // teamComponent = damageDealtMessage.attacker.GetComponent<TeamComponent>();
-            int damageDealtMessageVarIndex = -1;
-            int teamComponentVarIndex = -1;
-            bool b = c.TryGotoNext(MoveType.After,
-                x => x.MatchLdloc(out damageDealtMessageVarIndex),
-                x => x.MatchLdfld<DamageDealtMessage>(nameof(DamageDealtMessage.attacker)),
-                x => x.MatchCallvirt<GameObject>(nameof(GameObject.GetComponent)),
-                x => x.MatchStloc(out teamComponentVarIndex));
-            if (b)
+            var damageInfo = damageReport.damageInfo;
+            var attackerBody = damageReport.attackerBody;
+            var victimBody = damageReport.victimBody;
+
+            
+            if (attackerBody && victimBody)
             {
-                c.Emit(OpCodes.Ldloc, teamComponentVarIndex);
-                c.Emit(OpCodes.Ldloc, damageDealtMessageVarIndex);
-                c.EmitDelegate<Action<TeamComponent, DamageDealtMessage>>((t, d) =>
+                bool RollMissile(BuffDef buffDef)
                 {
-                    float totalDamageFromPowerups = 0;
+                    return attackerBody.HasBuff(buffDef) && !damageInfo.procChainMask.HasModdedProc(EliteOrb) && Util.CheckRoll(missileChance * damageInfo.procCoefficient, damageReport.attackerMaster);
+                }
+                void FireMissile(BuffDef buffDef, GameObject orbEffectPrefab, Vector3 origin, DamageColorIndex damageColorIndex)
+                {
+                    float damageValue = damageInfo.damage * missileDamageCoefficient;
 
-                    if (d.damageType.IsDamageSourceSkillBased && t && t.body)
+                    ElitePowerupOrb orb = new ElitePowerupOrb();
+                    orb.effectPrefab = orbEffectPrefab;
+                    orb.damageColorIndex = damageColorIndex;
+                    orb.origin = origin;
+
+                    orb.damageValue = damageValue;
+                    orb.isCrit = damageInfo.crit;
+                    orb.teamIndex = damageReport.attackerTeamIndex;
+                    orb.attacker = damageInfo.attacker;
+                    orb.procChainMask = damageInfo.procChainMask;
+                    orb.procChainMask.AddModdedProc(EliteOrb);
+                    orb.procCoefficient = missileProcCoefficient;
+
+                    var target = victimBody.mainHurtBox;
+                    if (target)
                     {
-                        float bodyDamage = t.body.damage;
-                        float damageWithoutPowerup = d.damage / (1 + EliteCamp.powerupDamage);
-                        float powerupDamage = d.damage - damageWithoutPowerup;
+                        orb.target = target;
+                        RoR2.Orbs.OrbManager.instance.AddOrb(orb);
 
-                        bool hasFire = t.body.HasBuff(SS2Content.Buffs.bdPowerupFire);
-                        bool hasIce = t.body.HasBuff(SS2Content.Buffs.bdPowerupIce);
-                        bool hasLightning = t.body.HasBuff(SS2Content.Buffs.bdPowerupLightning);
-                        bool hasEarth = t.body.HasBuff(SS2Content.Buffs.bdPowerupEarth);
-
-                        if (hasFire)
-                        {
-                            totalDamageFromPowerups += powerupDamage;
-                            DamageNumberManager.instance.SpawnDamageNumber(powerupDamage, d.position + Vector3.up * 0.5f, d.crit, t.teamIndex, fireDamageColor);
-                        }
-                        if (hasIce)
-                        {
-                            totalDamageFromPowerups += powerupDamage;
-                            DamageNumberManager.instance.SpawnDamageNumber(powerupDamage, d.position + Vector3.up * 0.6f, d.crit, t.teamIndex, iceDamageColor);
-                        }
-                        if (hasLightning)
-                        {
-                            totalDamageFromPowerups += powerupDamage;
-                            DamageNumberManager.instance.SpawnDamageNumber(powerupDamage, d.position + Vector3.up * 0.7f, d.crit, t.teamIndex, lightningDamageColor);
-                        }
-                        if (hasEarth)
-                        {
-                            totalDamageFromPowerups += powerupDamage;
-                            DamageNumberManager.instance.SpawnDamageNumber(powerupDamage, d.position + Vector3.up * 0.8f, d.crit, t.teamIndex, earthDamageColor);
-                        }
+                        //attackerBody.RemoveBuff(buffDef);
                     }
-                    d.damage -= totalDamageFromPowerups;
-                });
-            }
-            else
-            {
-                SS2Log.Fatal("EliteCamp.AddDamageNumbers: ILHook failed.");
+                }
+
+                if (RollMissile(SS2Content.Buffs.bdPowerupFire))
+                {
+                    Vector3 origin = attackerBody.GetComponent<FirePowerup>()?.ConsumeBall()?.position ?? attackerBody.aimOrigin; // using buff behaviors for this is lazy but whatever
+                    FireMissile(SS2Content.Buffs.bdPowerupFire, fireOrbEffect, origin, fireDamageColor);
+                }
+                if (RollMissile(SS2Content.Buffs.bdPowerupIce))
+                {
+                    Vector3 origin = attackerBody.GetComponent<IcePowerup>()?.ConsumeBall()?.position ?? attackerBody.aimOrigin;
+                    FireMissile(SS2Content.Buffs.bdPowerupIce, iceOrbEffect, origin, iceDamageColor);
+                }
+                if (RollMissile(SS2Content.Buffs.bdPowerupLightning))
+                {
+                    Vector3 origin = attackerBody.GetComponent<LightningPowerup>()?.ConsumeBall()?.position ?? attackerBody.aimOrigin;
+                    FireMissile(SS2Content.Buffs.bdPowerupLightning, lightningOrbEffect, origin, lightningDamageColor);
+                }
+                if (RollMissile(SS2Content.Buffs.bdPowerupEarth))
+                {
+                    Vector3 origin = attackerBody.GetComponent<EarthPowerup>()?.ConsumeBall()?.position ?? attackerBody.aimOrigin;
+                    FireMissile(SS2Content.Buffs.bdPowerupEarth, earthOrbEffect, origin, earthDamageColor);
+                }
             }
         }
+
+        public class ElitePowerupOrb : RoR2.Orbs.GenericDamageOrb
+        {
+            public GameObject effectPrefab;
+            private static float _speed = 75f;
+            public override void Begin()
+            {
+                speed = _speed;
+                base.Begin();
+            }
+            public override GameObject GetOrbEffect()
+            {
+                return effectPrefab;
+            }
+        }
+
         #endregion
 
         #region Powerup VFX
-        private static int maxBalls = 6;
-        private static float maxBuffDuration = 30f;
         public class PowerupEffectBehavior : BaseBuffBehaviour
         {
             public virtual BuffDef buffDef => null;
@@ -147,8 +177,8 @@ namespace SS2.Interactables
 
             private GameObject effectInstance;
             private List<Transform> balls = new List<Transform>();
-            private int ballCount;
             private GameObject ball;
+            private int ballCount = 5;
             private void OnEnable()
             {
                 if (effectPrefab)
@@ -157,7 +187,20 @@ namespace SS2.Interactables
                     ball = effectInstance.transform.Find("BallPrefab")?.gameObject;
                 }
                 
-                ////effectInstance.transform.localScale = Vector3.one * characterBody.radius;
+                effectInstance.transform.localScale = Vector3.one * Mathf.Max(1, characterBody.radius);
+
+                SetNewBallCount(ballCount);
+            }
+
+            public Transform ConsumeBall()
+            {
+                if (balls.Count > 0)
+                {
+                    Transform ball = balls[UnityEngine.Random.Range(0, balls.Count - 1)];
+                    return ball;
+                }
+
+                return null;
             }
             private void OnDisable()
             {
@@ -167,8 +210,6 @@ namespace SS2.Interactables
             }
             private void FixedUpdate()
             {
-                UpdateBallCount();
-
                 if (!base.characterBody.healthComponent.alive)
                     Destroy(this.effectInstance);
             }
@@ -185,7 +226,7 @@ namespace SS2.Interactables
             private void SetNewBallCount(int stack)
             {
                 //float rotation = 360f / stack; // evenly spaced balls always
-                float rotation = 360f / maxBalls; // balls leave a gap when disappearing
+                float rotation = 360f / stack; // balls leave a gap when disappearing
 
                 for (int i = balls.Count; i < stack; i++) // if stack > balls
                 {
@@ -210,23 +251,6 @@ namespace SS2.Interactables
                     {
                         balls[i].rotation = Quaternion.Euler(0, rotation * i, 0);
                     }
-                }
-            }
-
-            private void UpdateBallCount()
-            {
-                if (this == null || buffCount == 0) return;
-
-                int newBallCount = 0;
-
-                characterBody.TryGetTimedBuffHighestTotalDuration(buffDef.buffIndex, out float timeRemaining);
-                float fractionRemaining = timeRemaining / maxBuffDuration;
-                newBallCount = Mathf.CeilToInt(fractionRemaining * maxBalls);
-
-                if (newBallCount != ballCount)
-                {
-                    SetNewBallCount(newBallCount);
-                    ballCount = newBallCount;
                 }
             }
         }

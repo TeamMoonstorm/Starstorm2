@@ -39,7 +39,15 @@ namespace SS2.Components
                         int stackDuration = 1;
                         while (stackDuration <= buffDuration)
                         {
-                            body.AddTimedBuff(buffDef, stackDuration);
+                            if (maxStacks != -1)
+                            {
+                                body.AddTimedBuff(buffDef, stackDuration, maxStacks);
+                            }
+                            else
+                            {
+                                body.AddTimedBuff(buffDef, stackDuration);
+                            }
+                            
                             stackDuration++;
                         }
                     }
@@ -54,16 +62,23 @@ namespace SS2.Components
                         body.AddTimedBuff(buffDef, buffDuration);
                     }
                 }
-                else if (body.GetBuffCount(buffDef) < maxStacks || maxStacks == -1)
+                else
                 {
                     // permanent buff, with or without maximum stacks
-                    body.AddBuff(buffDef);
+                    for (int i = 0; i < buffStacks; i++)
+                    {
+                        if (body.GetBuffCount(buffDef) < maxStacks || maxStacks == -1)
+                        {
+                            body.AddBuff(buffDef);
+                        }
+                    }
                 }
             }
         }
 
         public BuffDef buffDef;
         public float buffDuration = -1f;
+        public int buffStacks = 1;
         public int maxStacks = -1;
         public bool countdown = false;
 

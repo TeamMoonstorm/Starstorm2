@@ -64,6 +64,16 @@ matPickup___CrystalGlow
 - Lightning color
 - Point Light color
 
+.___OrbEffect
+- Trail color
+- Mesh materials
+- Lightning color
+
+.___OrbImpact
+- PulseGlowDark color
+- Flash color
+- Lightning color
+
 isc___EliteCrystalSmall
 - SmallBody into SpawnCard.prefab
 
