@@ -25,8 +25,8 @@ namespace EntityStates.Lamp
         private static int maxBeams = 1;
         private static bool ignoreMass = true;
 
-        private static float minForceMagnitude = -3f;
-        private static float maxForceMagnitude = -9f;
+        private static float minForceMagnitude = 2.5f;
+        private static float maxForceMagnitude = 9f;
         private static float distanceForMaxForce = 12f;
 
         private static float selfUpSpeed = 3f;
@@ -268,7 +268,7 @@ namespace EntityStates.Lamp
 
                 Vector3 forceDirection = Vector3.up;
 
-                float yDistance = hurtBox.transform.position.y - transform.position.y;
+                float yDistance = transform.position.y - hurtBox.transform.position.y;
                 yDistance = Mathf.Clamp(yDistance, 0, distanceForMaxForce);
                 float t = Mathf.Clamp01(yDistance / distanceForMaxForce);
                 float forceMagnitude = Mathf.Lerp(minForceMagnitude, maxForceMagnitude, t);
@@ -294,11 +294,12 @@ namespace EntityStates.Lamp
                 }
 
                 PhysForceInfo info = new PhysForceInfo();
+                info.force = forceVector;
                 info.massIsOne = true;
                 info.ignoreGroundStick = true;
                 info.doNotExceed = true;
 
-                healthComponent.TakeDamageForce(forceVector, true, false);
+                healthComponent.TakeDamageForce(info);
             }
         }
 

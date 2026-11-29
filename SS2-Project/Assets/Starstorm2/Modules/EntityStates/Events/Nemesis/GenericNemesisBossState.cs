@@ -97,7 +97,6 @@ namespace EntityStates.Events
             {
                 if (!hasWarned)
                 {
-                    hasWarned = true;
                     StartWarning();
                 }
                 stopwatch += Time.fixedDeltaTime;
@@ -145,6 +144,7 @@ namespace EntityStates.Events
         {
             if (musicOverridePrefab)
                 musicTrack.track = mainTrack;
+
             if (NetworkServer.active && !hasSpawned)
             {
                 SpawnNemesisBoss();
