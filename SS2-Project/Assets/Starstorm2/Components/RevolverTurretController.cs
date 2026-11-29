@@ -7,9 +7,9 @@ namespace SS2
 {
     public class RevolverTurretController : NetworkBehaviour
     {
-        private static Vector3 positionOffset = new Vector3(-2.5f, 0.3f, 0f);
+        private static Vector3 positionOffset = new Vector3(1.5f, 0.6f, 0f);
         private static float offsetMaxHeight = 0.5f;
-        private static float offsetMax = 1.5f;
+        private static float offsetMax = 1.2f;
         private static float distanceDampTime = 0.2f;
 
         private Vector3 velocityDistance;
@@ -18,6 +18,9 @@ namespace SS2
         [NonSerialized]
         [SyncVar]
         public GameObject owner;
+        [NonSerialized]
+        [SyncVar]
+        public GameObject target;
         [NonSerialized]
         public int shotCount;
         [NonSerialized]

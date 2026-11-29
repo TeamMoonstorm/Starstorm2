@@ -86,8 +86,8 @@ namespace EntityStates.Revolver
 
         private static float randomTargetChance = 10f;
         private static float randomTargetChancePerShot = 12.5f;
-        private static float scanDistance = 128f;
-        private static float scanAngle = 90f;
+        private static float scanDistance = 70f;
+        private static float scanAngle = 45f;
 
         public static GameObject explosionEffectPrefab;
         public static GameObject tracerPrefab;
@@ -178,7 +178,7 @@ namespace EntityStates.Revolver
             bool pickRandomTarget = shotsFired > 0 && Util.CheckRoll(randomTargetChance + shotsFired * randomTargetChancePerShot);
             HurtBox target = null;
 
-            if (pickRandomTarget)
+            if (pickRandomTarget || !victim)
             {
                 TeamMask filter = TeamMask.allButNeutral;
                 filter.RemoveTeam(teamFilter.teamIndex);
@@ -218,7 +218,7 @@ namespace EntityStates.Revolver
                     return body.hurtBoxGroup.hurtBoxes[UnityEngine.Random.Range(0, body.hurtBoxGroup.hurtBoxes.Length)];
                 }
             }
-            return null;
+            return target;
         }
 
         private void AimAt(Vector3 direction)
