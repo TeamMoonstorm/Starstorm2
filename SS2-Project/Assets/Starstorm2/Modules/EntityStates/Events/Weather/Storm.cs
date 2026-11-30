@@ -247,8 +247,8 @@ namespace EntityStates.Events
         // Monster wave values
         // refactor never..................
         private static float baseMonsterWaveDelay = 6f;
-        private static float baseMonsterWaveCredits = 20f;
-        private static float monsterWaveCreditsPerExtraLevel = 10f;
+        private static float baseMonsterWaveCredits = 28f;
+        private static float monsterWaveCreditsPerExtraLevel = 18f;
         private static float monsterWaveEliteChancePerExtraLevel = 33f;
         private static int maxMonsters = 6;
         private static float combatDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.4f;

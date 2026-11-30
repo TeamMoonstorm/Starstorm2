@@ -161,9 +161,9 @@ namespace EntityStates.Events
                 // jank as fuck
                 float scrollMin = stormLevel + Mathf.Epsilon;
                 float scrollMax = stormLevel + 1 - Mathf.Epsilon;
-                float maxOrMinScroll = Mathf.Clamp(scroll, scrollMin, scrollMax);
-                float maxDelta = maxOrMinScroll - scroll;
-                noise = Mathf.Clamp(noise, -maxDelta, maxDelta);
+                float maxPosDelta = Mathf.Min(scrollMax - scroll, noise);
+                float maxNegDelta = Mathf.Max(scrollMin - scroll, noise);
+                noise = Mathf.Clamp(noise, maxNegDelta, maxPosDelta);
 
                 scroll += noise;
 
