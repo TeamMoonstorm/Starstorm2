@@ -40,7 +40,7 @@ namespace SS2.Components
 
         // single monster values
         public int monsterCredit = 12;
-        public float monsterEliteBias = 6.7f;
+        public float monsterEliteBias = 8f;
         public int monsterGoldReward = 25;
         public float monsterExpRewardCoefficient = 0.2f;
         public float monsterSpawnUpVelocity = 7f;
@@ -55,7 +55,7 @@ namespace SS2.Components
         public float swarmSpawnForwardVelocity = 15f;
         public float swarmSpawnSpreadAngle = 100f;
         public float swarmSpawnVelocityVariance = 0.67f;
-        public float swarmEliteBias = 4f;
+        public float swarmEliteBias = 5f;
 
         private Xoroshiro128Plus rng;
 
@@ -219,18 +219,19 @@ namespace SS2.Components
                         SS2Log.Error("DropPod spawn failed!");
                         return;
                     }
-                    var body = spawnResult.spawnedInstance.GetComponent<CharacterMaster>().GetBody();
+                    var master = spawnResult.spawnedInstance.GetComponent<CharacterMaster>();
+                    var body = master.GetBody();
                     if (body)
                     {
-                        if (body.inventory)
+                        if (master.inventory && eliteDef != null) // too early for body to link to master
                         {
-                            body.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
-                            body.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
+                            master.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
+                            master.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
                             EquipmentIndex equipmentIndex = eliteDef?.eliteEquipmentDef?.equipmentIndex ?? EquipmentIndex.None;
                             if (equipmentIndex != EquipmentIndex.None)
                             {
-                                EquipmentLocation location = body.inventory.activeEquipmentLocation;
-                                body.inventory.SetEquipmentIndex(equipmentIndex, in location);
+                                EquipmentLocation location = master.inventory.activeEquipmentLocation;
+                                master.inventory.SetEquipmentIndex(equipmentIndex, in location);
                             }
                         }
 
@@ -322,21 +323,23 @@ namespace SS2.Components
                             SS2Log.Error("DropPod swarm spawn failed!");
                             return;
                         }
-                        var body = spawnResult.spawnedInstance.GetComponent<CharacterMaster>().GetBody();
+
+                        var master = spawnResult.spawnedInstance.GetComponent<CharacterMaster>();
+                        var body = master.GetBody();
                         if (body)
                         {
-                            if (body.inventory)
+                            if (master.inventory && eliteDef != null)
                             {
-                                body.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
-                                body.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
+                                master.inventory.GiveItemPermanent(RoR2Content.Items.BoostHp, Mathf.RoundToInt((eliteDef.healthBoostCoefficient - 1f) * 10f));
+                                master.inventory.GiveItemPermanent(RoR2Content.Items.BoostDamage, Mathf.RoundToInt((eliteDef.damageBoostCoefficient - 1f) * 10f));
                                 EquipmentIndex equipmentIndex = eliteDef?.eliteEquipmentDef?.equipmentIndex ?? EquipmentIndex.None;
                                 if (equipmentIndex != EquipmentIndex.None)
                                 {
-                                    EquipmentLocation location = body.inventory.activeEquipmentLocation;
-                                    body.inventory.SetEquipmentIndex(equipmentIndex, in location);
+                                    EquipmentLocation location = master.inventory.activeEquipmentLocation;
+                                    master.inventory.SetEquipmentIndex(equipmentIndex, in location);
                                 }
                             }
-                            
+
 
                             var rewards = body.GetComponent<DeathRewards>();
                             if (rewards)

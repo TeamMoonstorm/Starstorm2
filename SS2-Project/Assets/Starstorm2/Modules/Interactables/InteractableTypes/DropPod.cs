@@ -251,6 +251,8 @@ namespace SS2.Interactables
 
             dropPodController.itemDropTable = SS2Assets.LoadAsset<BasicPickupDropTable>("dtDropPod", SS2Bundle.Interactables);
 
+            var childLocator = interactablePrefab.transform.Find("Base/mdlEscapePod/").GetComponent<ChildLocator>();
+            GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("BrokenPodVFX", SS2Bundle.Interactables), childLocator.FindChild("BatteryAttachmentPoint"));
 
             PaintDetailsBelow details = interactablePrefab.AddComponent<PaintDetailsBelow>();
             details.influenceOuter = 2;
