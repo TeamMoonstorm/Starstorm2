@@ -149,7 +149,7 @@ namespace EntityStates.Events
 
             if (isAuthority)
             {
-                if (stormController.stormStartTime.hasPassed)
+                if (startTime.hasPassed)
                 {
                     outer.SetNextState(new Storm { stormLevel = 1, lerpDuration = 15f });
                 }
@@ -157,7 +157,7 @@ namespace EntityStates.Events
         }
 
         private static float peacefulPlayerFraction = 0.32f;
-        private static float peacefulTime = 7f;
+        private static float peacefulTime = 12f;
         // if theres not much going on, start the storm a bit earlier
         // TODO: mess around with different conditions
         private bool ShouldSkip()
@@ -220,7 +220,7 @@ namespace EntityStates.Events
         private static float durationVariance = 0.4f;
 
         // Storm elite spawning values
-        private static int eliteDecayDuration = 50;
+        private static int eliteDecayDuration = 45;
         private static int bossEliteLevel = 3;
         private static int eliteLevel = 2;
         private static float eliteChancePerExtraLevelCoefficient = 1.6f;
@@ -238,8 +238,8 @@ namespace EntityStates.Events
         private static float ballMinSpawnDistance = 10f;
         private static float ballMaxSpawnDistance = 120f;
 
-        private static float teleporterBallInitialSpawnTime = 40f;
-        private static float teleporterBallSpawnInterval = 15f;
+        private static float teleporterBallInitialSpawnTime = 45f;
+        private static float teleporterBallSpawnInterval = 30f;
         private static float teleporterBallSpawnMaxDistance = 55f;
 
         private float ballSpawnStopwatch;
@@ -259,8 +259,8 @@ namespace EntityStates.Events
 
         // miniboss wave values
         private static float minibossWaveAnticipationTime = 8f;
-        private static float minibossWaveInterval = 60f;
-        private static float baseMinibossWaveCredits = 150f;
+        private static float minibossWaveInterval = 70f;
+        private static float baseMinibossWaveCredits = 100f;
         private static int maxMinibossWaves = 4;
         private static int maxMinibossMonsters = 3;
         private static float minibossDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.2f;
@@ -294,19 +294,21 @@ namespace EntityStates.Events
             stormController.StartBarAnimation(stormLevel: stormLevel);
             stormController.SetBarActive(true); // in case we skipped calm
 
-            stormController.SetSceneCombatDirectorsActive(false); // delay monster spawning until we spawn our wave. for dramatic effect.
-            monsterWaveDelay = baseMonsterWaveDelay;
-            if (stormLevel == 1) // im just stupid man
-            {
-                // storm1 wave spawns instantly since theres no weather bar animation
-                monsterWaveDelay = 0;
-            }
+            
 
             isPermanent = stormController.IsPermanent && this.stormLevel >= stormController.MaxStormLevel;
 
             eliteChanceInterval = UnityEngine.Random.Range(minEliteChanceInterval, maxEliteChanceInterval);
 
             SetHooks();
+            // jank but gotta disable directors after sethooks since we need CombatDirector.instancesList first
+            stormController.SetSceneCombatDirectorsActive(false); // delay monster spawning until we spawn our wave. for dramatic effect.
+            monsterWaveDelay = baseMonsterWaveDelay;
+            if (stormLevel == 1) // im just stupid man
+            {
+                // storm1 wave spawns instantly since theres no weather bar animation
+                monsterWaveDelay = 1;
+            }
         }
 
         public override void FixedUpdate()
@@ -329,13 +331,14 @@ namespace EntityStates.Events
             // spawn monster wave on a cinematic delay
             if (fixedAge >= monsterWaveDelay && !hasSpawnedMonsterWave)
             {
+                hasSpawnedMonsterWave = true;
                 stormController.SetSceneCombatDirectorsActive(true);
-                float monsterCredit = baseMonsterWaveCredits + monsterWaveCreditsPerExtraLevel * (1 - stormLevel);
+                float monsterCredit = baseMonsterWaveCredits + (monsterWaveCreditsPerExtraLevel * (stormLevel - 1));
                 SpawnMonsterWave(monsterCredit);
             }
 
-            // spawn miniboss waves, increasing in intensity over time, up to teleporter boss-ish level
-            if (stormLevel >= eliteLevel) /////////////////////////////////////////////////// split into separate states plz
+            // spawn miniboss waves, increasing in intensity over time, up to teleporter boss-ish level. only before tp
+            if ((!TeleporterInteraction.instance || TeleporterInteraction.instance.isIdle) && stormLevel >= eliteLevel) /////////////////////////////////////////////////// split into separate states plz
             {
                 minibossWaveStopwatch += Time.fixedDeltaTime;
                 if (minibossWaveStopwatch >= minibossWaveInterval - minibossWaveAnticipationTime)
@@ -348,14 +351,13 @@ namespace EntityStates.Events
                     minibossWavesSpawned++;
 
                     stormController.SetSceneCombatDirectorsActive(true);
-                    SpawnBall(null, ballMinSpawnDistance, ballMaxSpawnDistance);
+                    //SpawnBall(null, ballMinSpawnDistance, ballMaxSpawnDistance); // too many balls
 
                     int i = Mathf.Min(minibossWavesSpawned, maxMinibossWaves);
                     float monsterCredit = i * baseMinibossWaveCredits * Mathf.Pow(Run.instance.compensatedDifficultyCoefficient, 0.5f);
                     SpawnMinibossWave(monsterCredit);
                 }
             }
-            
 
 
             // Update elite chance
@@ -384,7 +386,7 @@ namespace EntityStates.Events
                     SpawnBall(TeleporterInteraction.instance.transform, 0f, teleporterBallSpawnMaxDistance);
                 }
             }
-            else
+            else if (stormLevel >= eliteLevel) ///////////////////////////////////////////////////////////////////////////////////////////////////////////
             {
                 ballSpawnStopwatch -= Time.fixedDeltaTime;
                 if (ballSpawnStopwatch <= 0)
@@ -434,8 +436,8 @@ namespace EntityStates.Events
 
         public override void OnExit()
         {
-            UnsetHooks();
             stormController.SetSceneCombatDirectorsActive(true);
+            UnsetHooks();
 
             base.OnExit();
         }
@@ -454,7 +456,8 @@ namespace EntityStates.Events
                     if (combatDirector && Stage.instance)
                     {
                         DirectorCard monsterCard = SelectMonsterCard(monsterCredit, maxMinibossMonsters, 1, combatDirector.rng);
-                        ActivateCombatDirector(combatDirector, monsterCredit, monsterCard);
+                        if (StormController.shouldLog) SS2Log.Info($"EntityStates.Events.Storm: Spawning {monsterCard.spawnCard.name} miniboss with {monsterCredit} credits");
+                        ActivateMinibossDirector(combatDirector, monsterCredit, monsterCard);
                     }
                 }
             }
@@ -466,6 +469,7 @@ namespace EntityStates.Events
 
             director.enabled = true;
             director.monsterCredit += monsterCredit;
+            director.maximumNumberOfSpawnsPerWaveOverride = maxMinibossMonsters;
             director.OverrideCurrentMonsterCard(directorCard);
             director.onSpawnedServer.AddListener(ModifyMinibossWave);
             director.monsterSpawnTimer = 0;
@@ -485,7 +489,6 @@ namespace EntityStates.Events
         }
 
 
-
         private void SpawnMonsterWave(float baseMonsterCredit)
         {
             var monsterEncounterPrefab = SS2Assets.LoadAsset<GameObject>("StormMonsterEncounter", SS2Bundle.Events);
@@ -500,6 +503,7 @@ namespace EntityStates.Events
                     {
                         float monsterCredit = baseMonsterCredit * Stage.instance.entryDifficultyCoefficient;
                         DirectorCard monsterCard = SelectMonsterCard(monsterCredit, maxMonsters, 1, combatDirector.rng);
+                        if (StormController.shouldLog) SS2Log.Info($"EntityStates.Events.Storm: Spawning {monsterCard.spawnCard.name} wave with {monsterCredit} credits");
                         ActivateCombatDirector(combatDirector, monsterCredit, monsterCard);
                     }
                 }
@@ -628,6 +632,8 @@ namespace EntityStates.Events
             TeleporterInteraction.onTeleporterChargedGlobal -= OnTeleporterChargedGlobal;
             if (NetworkServer.active)
             {
+                stormController.SetSceneCombatDirectorsActive(true);
+
                 // removelistener makes it so we cant add it back in the next state's onenter. (wtf?????)
                 CombatDirector bossDirector = TeleporterInteraction.instance?.bossDirector;
                 if (bossDirector && stormLevel >= bossEliteLevel)

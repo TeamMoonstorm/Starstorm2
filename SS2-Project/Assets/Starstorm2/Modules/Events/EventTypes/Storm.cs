@@ -8,6 +8,9 @@ using RiskOfOptions;
 using Stage = R2API.DirectorAPI.Stage;
 using System.Collections.Generic;
 using UnityEngine;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using System;
 
 namespace SS2
 {
@@ -37,21 +40,14 @@ namespace SS2
             On.RoR2.CharacterModel.UpdateOverlays += CharacterModel_UpdateOverlays;
 
             shieldOverlayMaterial = SS2Assets.LoadAsset<Material>("matEnergyShieldStorm", SS2Bundle.Events);
+            BuffOverlays.AddBuffOverlay(SS2Assets.LoadAsset<BuffDef>("BuffStorm", SS2Bundle.Events), shieldOverlayMaterial);
             ContentUtil.AddContentFromAssetCollection(SS2Content.SS2ContentPack, SS2Assets.LoadAsset<ExtendedAssetCollection>("acStorm", SS2Bundle.Events));
             yield break;
         }
 
-        // replace base shield material with new storm shield
+        // skip adding the standard shield overlay if the body has BuffStorm
         private static void CharacterModel_UpdateOverlays(On.RoR2.CharacterModel.orig_UpdateOverlays orig, CharacterModel self)
         {
-            void AddOverlay(Material overlayMaterial, bool condition)
-            {
-                if (self.activeOverlayCount < CharacterModel.maxOverlays && condition)
-                {
-                    self.currentOverlays[self.activeOverlayCount++] = overlayMaterial;
-                }
-            }
-
             float realActualRealShield = 0f;
             if (self.body)
             {
@@ -59,10 +55,10 @@ namespace SS2
 
                 if (self.body.HasBuff(SS2Content.Buffs.BuffStorm)) 
                 {
-                    AddOverlay(shieldOverlayMaterial, self.body.healthComponent.shield > 0f);
-                    self.body.healthComponent.shield = 0f;// jank as fuck but this makes the method skip the base shield overlay
+                    self.body.healthComponent.shield = 0f;// jank as fuck but this makes the method skip the base shield overlay. 
+                    // cant add the overlay here because overlays get reset at the start of UpdateOverlays
                 }
-                
+
             }
             orig(self);
             if (self.body)
@@ -78,8 +74,8 @@ namespace SS2
             {
                 if (ReworkedStorm.value)
                 {
-                    float shieldFraction = 0.01f * 5f + 2.5f * (stack - 1);
-                    args.baseShieldAdd += sender.maxHealth * shieldFraction;
+                    float shieldPercent = 8f + 3f * (stack - 1);
+                    args.baseShieldAdd += sender.maxHealth * shieldPercent * 0.01f; // maybe shields are interesting but theres too much happening during storms
                     //args.damageMultAdd += 0.1f * stack; // i dont like damage
                     args.attackSpeedMultAdd += 0.08f * (stack - 1);
                     args.moveSpeedMultAdd += 0.1f * stack;

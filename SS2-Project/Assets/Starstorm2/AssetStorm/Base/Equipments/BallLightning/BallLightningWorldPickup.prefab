@@ -123,6 +123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: 1
+  maintainDefault: 0
 --- !u!135 &5777490424780163375
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -155,7 +156,7 @@ MonoBehaviour:
   spawnHeight: 2.5
   minForwardSpeed: 2
   maxForwardSpeed: 8
-  yVelocityCoefficient: 0.2
+  yVelocityCoefficient: 0.1
 --- !u!114 &7746424952430863360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10341,7 +10342,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 8
+  m_Radius: 12
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6180789535646315487
 MonoBehaviour:

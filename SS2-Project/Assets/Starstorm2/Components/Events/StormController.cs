@@ -114,15 +114,23 @@ namespace SS2
             }
             stormController.ForceStormLevel(level);
         }
+        [ConCommand(commandName = "storm_log", flags = (ConVarFlags.Cheat), helpText = "Toggle Storm logging.")]
+        private static void CCToggleLog(ConCommandArgs args)
+        {
+            shouldLog = !shouldLog;
+            SS2Log.Debug($"Storm logging active: {shouldLog}");
+        }
         [ConCommand(commandName = "storm_debug", flags = (ConVarFlags.Cheat), helpText = "Toggle Storm debugging.")]
         private static void CCToggleDebug(ConCommandArgs args)
         {
             debug = !debug;
+            SS2Log.Debug($"Storm debugging active: {debug}");
         }
         [ConCommand(commandName = "storm_enable", flags = (ConVarFlags.Cheat), helpText = "Toggle storm progression.")]
         private static void CCToggleEnabled(ConCommandArgs args)
         {
             debugEnabled = !debugEnabled;
+            SS2Log.Debug($"Storm enabled: {debugEnabled}");
             if (instance) instance.stormStateMachine.enabled = false;
         }
         #endregion
@@ -180,7 +188,7 @@ namespace SS2
         [NonSerialized]
         public bool hasStarted;
 
-        private List<CombatDirector> sceneCombatDirectors;
+        private List<CombatDirector> coreCombatDirectors;
         public WeightedSelection<DirectorCard> monsterCards { get; private set; }
 
         private void OnEnable()
@@ -204,7 +212,7 @@ namespace SS2
         {
             this.stormStateMachine = base.GetComponent<EntityStateMachine>();
             stormStateMachine.enabled = debugEnabled;
-            sceneCombatDirectors = new List<CombatDirector>();
+            coreCombatDirectors = new List<CombatDirector>();
         }
 
         private void Start()
@@ -225,7 +233,7 @@ namespace SS2
             IsPermanent = Run.instance.GetEventFlag("PermanentStorms");
             if (DirectorCore.instance)
             {
-                DirectorCore.instance.GetComponentsInChildren<CombatDirector>(sceneCombatDirectors);
+                DirectorCore.instance.GetComponentsInChildren<CombatDirector>(coreCombatDirectors);
             }
             GenerateMonsterCardSelection();
 
@@ -283,7 +291,7 @@ namespace SS2
         }
         public void SetSceneCombatDirectorsActive(bool active)
         {
-            foreach (var combatDirector in sceneCombatDirectors)
+            foreach (var combatDirector in coreCombatDirectors)
             {
                 combatDirector.enabled = active;
             }

@@ -5,7 +5,6 @@ using UnityEngine.Networking;
 using SS2.UI;
 using SS2;
 using static SS2.UI.WeatherBarController;
-using TreeEditor;
 
 namespace EntityStates.Events
 {
@@ -157,12 +156,18 @@ namespace EntityStates.Events
                 noise = Util.Remap(noise, noiseValues.cutoffMin, noiseValues.cutoffMax, -1f, 1f);
                 noise *= noiseValues.strength;
 
-                scroll += noise;
 
-                //clamp scroll to current storm level segment
+                //clamp noise so it doesnt go past a segment
+                // jank as fuck
                 float scrollMin = stormLevel + Mathf.Epsilon;
                 float scrollMax = stormLevel + 1 - Mathf.Epsilon;
-                scroll = Mathf.Clamp(scroll, scrollMin, scrollMax);
+                float maxOrMinScroll = Mathf.Clamp(scroll, scrollMin, scrollMax);
+                float maxDelta = maxOrMinScroll - scroll;
+                noise = Mathf.Clamp(noise, -maxDelta, maxDelta);
+
+                scroll += noise;
+
+                
             }
 
             calculatedScroll = scroll;
