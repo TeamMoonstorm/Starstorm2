@@ -38,7 +38,7 @@ namespace SS2.Items
         [FormatToken(token, FormatTokenAttribute.OperationTypeEnum.MultiplyByN, 100, 4)]
         public static float needleDamageCoefficientPerStack = 0.25f;
 
-        public static float needleProcCoefficient = 0.7f;
+        public static float needleProcCoefficient = 0.5f;
         public static float needleStrikeInterval = 0.115f;
 
         private static GameObject _procEffect;
