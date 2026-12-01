@@ -14,26 +14,23 @@ namespace SS2.Equipments
 {
     public class AffixPurple : SS2EliteEquipment
     {
-   
         public override SS2AssetRequest<EliteAssetCollection> AssetRequest => SS2Assets.LoadAssetAsync<EliteAssetCollection>("acAffixPurple", SS2Bundle.Equipments);
         public static DotController.DotIndex poisonDotIndex;
         public static DamageAPI.ModdedDamageType poison;
         private static GameObject poisonEffect;
-        private static GameObject projectilePrefab;
         private static GameObject explosionEffect;
-
+        private static GameObject attachmentPrefab;
         // TODO: Make configurable
-        private static float projectileDamageCoefficient = .3f;
-        private static float onHitRadius = 1.2f;
-        private static float onHitDamageCoefficient = 0.1f;
+        private static float onHitRadius = 1.8f;
+        private static float onHitDamageCoefficient = 0.2f;
         private static float poisonDamageCoefficient = 0.15f;
         private static float poisonDuration = 3f;
 
         public override void Initialize()
         {
+            attachmentPrefab = SS2Assets.LoadAsset<GameObject>("AffixPurpleAttachment", SS2Bundle.Equipments);
             explosionEffect = SS2Assets.LoadAsset<GameObject>("PoisonPurpleExplosionEffect", SS2Bundle.Equipments);
             poisonEffect = SS2Assets.LoadAsset<GameObject>("PoisonPurpleEffect", SS2Bundle.Equipments);
-            projectilePrefab = SS2Assets.LoadAsset<GameObject>("PoisonBombProjectile", SS2Bundle.Equipments);
             var dot = SS2Assets.LoadAsset<GameObject>("PoisonBombDotZone", SS2Bundle.Equipments);
             
             // damage coefficient is 1 per second so we can multiply it when applying
@@ -44,7 +41,18 @@ namespace SS2.Equipments
             IL.RoR2.DotController.EvaluateDotStacksForType += EvaluateDotStacksForType;
             On.RoR2.GlobalEventManager.OnHitAllProcess += OnHitAllProcess;
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
+            On.RoR2.CharacterBody.AddOrRemoveEliteItemBehavior += CharacterBody_AddOrRemoveEliteItemBehavior;
         }
+
+        private void CharacterBody_AddOrRemoveEliteItemBehavior(On.RoR2.CharacterBody.orig_AddOrRemoveEliteItemBehavior orig, CharacterBody self, BuffDef buffDef, bool add)
+        {
+            orig(self, buffDef, add);
+            if (buffDef == SS2Content.Buffs.bdElitePurple)
+            {
+                self.AddItemBehavior<AffixPurpleBehavior>(add ? 1 : 0);
+            }
+        }
+
         public override bool IsAvailable(ContentPack contentPack) => SS2Config.enableBeta;
         public override bool Execute(EquipmentSlot slot)
         {
@@ -56,6 +64,41 @@ namespace SS2.Equipments
         public override void OnEquipmentObtained(CharacterBody body)
         {
         }
+
+        public class AffixPurpleBehavior : CharacterBody.ItemBehavior
+        {
+            private void Update()
+            {
+                if (!NetworkServer.active)
+                {
+                    return;
+                }
+                bool shouldAttach = stack > 0 && body && body.healthComponent && body.healthComponent.alive;
+                if (attachmentInstance != shouldAttach)
+                {
+                    if (shouldAttach)
+                    {
+                        attachmentInstance = UnityEngine.Object.Instantiate<GameObject>(attachmentPrefab);
+                        attachmentInstance.GetComponent<NetworkedBodyAttachment>().AttachToGameObjectAndSpawn(body.gameObject, null);
+                        return;
+                    }
+                    UnityEngine.Object.Destroy(attachmentInstance);
+                    attachmentInstance = null;
+                }
+            }
+
+            private void OnDisable()
+            {
+                if (attachmentInstance)
+                {
+                    UnityEngine.Object.Destroy(attachmentInstance);
+                }
+            }
+
+            private GameObject attachmentInstance;
+        }
+
+        #region Hooks
         // aoe on hit
         private void OnHitAllProcess(On.RoR2.GlobalEventManager.orig_OnHitAllProcess orig, GlobalEventManager self, DamageInfo damageInfo, GameObject hitObject)
         {
@@ -155,6 +198,8 @@ namespace SS2.Equipments
                 SS2Log.Fatal("AffixPurple.EvaluateDotStacksForType: ILHook failed.");
             }
         }
+        #endregion
+
         // basically temporaryvisualeffect
         public class PurplePoisonDebuff : BaseBuffBehaviour
         {
@@ -179,129 +224,6 @@ namespace SS2.Equipments
             private void OnDestroy()
             {
                 if (effectInstace) Destroy(effectInstace);
-            }
-        }
-        // fire projectiles with prediction
-        public sealed class AffixPurpleBehavior : BaseBuffBehaviour
-        {
-            [BuffDefAssociation]
-            private static BuffDef GetBuffDef() => SS2Content.Buffs.bdElitePurple;
-            private static float projectileLaunchInterval = 13f;
-            private static float maxTrackingDistance = 60f;
-            private static float minDistance = 8f;
-            private static float maxLaunchDistance = 40f;
-            private static float timeToTarget = 1f;
-            private static float timeVariance = 0.3f;
-            private static float minSpread = 1f;
-            private static float maxSpread = 3f;
-            private static float spreadPerProjectile = 18f;           
-            
-            private float projectileTimer;
-            private EntityStates.TitanMonster.FireFist.Predictor predictor; // might as well use this lol
-            private SphereSearch sphereSearch;
-            private int numProjectiles;
-            private void OnEnable()
-            {
-                predictor = new EntityStates.TitanMonster.FireFist.Predictor(base.transform);
-                sphereSearch = new SphereSearch();
-                switch(base.characterBody.hullClassification)
-                {
-                    case HullClassification.Human: 
-                        numProjectiles = 1;
-                        break;
-                    case HullClassification.Golem:
-                        numProjectiles = 2;
-                        break;
-                    case HullClassification.BeetleQueen:
-                        numProjectiles = 3;
-                        break;
-                    default:
-                        numProjectiles = 2;
-                        break;
-                }
-                projectileTimer = projectileLaunchInterval - 6f;
-            }
-
-            private void FixedUpdate()
-            {
-                if (base.characterBody.healthComponent.alive && NetworkServer.active)
-                {
-                    projectileTimer += Time.fixedDeltaTime;
-
-                    // Periodically launch projectiles that create poison AOE fields
-                    if(!predictor.hasTargetTransform && projectileTimer >= projectileLaunchInterval - 0.5f)
-                    {                     
-                        sphereSearch.radius = maxTrackingDistance;
-                        sphereSearch.origin = base.characterBody.corePosition;
-                        sphereSearch.mask = LayerIndex.entityPrecise.mask;
-                        sphereSearch.RefreshCandidates();
-                        TeamMask mask = TeamMask.allButNeutral;
-                        mask.RemoveTeam(base.characterBody.teamComponent.teamIndex);
-                        sphereSearch.FilterCandidatesByHurtBoxTeam(mask);
-                        sphereSearch.FilterCandidatesByDistinctHurtBoxEntities();                      
-                        HurtBox[] hurtBoxes = sphereSearch.GetHurtBoxes();
-                        if (hurtBoxes.Length > 0)
-                        {
-                            int targetIndex = UnityEngine.Random.Range(0, hurtBoxes.Length - 1);
-                            HurtBox hurtBox = hurtBoxes[targetIndex];
-                            if (hurtBox)
-                            {
-                                this.predictor.SetTargetTransform(hurtBox.transform);
-                            }
-                        }
-                    }
-                    predictor.Update();
-                    if (projectileTimer >= projectileLaunchInterval)
-                    {
-                        projectileTimer = 0f;
-                        FireProjectiles();
-                    }
-                }
-            }
-
-            void FireProjectiles()
-            {
-                // pick target position. try predicting first, then pick random if failed
-                Vector3 origin = base.characterBody.corePosition;
-                Vector3 targetPosition = origin;
-                float timeToTarget = UnityEngine.Random.Range(-timeVariance, timeVariance) + AffixPurpleBehavior.timeToTarget;
-                bool predicted = predictor.isPredictionReady && predictor.GetPredictedTargetPosition(timeToTarget, out targetPosition);
-                if (!predicted)
-                {
-                    Vector2 offset = UnityEngine.Random.insideUnitCircle * maxLaunchDistance;
-                    targetPosition = origin;
-                    targetPosition.x += offset.x;
-                    targetPosition.z += offset.y;
-                }
-                predictor = new EntityStates.TitanMonster.FireFist.Predictor(base.transform);
-                // calculate trajectory (speed and direction) to get to target position
-                // horizontal speed and flight time is constant. solving for vertical speed and direction
-
-                //raycasting. maybe good maybe not
-                //Ray ray = new Ray(origin, targetPosition - origin);
-                //Vector3 point = ray.GetPoint(maxLaunchDistance);             
-                //if (Util.CharacterRaycast(base.gameObject, ray, out var raycastHit, maxLaunchDistance, LayerIndex.CommonMasks.bullet, QueryTriggerInteraction.Ignore))
-                //{
-                //    point = raycastHit.point;
-                //}
-                Vector3 point = targetPosition;
-                Vector3 toTarget = point - origin;
-                Vector2 toTargetH = new Vector2(toTarget.x, toTarget.z);
-                float hDistance = toTargetH.magnitude;
-                Vector2 toTargetHDirection = toTargetH / hDistance;
-                hDistance = Mathf.Clamp(hDistance, minDistance, maxLaunchDistance);                                      
-                float vSpeed = Trajectory.CalculateInitialYSpeed(timeToTarget, toTarget.y);
-                float hSpeed = hDistance / timeToTarget;
-                Vector3 velocity = new Vector3(toTargetHDirection.x * hSpeed, vSpeed, toTargetHDirection.y * hSpeed);
-                float trueSpeed = velocity.magnitude;
-                Vector3 aimDirection = velocity.normalized;
-
-                for (int i = 0; i < numProjectiles; i++)
-                {                  
-
-                    Vector3 spreadDirection = Util.ApplySpread(aimDirection, minSpread + spreadPerProjectile*i, maxSpread + spreadPerProjectile*i, 1, 1);
-                    ProjectileManager.instance.FireProjectile(projectilePrefab, origin, Util.QuaternionSafeLookRotation(spreadDirection), base.gameObject, base.characterBody.damage * projectileDamageCoefficient, 0f, false, DamageColorIndex.Default, null, trueSpeed, null);
-                }
             }
         }
     }

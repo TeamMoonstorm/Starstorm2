@@ -19,6 +19,9 @@ GameObject:
   - component: {fileID: 138228749256929219}
   - component: {fileID: 3208960092164745264}
   - component: {fileID: 5345537789310281483}
+  - component: {fileID: 6025972124258702982}
+  - component: {fileID: 8740427504882718209}
+  - component: {fileID: 1336458885421123127}
   m_Layer: 14
   m_Name: PoisonBombProjectile
   m_TagString: Untagged
@@ -85,7 +88,7 @@ Rigidbody:
   m_Mass: 50
   m_Drag: 0
   m_AngularDrag: 0.05
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -116,6 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &1887592698929830433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +140,7 @@ MonoBehaviour:
     damageType: 0
     damageTypeExtended: 0
     damageSource: 0
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &953619981383591143
@@ -153,17 +158,27 @@ MonoBehaviour:
   catalogIndex: -1
   ghostPrefab: {fileID: 5491722639517189450, guid: 3a90eb553e06b0e44a41f1a9e735efa5,
     type: 3}
+  ghostPrefabAddress:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: ChirrFireSpitBomb
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
-  flightSoundLoop: {fileID: 0}
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
+  flightSoundLoop: {fileID: 11400000, guid: 90b009fac38c3a1498e86b3bc0fa8a49, type: 2}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
   localCollisionHappened: 0
   procCoefficient: 1
+  combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &1478515898672125597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,12 +193,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lifetime: 6
   lifetimeExpiredEffect: {fileID: 0}
-  desiredForwardSpeed: 70
-  updateAfterFiring: 0
-  enableVelocityOverLifetime: 0
+  desiredForwardSpeed: 12
+  updateAfterFiring: 1
+  enableVelocityOverLifetime: 1
   velocityOverLifetime:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -1
+      outSlope: -1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: -1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
@@ -202,16 +235,19 @@ MonoBehaviour:
   m_Script: {fileID: -317677761, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  falloffModel: 0
+  falloffModel: 2
   blastRadius: 7
   blastDamageCoefficient: 1
   blastProcCoefficient: 1
   blastAttackerFiltering: 0
+  blastAttackOriginPreference: 1
   bonusBlastForce: {x: 0, y: 0, z: 0}
   canRejectForce: 1
   projectileHealthComponent: {fileID: 0}
   explosionEffect: {fileID: 6972869262159158147, guid: 89e2c9937469e3d4ba6d9f24b6946134,
     type: 3}
+  preserveExplosionScale: 0
+  blastImpactEffect: {fileID: 0}
   preserveExplosionOrientation: 0
   explosionSoundString: 
   fireChildren: 1
@@ -226,7 +262,11 @@ MonoBehaviour:
   rangeRollDegrees: 0
   minPitchDegrees: 0
   rangePitchDegrees: 0
+  minYawDegrees: 0
+  rangeYawDegrees: 0
   useLocalSpaceForChildren: 0
+  useChildRotation: 0
+  childInheritsRotation: 0
   applyDot: 0
   dotIndex: -1
   dotDuration: 0
@@ -235,22 +275,25 @@ MonoBehaviour:
   maxStacksFromAttacker: 4294967295
   calculateTotalDamage: 0
   totalDamageMultiplier: 0
+  timedDebuffs: []
   impactEffect: {fileID: 0}
+  expiredEffect: {fileID: 0}
   lifetimeExpiredSoundString: 
   lifetimeExpiredSound: {fileID: 0}
   offsetForLifetimeExpiredSound: 0
   destroyOnEnemy: 1
+  detonateOnEnemy: 0
   destroyOnWorld: 1
   destroyOnDistance: 0
   maxDistance: 0
   impactOnWorld: 1
   timerAfterImpact: 0
-  lifetime: 5
+  lifetime: 3
   lifetimeAfterImpact: 0
   lifetimeRandomOffset: 0
   minimumPhysicsStepsToKeepAliveAfterImpact: 0
+  onlyFireChildrenOnWorld: 0
   transformSpace: 0
-  explodeOnLifeTimeExpiration: 1
 --- !u!114 &3208960092164745264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,3 +327,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   localTorque: {x: 5000, y: 0, z: 0}
   randomize: 1
+  forceModeToApply: 0
+--- !u!114 &6025972124258702982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8211630325068300671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 717380117, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8740427504882718209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8211630325068300671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1839950351, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yAxisOnly: 0
+  useAuthorityNotServer: 0
+  rotationSpeed: 90
+  modifySpeedOverTime: 0
+  maxRotationSpeed: 0
+  minRotationSpeed: 0
+  rotationChangePerSecond: 0
+--- !u!114 &1336458885421123127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8211630325068300671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -343225066, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lookRange: 1000
+  lookCone: 180
+  targetSearchInterval: 1
+  onlySearchIfNoTarget: 1
+  allowTargetLoss: 0
+  testLoS: 1
+  ignoreAir: 0
+  canTargetNeutral: 0
+  flierAltitudeTolerance: Infinity
+  sortMode: 3
+  onNewTargetFound:
+    m_PersistentCalls:
+      m_Calls: []
+  onTargetLost:
+    m_PersistentCalls:
+      m_Calls: []
