@@ -13,6 +13,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	428808189	Play_nemmerc_special			\Default Work Unit\Nemesis Mercenary\Play_nemmerc_special	
 	429550690	ExecutionerPrimaryCrit			\Default Work Unit\Executioner\ExecutionerPrimaryCrit	
 	430199870	NemmandoDecisiveStrikeFire			\Default Work Unit\Nemmando\NemmandoDecisiveStrikeFire	
+	520359398	Play_elite_poison_bomb_loop			\Default Work Unit\Elites\Play_elite_poison_bomb_loop	
 	566193013	ExecutionerGainCharge			\Default Work Unit\Executioner\ExecutionerGainCharge	
 	571024191	HottestSauce			\Default Work Unit\Items\HottestSauce	
 	576705642	Play_nemmerc_secondary_lunge			\Default Work Unit\Nemesis Mercenary\Play_nemmerc_secondary_lunge	
@@ -92,9 +93,11 @@ Event	ID	Name			Wwise Object Path	Notes
 	2635526886	WayfarerDeath			\Default Work Unit\Wayfarer\WayfarerDeath	
 	2657646628	NemmandoChargeDecisive			\Default Work Unit\Nemmando\NemmandoChargeDecisive	
 	2661831180	ChirrLeafHit			\Default Work Unit\Chirr\ChirrLeafHit	
+	2690080234	Play_elite_purple_bomb_charge			\Default Work Unit\Elites\Play_elite_purple_bomb_charge	
 	2730174275	ChirrSprintLoop			\Default Work Unit\Chirr\ChirrSprintLoop	
 	2747610824	Play_ChirrSpitBombLoop			\Default Work Unit\Chirr\Play_ChirrSpitBombLoop	
 	2772373803	NemmandoFireBeam2			\Default Work Unit\Nemmando\NemmandoFireBeam2	
+	2783428244	Stop_elite_poison_bomb_loop			\Default Work Unit\Elites\Stop_elite_poison_bomb_loop	
 	2787513641	FollowerIdleStop			\Default Work Unit\Follower\FollowerIdleStop	
 	2800331071	SigilActivation			\Default Work Unit\Items\SigilActivation	
 	2808251015	RefabricatorAction			\Default Work Unit\Interactables\RefabricatorAction	
@@ -124,7 +127,10 @@ Event	ID	Name			Wwise Object Path	Notes
 	3281564634	Play_item_revolver_fire			\Default Work Unit\Items\Play_item_revolver_fire	
 	3284465828	CrypticSourceFire			\Default Work Unit\Items\CrypticSourceFire	
 	3331522399	NemmandoSubmissionReady			\Default Work Unit\Nemmando\NemmandoSubmissionReady	
+	3333327935	Play_elite_purple_bomb_shoot			\Default Work Unit\Elites\Play_elite_purple_bomb_shoot	
+	3350077740	Play_elite_purple_explosion			\Default Work Unit\Elites\Play_elite_purple_explosion	
 	3396808549	ExecutionerSupercharge			\Default Work Unit\Executioner\ExecutionerSupercharge	
+	3446499761	Play_elite_purple_bomb_explode			\Default Work Unit\Elites\Play_elite_purple_bomb_explode	
 	3463916741	ChirrGrabThrow			\Default Work Unit\Chirr\ChirrGrabThrow	
 	3464571447	ProcAmulet			\Default Work Unit\Items\ProcAmulet	
 	3490687111	Play_runshroom_explode			\Default Work Unit\Runshroom\Play_runshroom_explode	
@@ -186,6 +192,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	83181747	WayfarerVO3	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\cry1_v2_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Boss\Wayfarer\idleVO\WayfarerVO3		157446
 	83732315	rushrum_spawn1	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\rushrum_spawn1_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Monster\Runshroom\RunshroomSpawn\rushrum_spawn1		70893
 	83880130	item_proc_universalcharger	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_crypticsource_start_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\item_proc_universalcharger		97647
+	85090839	elite_purple_bomb_explode-03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_explode-03_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_explode\elite_purple_bomb_explode-03		107994
 	86342755	item_proc_droneOnKill_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_droneOnKill_03_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\DroidHeadHead\item_proc_droneOnKill_03		67139
 	86974721	item_proc_erraticgadget_chain_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_erraticgadget_chain_01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\ErraticGadget\EraticGadgetChain\item_proc_erraticgadget_chain_01		29699
 	88535758	utilityhitground	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\utilityhitground_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\utilityhitground		129532
@@ -205,10 +212,12 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	143798756	revolver_fire_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\revolver_fire_01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\Revolver\revolver_fire\revolver_fire_01		36286
 	148389898	chirr_step_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\chirr_step_03_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\Step\chirr_step_03		8951
 	162523517	pump1	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\pump1_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Mercenary\nemmerc_primary_reload\pump1		42706
+	173268757	elite_purple_bomb_shoot-02	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_shoot-02_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_explosion\elite_purple_bomb_shoot-02		51572
 	174116591	NemmandoChargeBeam	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\NemmandoChargeBeam_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Commando\NemmandoChargeBeam		27100
 	174347869	ExecutionerPrimaryCrit	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\ExecutionerPrimaryCrit_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Executioner\ExecutionerPrimaryCrit		79192
 	175474904	knifee_NM_pull_3	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\knifee_NM_pull_3_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Mercenary\brian\knifee_NM_pull_3		64838
 	176429966	WayfarerVO2	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\cry4_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Boss\Wayfarer\idleVO\WayfarerVO2		229471
+	184684188	elite_purple_bomb_explode-02	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_explode-02_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_explode\elite_purple_bomb_explode-02		97198
 	190741910	283971483	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\283971483_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\LeafHit\283971483		16145
 	191170539	leather	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\leather_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Mercenary\nemmerc_secondary_lunge\leather		17323
 	198216687	FollowerIdle	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\babyidle_DBD11281.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Monster\Follower\FollowerIdle		661001
@@ -269,6 +278,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	475386721	rushrum_spawn2	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\rushrum_spawn2_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Monster\Runshroom\RunshroomSpawn\rushrum_spawn2		68426
 	483753104	item_proc_soulonkillPickup_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_soulonkillPickup_01_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\item_proc_soulonkillPickup_01		34315
 	501237402	revolver_fire_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\revolver_fire_03_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\Revolver\revolver_fire\revolver_fire_03		35179
+	526129405	elite_purple_bomb_explode-04	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_explode-04_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_explode\elite_purple_bomb_explode-04		104664
 	530421127	WastelanderShoot3	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\WastelanderShoot3_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Executioner\WastelanderShoot\WastelanderShoot3		23184
 	536607324	EtherealPillarImpact	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\pillarimpactsofter_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Ethereal\EtherealPillarImpact		151046
 	542275635	primarydick2	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\primarydick2_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\CSS\primarydick2		43630
@@ -284,6 +294,8 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	603837612	VoidAmbience3	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\VoidAmbience3_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\VoidAmbience\VoidAmbience3		708912
 	608395035	185609577	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\185609577_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\FireLeaves\185609577		14785
 	611920055	revolver_fire_05	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\revolver_fire_05_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\Revolver\revolver_fire\revolver_fire_05		35220
+	614083938	elite_purple_bomb_charge_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_charge_01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_charge\elite_purple_bomb_charge_01		104014
+	622043795	elite_purple_bomb_charge_02	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_charge_02_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_charge\elite_purple_bomb_charge_02		104999
 	632799382	chirr_sprint_loop_04	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\chirr_sprint_loop_04_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\sprintLoop\chirr_sprint_loop_04		131655
 	634299537	final	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\Futuristic Shotgun Single Shot_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Mercenary\final		20952
 	634982983	RainAmbience1	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\RainAmbience1_17A248E1.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Environment\Ambience\Ambient\RainAmbience1		692526
@@ -310,6 +322,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	765481400	item_proc_erraticgadget_chain_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_erraticgadget_chain_03_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\ErraticGadget\EraticGadgetChain\item_proc_erraticgadget_chain_03		27240
 	765878089	GrabStart	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\642772478_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\GrabStart		31370
 	768523229	SpitBombImpact	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\secondaryhit_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\SpitBombImpact		172943
+	789001145	elite_purple_bomb_charge_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_charge_03_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_charge\elite_purple_bomb_charge_03		100010
 	805104243	DecisiveStrike	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\DecisiveStrike_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Commando\DecisiveStrike		90464
 	805234572	DashStart	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\dash1_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\DashStart		29533
 	808118117	EtherealBell	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\belltest_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Ethereal\EtherealBell		237907
@@ -348,6 +361,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	988688764	rushrum_charge1	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\rushrum_charge1_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Monster\Runshroom\RunshroomCharge\rushrum_charge1		66256
 	991143574	item_proc_moltencoin_02	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_moltencoin_02_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\MoltenCoin\item_proc_moltencoin_02		34991
 	997055151	WayfarerBigLampLoop	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\lamp_loop_DBD11281.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Boss\Wayfarer\WayfarerBigLampLoop		234214
+	997294549	elite_purple_bomb_shoot-03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_shoot-03_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_explosion\elite_purple_bomb_shoot-03		50419
 	1004062252	rushrum_spawn3	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\rushrum_spawn3_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Monster\Runshroom\RunshroomSpawn\rushrum_spawn3		68663
 	1004833416	chirr_step_05	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\chirr_step_05_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\Step\chirr_step_05		11058
 	1016269948	ExecutionerSpecialActivate	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\ExecutionerSpecialActivate_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Executioner\ExecutionerSpecialActivate		84824
@@ -355,10 +369,12 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	1020440952	idle	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\idle_DBD11281.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Boss\Wayfarer\idleLoop\idle		680579
 	1021366694	item_proc_moltencoin_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_moltencoin_01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\MoltenCoin\item_proc_moltencoin_01		37362
 	1027913659	WastelanderShootIon2	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\WastelanderShootIon2_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Executioner\WastelanderShootIon\WastelanderShootIon2		25426
+	1036503094	elite_purple_bomb_shoot-01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_shoot-01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_explosion\elite_purple_bomb_shoot-01		53063
 	1037024320	chirr_sprint_loop_03	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\chirr_sprint_loop_03_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Chirr\sprintLoop\chirr_sprint_loop_03		132261
 	1040351984	item_proc_droneOnKill_01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\item_proc_droneOnKill_01_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\DroidHeadHead\item_proc_droneOnKill_01		66190
 	1040636062	NemmandoShoot1	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\NemmandoShoot1_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Commando\NemmandoShoot\NemmandoShoot1		68054
 	1041292032	Lightning augury	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\Augury\Lightning augury_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Items\Augury\Lightning augury		359101
+	1046234981	elite_purple_bomb_explode-01	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\elite_purple_bomb_explode-01_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\Poison\elite_purple_bomb_explode\elite_purple_bomb_explode-01		113436
 	1057107243	sheathesound	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\sheathesound_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Commando\sheathesound		19997
 	1061145637	emp_spawn_v3_6	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\emp_spawn_v3.6_28044A83.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Enemies\Affixes\emp_spawn_v3_6		247218
 	1072703392	NemmandoFireBeam	C:\Users\natep\Documents\GitHub\Starstorm2\SS2-Project\WwiseProject\.cache\Windows\SFX\NemmandoFireBeam_874B2913.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX Mixer\Survivors\Nemesis Commando\NemmandoFireBeam		19895

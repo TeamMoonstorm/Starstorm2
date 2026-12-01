@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: 1478515898672125597}
   - component: {fileID: 138228749256929219}
   - component: {fileID: 3208960092164745264}
-  - component: {fileID: 5345537789310281483}
   - component: {fileID: 6025972124258702982}
   - component: {fileID: 8740427504882718209}
   - component: {fileID: 1336458885421123127}
@@ -163,7 +162,7 @@ MonoBehaviour:
     m_SubObjectName: 
     m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
-  startSound: ChirrFireSpitBomb
+  startSound: Play_elite_purple_bomb_shoot
   cannotBeDeleted: 0
   doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
@@ -313,21 +312,6 @@ MonoBehaviour:
   singletonArrayIndex: -1
   serverPosition: {x: 0, y: 0, z: 0}
   serverRotation: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5345537789310281483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8211630325068300671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -132178706, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  localTorque: {x: 5000, y: 0, z: 0}
-  randomize: 1
-  forceModeToApply: 0
 --- !u!114 &6025972124258702982
 MonoBehaviour:
   m_ObjectHideFlags: 0

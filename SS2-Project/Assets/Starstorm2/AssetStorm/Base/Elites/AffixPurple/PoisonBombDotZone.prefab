@@ -235,6 +235,7 @@ GameObject:
   - component: {fileID: 1202093916789636490}
   - component: {fileID: 742420365725199525}
   - component: {fileID: 175266900973856305}
+  - component: {fileID: 6784622520119133533}
   m_Layer: 14
   m_Name: Sphere
   m_TagString: Untagged
@@ -307,6 +308,64 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6784622520119133533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830799684135574737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -2051541306, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alphaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.85
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -6.666668
+      outSlope: -6.666668
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  timeMax: 4
+  decal: {fileID: 0}
+  pauseTime: 0
+  destroyOnEnd: 0
+  disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
+  time: 0
+  initialyEnabled: 0
+  OnFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  continueExistingAfterTimeMaxIsReached: 0
 --- !u!1 &8809384681245087348
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,9 +523,9 @@ MonoBehaviour:
   startRadius: 7
   endRadius: 12
   fireFrequency: 5
-  damageCoefficientPerSecond: 1
+  damageCoefficientPerSecond: 0.5
   procCoefficientPerSecond: 0
-  lifetime: 3
+  lifetime: 4
   scaledTransforms:
   - {fileID: 1757207608490342584}
   impactEffect: {fileID: 7721743075558770445, guid: 7e50c26a924e81f4f8e924d6b3e294a6,

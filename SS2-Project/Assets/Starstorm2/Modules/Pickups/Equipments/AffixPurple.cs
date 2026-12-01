@@ -23,7 +23,7 @@ namespace SS2.Equipments
         // TODO: Make configurable
         private static float onHitRadius = 1.8f;
         private static float onHitDamageCoefficient = 0.2f;
-        private static float poisonDamageCoefficient = 0.15f;
+        private static float poisonDamageCoefficient = 0.1f;
         private static float poisonDuration = 3f;
 
         public override void Initialize()

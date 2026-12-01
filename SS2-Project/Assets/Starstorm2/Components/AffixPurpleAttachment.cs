@@ -15,18 +15,19 @@ namespace SS2
     public class AffixPurpleAttachment : MonoBehaviour, INetworkedBodyAttachmentListener
     {
         [Header("Affix Properties")]
-        private static float cooldownAfterFiring = 10f;
-        private static float offsetAboveCharacterBody = 1.5f;
-        private static float initialCooldown = 2f;
+        private static float cooldownAfterFiring = 15f;
+        private static float offsetAboveCharacterBody = 2f;
+        private static float initialCooldown = 5f;
 
         [Header("Projectile Parameters")]
         public GameObject projectilePrefab;
-        private static float damageCoefficient;
-        private static float force;
-        private static float chargeDuration = 2f;
+        private static float damageCoefficient = 0.5f;
+        private static float force = 0f;
+        private static float chargeDuration = 2.5f;
         private static float speedOverride = 12f;
-        private static float targetSearchDistance = 48f;
+        private static float targetSearchDistance = 32f;
         private static float targetSearchInterval = 0.25f;
+        private static float maxTargetRotation = 180f;
 
         [Header("VFX")]
         public GameObject modelPrefab;
@@ -48,6 +49,10 @@ namespace SS2
         private void Start()
         {
             sphereSearch = new SphereSearch();
+        }
+        private void OnEnable()
+        {
+            fireDelayTimer = chargeDuration;
         }
         private void FixedUpdate()
         {
@@ -71,27 +76,31 @@ namespace SS2
                 fireDelayTimer = chargeDuration;
             }
 
-            searchStopwatch -= Time.fixedDeltaTime;
-            if (searchStopwatch <= 0f && !target)
+            if (cooldownTimer <= 0f)
             {
-                searchStopwatch += targetSearchInterval;
-
-                target = SearchForTarget();
-                if (target != null)
+                searchStopwatch -= Time.fixedDeltaTime;
+                if (searchStopwatch <= 0f && !target)
                 {
-                    shouldFireProjectile = true;
+                    searchStopwatch += targetSearchInterval;
+
+                    target = SearchForTarget();
+                    if (target != null)
+                    {
+                        shouldFireProjectile = true;
+                    }
                 }
-            }
 
-            if (shouldFireProjectile)
-            {
-                fireDelayTimer -= Time.fixedDeltaTime;
-                if (fireDelayTimer <= 0f)
+                if (shouldFireProjectile)
                 {
-                    SetModelActive(false);
-                    FireProjectile();
-                    shouldFireProjectile = false;
-                    cooldownTimer = cooldownAfterFiring;
+                    fireDelayTimer -= Time.fixedDeltaTime;
+                    if (fireDelayTimer <= 0f)
+                    {
+                        SetModelActive(false);
+                        FireProjectile();
+                        shouldFireProjectile = false;
+                        cooldownTimer = cooldownAfterFiring;
+                        fireDelayTimer = chargeDuration;
+                    }
                 }
             }
         }
@@ -224,6 +233,13 @@ namespace SS2
             }
             CharacterBody attachedBody = networkedBodyAttachment.attachedBody;
             Vector3 forward = attachedBody.characterDirection ? attachedBody.characterDirection.forward : attachedBody.transform.forward;
+            
+            if (target)
+            {
+                Vector3 between = target.transform.position - modelObject.transform.position;
+                forward = Vector3.RotateTowards(forward, between, Mathf.Deg2Rad * maxTargetRotation, 0f);
+            }
+
             if (projectileLaunchVFX)
             {
                 EffectData effectData = new EffectData
