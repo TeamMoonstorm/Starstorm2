@@ -190,7 +190,7 @@ namespace EntityStates.LampBoss
 
     public class OwieMyLamp : BaseState
     {
-        private static float duration = 3f;
+        private static float duration = 2f;
         private static string enterSoundString;// = "WayfarerBigLampDeath";
         public override void OnEnter()
         {

@@ -12,6 +12,7 @@ namespace SS2
         public float cycleInterval = 0.2f;
         public BuffDef buffDef;
         public float buffDuration = 0.3f;
+        public float percentHealPerSecond = 0.1f;
 
         private BullseyeSearch bullseyeSearch = new BullseyeSearch();
         private List<HurtBox> cycleTargets = new List<HurtBox>();
@@ -85,11 +86,25 @@ namespace SS2
             dest.AddRange(bullseyeSearch.GetResults());
         }
 
+        private bool CanBuff(CharacterBody body)
+        {
+            return body.bodyIndex != Monsters.Lamp.BodyIndex && body.bodyIndex != Monsters.LampBoss.BodyIndex && body.gameObject != gameObject
+        }
+
         private void DebuffBodyServer(CharacterBody body)
         {
-            if (body.bodyIndex != Monsters.Lamp.BodyIndex && body.bodyIndex != Monsters.LampBoss.BodyIndex && body.gameObject != gameObject)
+            if (CanBuff(body))
             {
                 body.AddTimedBuff(this.buffDef, buffDuration);
+
+                if (percentHealPerSecond > 0)
+                {
+                    float percentHealthValue = body.healthComponent.fullCombinedHealth * percentHealPerSecond * cycleInterval;
+                    body.healthComponent.AddBarrier(percentHealthValue);
+
+                    FriendManager.instance.SpawnDamageNumber(gameObject, percentHealthValue, body.corePosition, false, SS2.Monsters.Lamp.barrierDamageColor, ignoreTeam: true);
+                }
+                
             }
             if (FriendlyFireManager.ShouldSplashHitProceed(body.healthComponent, teamComponent.teamIndex))
             {

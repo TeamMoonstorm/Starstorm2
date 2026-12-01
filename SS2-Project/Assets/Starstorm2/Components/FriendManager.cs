@@ -50,25 +50,25 @@ namespace SS2
 
 		}
 
-        public void SpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, DamageColorIndex damageColorIndex)
+        public void SpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, DamageColorIndex damageColorIndex, bool ignoreTeam)
         {
-            TeamComponent teamComponent = null;
-            if (attacker)
-            {
-                teamComponent = attacker.GetComponent<TeamComponent>();
-            }
-            DamageNumberManager.instance.SpawnDamageNumber(damage, position, crit, teamComponent ? teamComponent.teamIndex : TeamIndex.None, damageColorIndex);
+            RpcSpawnDamageNumber(attacker, damage, position, crit, (int)damageColorIndex, ignoreTeam);
         }
 
         [ClientRpc]
-        public void RpcSpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, int damageColorIndex)
+        public void RpcSpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, int damageColorIndex, bool ignoreTeam)
         {
             TeamComponent teamComponent = null;
             if (attacker)
             {
                 teamComponent = attacker.GetComponent<TeamComponent>();
             }
-            DamageNumberManager.instance.SpawnDamageNumber(damage, position, crit, teamComponent ? teamComponent.teamIndex : TeamIndex.None, (DamageColorIndex)damageColorIndex);
+            var teamIndex = teamComponent ? teamComponent.teamIndex : TeamIndex.None;
+            if (ignoreTeam)
+            {
+                teamIndex = TeamIndex.Player; // if team is None or Monster, SpawnDamageNumber changes the color
+            }
+            DamageNumberManager.instance.SpawnDamageNumber(damage, position, crit, teamIndex, (DamageColorIndex)damageColorIndex);
         }
 
         [ClientRpc]

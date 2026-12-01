@@ -144,7 +144,7 @@ namespace EntityStates.Lamp
                 float flatHealthValue = healRate * tickInterval;
                 target.healthComponent.AddBarrier(percentHealthValue + flatHealthValue);
 
-                FriendManager.instance.SpawnDamageNumber(gameObject, percentHealthValue + flatHealthValue, target.transform.position, false, SS2.Monsters.Lamp.barrierDamageColor);
+                FriendManager.instance.SpawnDamageNumber(gameObject, percentHealthValue + flatHealthValue, target.transform.position, false, SS2.Monsters.Lamp.barrierDamageColor, ignoreTeam: true);
             }
             else
             {
