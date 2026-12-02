@@ -18,6 +18,7 @@ namespace EntityStates.CloneDrone
         public static float dropUpVelocityStrength = -5f;
         public static float dropForwardVelocityStrength = 3f;
         public static GameObject targetIndicatorVfxPrefab;
+        private static float radius = 5f;
         public GenericPickupController gpc;
         public GameObject target;
 
@@ -170,13 +171,14 @@ namespace EntityStates.CloneDrone
         {
             base.FixedUpdate();
             characterBody.moveSpeed = originalMoveSpeed * 0.1f;
-            if (!target)
+            bool anyAllyInRadius = CheckAllyInRadius();
+            if (!target || !anyAllyInRadius)
             {
-                //Debug.Log("was interrupted grabbing item");
-                skillLocator.primary.rechargeStopwatch *= 0.25f; //as a treat
+                skillLocator.primary.RechargeFraction(0.975f);
                 outer.SetNextStateToMain();
                 return;
             }
+
             if (fixedAge >= duration)
             {
                 outer.SetNextStateToMain();
@@ -188,8 +190,48 @@ namespace EntityStates.CloneDrone
 
         }
 
+        private bool CheckAllyInRadius()
+        {
+            if (!target)
+            {
+                return false;
+            }
+            bool anyAllyPlayerControlled = false;
+            int playersInRadius = 0;
+            int alliesInRadius = 0;
+            foreach(var teamMember in TeamComponent.GetTeamMembers(teamComponent.teamIndex))
+            {
+                if (teamMember)
+                {
+                    if (teamMember.body.isPlayerControlled)
+                    {
+                        anyAllyPlayerControlled = true;
+                    }
+                    Vector3 between = teamMember.transform.position - target.transform.position;
+                    if (between.sqrMagnitude <= radius * radius)
+                    {
+                        alliesInRadius++;
+                        if (teamMember.body.isPlayerControlled)
+                        {
+                            playersInRadius++;
+                        }
+                    }
+                }
+            }
+            if (anyAllyPlayerControlled)
+            {
+                return playersInRadius > 0;
+            }
+            else
+            {
+                return alliesInRadius > 0;
+            }
+        }
+
         public void CreateClone()
         {
+            gameObject.GetComponent<SS2.Components.CloneDroneCooldownComponent>()?.OnCloneFinished();
+
             GenericPickupController.CreatePickupInfo info = new GenericPickupController.CreatePickupInfo
             {
                 prefabOverride = CloneDroneDamaged.pickupPrefab,
