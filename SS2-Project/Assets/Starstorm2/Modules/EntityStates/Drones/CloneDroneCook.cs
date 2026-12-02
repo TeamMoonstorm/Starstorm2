@@ -45,6 +45,7 @@ namespace EntityStates.CloneDrone
         private GameObject sparksObj;
         private GameObject lightObj;
         private GameObject startObj;
+        private GameObject circle;
 
         private GameObject glowMesh;
         private MeshRenderer glowMeshRenderer;
@@ -117,6 +118,12 @@ namespace EntityStates.CloneDrone
                         startTransform.position = FindModelChild(spawnMuzzle).position;
                         startTransform.SetParent(FindModelChild(spawnMuzzle).transform);
                         startObj = startTransform.gameObject;
+                    }
+
+                    Transform indicator = cl.FindChild("AreaIndicator");
+                    if (indicator)
+                    {
+                        circle = indicator.gameObject;
                     }
                 }
             }
@@ -260,7 +267,7 @@ namespace EntityStates.CloneDrone
 
             //set stock to 0 again :slight_smile:
             skillLocator.primary.DeductStock(1);
-
+            
             //destroy sparks effect
             if (sparksObj != null)
                 Destroy(sparksObj);
@@ -280,8 +287,16 @@ namespace EntityStates.CloneDrone
             {
                 charModel.baseRendererInfos[2].defaultMaterial = SS2Assets.LoadAsset<Material>("matCloneDroneNoLight", SS2Bundle.Interactables); ;
             }
-                    
 
+            if (circle)
+            {
+                circle.transform.SetParent(null, true);
+                foreach (var scale in circle.GetComponents<ObjectScaleCurve>()) // theres 2 and we swap thme
+                {
+                    scale.enabled = !scale.enabled;
+                }    
+                circle.GetComponent<DestroyOnTimer>().enabled = true;
+            }
         }
 
         public override void OnSerialize(NetworkWriter writer)
