@@ -247,8 +247,8 @@ namespace EntityStates.Events
         // Monster wave values
         // refactor never..................
         private static float baseMonsterWaveDelay = 6f;
-        private static float baseMonsterWaveCredits = 28f;
-        private static float monsterWaveCreditsPerExtraLevel = 18f;
+        private static float baseMonsterWaveCredits = 45f;
+        private static float monsterWaveCreditsPerExtraLevel = 45f;
         private static float monsterWaveEliteChancePerExtraLevel = 33f;
         private static int maxMonsters = 6;
         private static float combatDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.4f;
@@ -266,6 +266,7 @@ namespace EntityStates.Events
         private static float minibossDirectorMonsterCreditSubtractionCoefficientNumberValue = 0.2f;
         private int minibossWavesSpawned;
         private float minibossWaveStopwatch;
+        private static bool minibossDuringTeleporterEvent = true;
 
         public float lerpDuration;
         public int stormLevel;
@@ -337,8 +338,9 @@ namespace EntityStates.Events
                 SpawnMonsterWave(monsterCredit);
             }
 
-            // spawn miniboss waves, increasing in intensity over time, up to teleporter boss-ish level. only before tp
-            if ((!TeleporterInteraction.instance || TeleporterInteraction.instance.isIdle) && stormLevel >= eliteLevel) /////////////////////////////////////////////////// split into separate states plz
+            // spawn miniboss waves, increasing in intensity over time, up to teleporter boss-ish level. only before tp (unles...)))
+            bool canSpawnMiniboss = (minibossDuringTeleporterEvent || !TeleporterInteraction.instance || TeleporterInteraction.instance.isIdle);
+            if (canSpawnMiniboss && stormLevel >= eliteLevel) /////////////////////////////////////////////////// split into separate states plz
             {
                 minibossWaveStopwatch += Time.fixedDeltaTime;
                 if (minibossWaveStopwatch >= minibossWaveInterval - minibossWaveAnticipationTime)

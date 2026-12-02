@@ -8,6 +8,52 @@ using static SS2.UI.WeatherBarController;
 
 namespace EntityStates.Events
 {
+    // Remap weather bar scroll value. used during calm to make it more pleasant when transitioning to rain
+    public class RemapWeatherBar : EntityState
+    {
+        private static float remapIn = .03f; // the final 3% of (actual) scroll
+        private static float remapOut = .15f; // will be made to look like the final 15% of scroll
+        // and the first 97% of scroll will be made to look like the first 85% of scroll
+
+        int stormLevel = -1;
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            if (stormLevel == -1)
+            {
+                stormLevel = StormController.instance.currentLevel;
+            }
+
+            WeatherBarController.calcScroll += CalculateScroll;
+        }
+        public override void OnExit()
+        {
+            base.OnExit();
+
+            WeatherBarController.calcScroll -= CalculateScroll;
+        }
+
+        private void CalculateScroll(ref float scroll, float deltaTime)
+        {
+            
+            float cutoffIn = 1f - remapIn;
+            float cutoffOut = 1f - remapOut;
+            if (scroll < cutoffIn)
+            {
+                // 0%-97% becomes 0%-85%
+                scroll = Util.Remap(scroll, 0f, cutoffIn, 0f, cutoffOut);
+            }
+            else if (scroll >= cutoffIn)
+            {
+                // 97%-100% becomes 85%-100%
+                scroll = Util.Remap(scroll, cutoffIn, 1f, cutoffOut, 1f);
+            }
+
+            scroll += stormLevel;
+        }
+    }
+
     // replace the default scrolling of WeatherBarController with fancy animated values and noise. This runs on the StormController object, not the weather bar itself.
     public class AnimateWeatherBar : EntityState
     {
@@ -98,6 +144,7 @@ namespace EntityStates.Events
                 fractionStart = 0;
                 subState = SubState.Idle; // stupid idiot
                                           // when going from calm -> storm 1, skip the animation and just start at 0
+                                          // TODO: separate states instead of one biggun
                                           // TODO: just pass values into this state instead of calculating it here!!
             }
         }
@@ -159,15 +206,16 @@ namespace EntityStates.Events
 
                 //clamp noise so it doesnt go past a segment
                 // jank as fuck
-                float scrollMin = stormLevel + Mathf.Epsilon;
-                float scrollMax = stormLevel + 1 - Mathf.Epsilon;
-                float maxPosDelta = Mathf.Min(scrollMax - scroll, noise);
-                float maxNegDelta = Mathf.Max(scrollMin - scroll, noise);
-                noise = Mathf.Clamp(noise, maxNegDelta, maxPosDelta);
+                if (subState == SubState.Idle)
+                {
+                    float scrollMin = stormLevel + Mathf.Epsilon;
+                    float scrollMax = stormLevel + 1 - Mathf.Epsilon;
+                    float maxPosDelta = Mathf.Min(scrollMax - scroll, noise);
+                    float maxNegDelta = Mathf.Max(scrollMin - scroll, noise);
+                    noise = Mathf.Clamp(noise, maxNegDelta, maxPosDelta);
+                }
 
                 scroll += noise;
-
-                
             }
 
             calculatedScroll = scroll;
