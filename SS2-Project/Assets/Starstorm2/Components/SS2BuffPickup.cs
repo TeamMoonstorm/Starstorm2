@@ -36,8 +36,17 @@ namespace SS2.Components
                     if (countdown)
                     {
                         // buffs as a countdown timer, like bands
+                        int initialBuffCount = body.GetBuffCount(buffDef);
+                        body.ClearTimedBuffs(buffDef.buffIndex); // remove all current stacks, then readd them. resets the timers so the countdown works properly.
+
                         int stackDuration = 1;
-                        while (stackDuration <= buffDuration)
+                        float maxBuffStacks = buffDuration + initialBuffCount;
+                        if (maxStacks != -1f && maxBuffStacks > maxStacks)
+                        {
+                            maxBuffStacks = maxStacks;
+                        }
+
+                        while (stackDuration <= maxBuffStacks)
                         {
                             if (maxStacks != -1)
                             {

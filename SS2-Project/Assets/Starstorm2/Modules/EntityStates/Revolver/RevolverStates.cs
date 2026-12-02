@@ -102,6 +102,7 @@ namespace EntityStates.Revolver
 
         private GameObject attacker;
         private GameObject victim;
+        private HealthComponent victimHealthComponent;
         private float damageValue;
         private float procCoefficient;
         private bool crit;
@@ -143,6 +144,11 @@ namespace EntityStates.Revolver
                 procChainMask = controller.procChainMask;
                 crit = controller.crit;
 
+                if (victim)
+                {
+                    victimHealthComponent = victim.GetComponent<HealthComponent>();
+                }
+
                 target = SearchForTarget();
             }
 
@@ -175,10 +181,11 @@ namespace EntityStates.Revolver
         private HurtBox SearchForTarget()
         {
             // first shot always on initial target, then roll for random targets
-            bool pickRandomTarget = shotsFired > 0 && Util.CheckRoll(randomTargetChance + shotsFired * randomTargetChancePerShot);
+            bool victimIsDead = !victimHealthComponent || !victimHealthComponent.alive;
+            bool pickRandomTarget = shotsFired > 0 && (victimIsDead || Util.CheckRoll(randomTargetChance + shotsFired * randomTargetChancePerShot));
             HurtBox target = null;
 
-            if (pickRandomTarget || !victim)
+            if (pickRandomTarget)
             {
                 TeamMask filter = TeamMask.allButNeutral;
                 filter.RemoveTeam(teamFilter.teamIndex);

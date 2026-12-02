@@ -2387,6 +2387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1847178636615319047}
   - component: {fileID: 1745879913362642958}
+  - component: {fileID: 6540417352256186312}
   - component: {fileID: 1745863263527786316}
   - component: {fileID: 1731630806172643529}
   - component: {fileID: 1746193306923123812}
@@ -2438,6 +2439,24 @@ MonoBehaviour:
   soundName: 
   disregardZScale: 0
   applyScaleFirst: 0
+--- !u!114 &6540417352256186312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848900742597160107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 816898038, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vfxPriority: 1
+  vfxIntensity: 0
+  DoNotPool: 0
+  DoNotCullPool: 0
+  optionalLights: []
+  secondaryParticleSystem: []
 --- !u!114 &1745863263527786316
 MonoBehaviour:
   m_ObjectHideFlags: 0
