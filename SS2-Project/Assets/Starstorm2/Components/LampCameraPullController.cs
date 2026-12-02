@@ -88,7 +88,7 @@ namespace SS2
 
         private bool CanBuff(CharacterBody body)
         {
-            return body.bodyIndex != Monsters.Lamp.BodyIndex && body.bodyIndex != Monsters.LampBoss.BodyIndex && body.gameObject != gameObject
+            return body.bodyIndex != Monsters.Lamp.BodyIndex && body.bodyIndex != Monsters.LampBoss.BodyIndex && body.gameObject != gameObject;
         }
 
         private void DebuffBodyServer(CharacterBody body)
