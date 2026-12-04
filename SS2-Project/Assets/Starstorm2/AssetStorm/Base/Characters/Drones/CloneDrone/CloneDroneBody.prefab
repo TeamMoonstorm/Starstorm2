@@ -194,12 +194,14 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: SS2_DRONE_CLONE_NAME
   subtitleNameToken: 
   bodyFlags: 4194306
+  bodyTags: 
   lavaCooldown: 0.2
   shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
@@ -263,6 +265,7 @@ MonoBehaviour:
   limitCooldown: 0
   minCooldownCoefficient: 0
   hullClassification: 0
+  isFlier: 1
   portraitIcon: {fileID: 2800000, guid: eacd5e13b02bac44f8674c3cb9b56c4b, type: 3}
   bodyColor: {r: 0.27450982, g: 0.5372549, b: 0.67058825, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
@@ -270,7 +273,6 @@ MonoBehaviour:
   hideExtraEffects: 0
   altDeathBodyName: 
   vehicleIdleStateMachine: []
-  isNotFlying: 0
   currentVehicle: {fileID: 0}
   preferredPodPrefab: {fileID: 0}
   preferredInitialStateType:
@@ -554,6 +556,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &5936025042182263305
 MonoBehaviour:
@@ -694,6 +697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0245a69919a235047b7a4a8d8bd19d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxClonesPerStage: 3
   defaultMat: {fileID: 2100000, guid: 9d0d1198351a60d4c97193af565293ef, type: 2}
   disableMat: {fileID: 2100000, guid: e6b4ed978be0ac94cb50c49fba3997cb, type: 2}
 --- !u!114 &5330192725601398605
@@ -731,6 +735,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &-2121479208317820031
 MonoBehaviour:
@@ -1207,6 +1212,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 7842773353600469425}
   indexInGroup: 0

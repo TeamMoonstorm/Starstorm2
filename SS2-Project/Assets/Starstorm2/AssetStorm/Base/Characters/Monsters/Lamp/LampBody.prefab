@@ -238,13 +238,16 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: SS2_LAMP_BODY_NAME
   subtitleNameToken: 
   bodyFlags: 0
+  bodyTags: 
   lavaCooldown: 0.2
+  shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
   mainRootSpeed: 0
   baseMaxHealth: 90
@@ -270,18 +273,18 @@ MonoBehaviour:
   levelAttackSpeed: 0
   levelCrit: 0
   levelArmor: 0
-  amputatedMaxHealth: 0
-  amputateMaxHealthMinimum: 1
   extraSecondaryFromSkill: 0
   extraSpecialFromSkill: 0
+  hasConsumedSprintDamageReadyBuffServer: 0
   increaseDamageOnMultiKillItemDisplayUpdater: {fileID: 0}
   allSkillsDisabled: 0
   isTeleporting: 0
   boostAllStatsDisplay: {fileID: 0}
-  currentGrowthNectarBuffCount: 0
-  maxGrowthNectarBuffCount: 0
+  alwaysAim: 0
+  canAimWhileRunning: 0
   wasLucky: 0
   spreadBloomDecayTime: 0.45
+  spreadBloomDecayWithAttackSpeed: 0
   spreadBloomCurve:
     serializedVersion: 2
     m_Curve: []
@@ -290,6 +293,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   _defaultCrosshairPrefab: {fileID: 0}
   hideCrosshair: 0
+  sprintCrosshairPrefabOverride: {fileID: 0}
+  useSprintCrosshair: 1
   canAddIncrasePrimaryDamage: 0
   knockBackFinGroundedTimer: 0
   runicLensPosition: {x: 0, y: 0, z: 0}
@@ -298,13 +303,20 @@ MonoBehaviour:
   runicLensImpactTime: 0
   runicLensMeteorReady: 0
   spawnedPickupCount: 0
+  useTemporaryPathfindingFootposition: 0
   aimOriginTransform: {fileID: 0}
+  scanOverrideTransform: {fileID: 0}
+  limitCooldown: 0
+  minCooldownCoefficient: 0
   hullClassification: 0
+  isFlier: 1
   portraitIcon: {fileID: 2800000, guid: 46d48f97956ccc74bb7c017271db0b99, type: 3}
   bodyColor: {r: 1, g: 1, b: 1, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
   isChampion: 0
+  hideExtraEffects: 0
   altDeathBodyName: 
+  vehicleIdleStateMachine: []
   currentVehicle: {fileID: 0}
   preferredPodPrefab: {fileID: 0}
   preferredInitialStateType:
@@ -312,6 +324,9 @@ MonoBehaviour:
       PublicKeyToken=null
   skinIndex: 0
   requestEquipmentFire: 0
+  requestKeyItemFire: 0
+  suspendEquipmentInputCount: 0
+  suspendKeyItemInputCount: 0
   customKillTotalStatName: 
   overrideCoreTransform: {fileID: 0}
 --- !u!114 &2322845854533822589
@@ -328,6 +343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   shield: 0
+  regainableHealth: 0
   echoDamage: 0
   barrier: 0
   magnetiCharge: 0
@@ -335,6 +351,7 @@ MonoBehaviour:
   isDefaultGodMode: 0
   globalDeathEventChanceCoefficient: 1
   body: {fileID: 8276266455115842702}
+  isRepairing: 0
   forceCulled: 0
 --- !u!114 &8343066698511313201
 MonoBehaviour:
@@ -498,6 +515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideAllyCardDisplay: 0
+  hideIndicator: 0
   _teamIndex: -1
 --- !u!114 &5215339931627508535
 MonoBehaviour:
@@ -576,9 +594,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _skillFamily: {fileID: 11400000, guid: bdb8b47a572820e43b6b2433ae6ccd2b, type: 2}
   skillName: FireOrbs
+  loadoutTitleToken: 
   hideInCharacterSelect: 0
-  baseStock: 0
-  baseRechargeStopwatch: 0
+  hideInLoadoutSelect: 0
+  skillAkEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &7568660371969347343
 MonoBehaviour:
@@ -594,9 +617,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _skillFamily: {fileID: 11400000, guid: 780e3bb9e6cc6cf40857248a28ae0d61, type: 2}
   skillName: Heal
+  loadoutTitleToken: 
   hideInCharacterSelect: 0
-  baseStock: 0
-  baseRechargeStopwatch: 0
+  hideInLoadoutSelect: 0
+  skillAkEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &5853270512817363731
 MonoBehaviour:
@@ -611,6 +639,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxInteractionDistance: 3
+  isRemoteOp: 0
+  playInteractionAnimation: 0
 --- !u!114 &4179296628412004006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,11 +686,12 @@ MonoBehaviour:
   m_Script: {fileID: -1699741063, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forcedAnimatorAtStart: {fileID: 0}
   _modelTransform: {fileID: 3953105952370777610}
   modelVisibility: {fileID: 0}
   modelBaseTransform: {fileID: 9197735076766158241}
-  modelScaleCompensation: 1
   autoUpdateModelTransform: 1
+  compensateForInitialScale: 1
   dontDetatchFromParent: 0
   noCorpse: 0
   dontReleaseModelOnDeath: 0
@@ -669,6 +700,8 @@ MonoBehaviour:
   normalizeToFloor: 0
   normalSmoothdampTime: 0.1
   normalMaxAngleDelta: 90
+  shouldOverrideLogbookModel: 0
+  logbookOverrideBodyName: 
 --- !u!114 &903737674949853323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -716,6 +749,10 @@ MonoBehaviour:
       PublicKeyToken=null
   idleStateMachine:
   - {fileID: 9117432844966720990}
+  deathAkEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   bypassDeathLayerChange: 0
 --- !u!114 &962474072067677813
 MonoBehaviour:
@@ -730,6 +767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hitThreshold: 0.1
+  hitStunCumulative: 0
   targetStateMachine: {fileID: 5215339931627508535}
   idleStateMachine:
   - {fileID: 9117432844966720990}
@@ -739,6 +777,7 @@ MonoBehaviour:
   canBeHitStunned: 1
   canBeStunned: 1
   canBeFrozen: 1
+  canBeTaunted: 1
 --- !u!114 &8457613671406238986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -754,6 +793,9 @@ MonoBehaviour:
   logUnlockableName: 
   logUnlockableDef: {fileID: 11400000, guid: 00dbe1ce366fb75429ca1e5c0fd02810, type: 2}
   bossDropTable: {fileID: 0}
+  useLogbookDropChanceOverride: 0
+  logbookDropChanceOverride: 1
+  overrideBossDropRewards: 0
   bossPickup:
     pickupName: 
 --- !u!114 &239533959399909896
@@ -771,6 +813,7 @@ MonoBehaviour:
   deathSound: 
   barkSound: 
   openSound: 
+  jumpSound: 
   landingSound: 
   fallDamageSound: 
   aliveLoopStart: FollowerIdleStart
@@ -854,6 +897,10 @@ MonoBehaviour:
   healthComponent: {fileID: 2322845854533822589}
   isBullseye: 0
   isSniperTarget: 0
+  isPriorityTarget: 0
+  isIgnoredByFriendlyProjectiles: 0
+  bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 1429974301279657674}
   indexInGroup: 2
@@ -1066,6 +1113,10 @@ MonoBehaviour:
   healthComponent: {fileID: 2322845854533822589}
   isBullseye: 1
   isSniperTarget: 1
+  isPriorityTarget: 0
+  isIgnoredByFriendlyProjectiles: 0
+  bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 1429974301279657674}
   indexInGroup: 0
@@ -1588,7 +1639,6 @@ MonoBehaviour:
   fullYaw: 0
   aimType: 0
   enableAimWeight: 0
-  UseTransformedAimVector: 0
 --- !u!114 &1429974301279657674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1606,6 +1656,7 @@ MonoBehaviour:
   - {fileID: 3501590311997857578}
   - {fileID: 7641125744661523032}
   mainHurtBox: {fileID: 997403291196401144}
+  ignoreDeactivateHurtboxes: []
   bullseyeCount: 1
 --- !u!114 &8010538123908625484
 MonoBehaviour:
@@ -1644,6 +1695,7 @@ MonoBehaviour:
   itemDisplayRuleSet: {fileID: 11400000, guid: 8352d99791dc8e74d9d29f0720bf355f, type: 2}
   autoPopulateLightInfos: 1
   gameObjectActivationTransforms: []
+  customGameObjectActivationTransforms: []
   baseRendererInfos:
   - renderer: {fileID: 5852362786677278672}
     defaultMaterialAddress:
@@ -1675,10 +1727,17 @@ MonoBehaviour:
     ignoreOverlays: 0
     hideOnDeath: 0
     ignoresMaterialOverrides: 0
+  fullBodyPing: 0
   baseLightInfos: []
+  visbilityAffectedByHollow: 0
+  constraintItemDisplaysScale: 0
+  ignoreJitterBones: 0
   corpseFade: 1
+  speedFade: 1
+  disableFade: 0
   CharacterOnScreen: 0
   visibilityChecker: {fileID: 0}
+  useHullForFadeCalc: 0
   activeOverlays: 0
   oldOverlays: 0
   hitFlashValue: 0
@@ -1702,8 +1761,12 @@ MonoBehaviour:
   focusPointTransform: {fileID: 2255730822800558710}
   cameraPositionTransform: {fileID: 2955398408203337373}
   modelRotation: {x: 0, y: 0, z: 0, w: 1}
+  modelPositionOffset: {x: 0, y: 0, z: 0}
   minDistance: 3
   maxDistance: 8
+  triggerOnLogbook:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &9206172986931743947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1779,6 +1842,9 @@ MonoBehaviour:
   animateFlowmapPower: 0
   startingFlowmapPower: 0
   maxFlowmapPower: 0
+  onlyDisablePrintingWhenFinished: 0
+  ignoreMaterialsWithPrintControllers: 0
+  allowArbitraryShader: 0
 --- !u!1 &7381040789808828390
 GameObject:
   m_ObjectHideFlags: 0
@@ -2168,6 +2234,10 @@ MonoBehaviour:
   healthComponent: {fileID: 2322845854533822589}
   isBullseye: 0
   isSniperTarget: 0
+  isPriorityTarget: 0
+  isIgnoredByFriendlyProjectiles: 0
+  bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 1429974301279657674}
   indexInGroup: 1
