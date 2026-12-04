@@ -254,6 +254,11 @@ namespace SS2.Interactables
             var childLocator = interactablePrefab.transform.Find("Base/mdlEscapePod/").GetComponent<ChildLocator>();
             GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("BrokenPodVFX", SS2Bundle.Interactables), childLocator.FindChild("BatteryAttachmentPoint"));
 
+            var basee = interactablePrefab.transform.Find("Base");
+            var alignToNormal = basee.gameObject.AddComponent<AlignToNormal>();
+            alignToNormal.maxDistance = 6f;
+            alignToNormal.offsetDistance = -2.35f;
+
             PaintDetailsBelow details = interactablePrefab.AddComponent<PaintDetailsBelow>();
             details.influenceOuter = 2;
             details.influenceInner = 1;
