@@ -11,8 +11,8 @@ namespace EntityStates.CloneDrone
     public class CloneDroneSearch : BaseSkillState
     {
         private static float duration = 0.2f;
-        private static float radius = 24f;
-        private static float itemSearchRadius = 4f;
+        private static float radius = 28f;
+        private static float itemSearchRadius = 6f;
         public static string muzzleString = "Muzzle";
         public static GameObject blastEffect;
         private ChildLocator childLocator;
@@ -90,11 +90,17 @@ namespace EntityStates.CloneDrone
             var alliesToCheck = GetAlliesInRadius(transform.position, radius);
             alliesToCheck.Sort(new System.Comparison<CharacterBody>(OrderByDistance));
             GameObject closestObject = null;
-
             for (int i = 0; i < alliesToCheck.Count; i++)
             {
+                CharacterBody ally = alliesToCheck[i];
+                if (!ally)
+                {
+                    continue;
+                }
                 List<Collider> list = CollectionPool<Collider, List<Collider>>.RentCollection();
                 sphereSearch.mask = LayerIndex.CommonMasks.interactable;
+                sphereSearch.origin = ally.transform.position;
+                sphereSearch.radius = ally.radius + itemSearchRadius;
                 sphereSearch.ClearCandidates();
                 sphereSearch.RefreshCandidates();
                 sphereSearch.FilterCandidatesByColliderEntities();
@@ -105,7 +111,7 @@ namespace EntityStates.CloneDrone
 
                 foreach (Collider c in list)
                 {
-                    GameObject obj = c.transform.parent.gameObject;
+                    GameObject obj = c.transform.root.gameObject;
                     objectList.Add(obj);
                 }
 

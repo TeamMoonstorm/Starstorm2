@@ -77,7 +77,7 @@ namespace SS2.Components
 
         private void FixedUpdate()
         {
-            if (clonesThisStage > maxClonesPerStage) // yes you can re-buy the drone to reset it. no i dont care
+            if (clonesThisStage >= maxClonesPerStage) // yes you can re-buy the drone to reset it. no i dont care
             {
                 skillLoc.primary.stock = 0;
             }

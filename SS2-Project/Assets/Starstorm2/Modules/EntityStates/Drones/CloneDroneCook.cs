@@ -18,7 +18,8 @@ namespace EntityStates.CloneDrone
         public static float dropUpVelocityStrength = -5f;
         public static float dropForwardVelocityStrength = 3f;
         public static GameObject targetIndicatorVfxPrefab;
-        private static float radius = 5f;
+        private static float radius = 8f;
+        private static float baseCooldown = 60f;
         public GenericPickupController gpc;
         public GameObject target;
 
@@ -51,6 +52,8 @@ namespace EntityStates.CloneDrone
         private MeshRenderer glowMeshRenderer;
         private Material glowMeshMat;
 
+        private float cooldown;
+        private bool canceled = false;
         private float originalMoveSpeed;
 
         public override void OnEnter()
@@ -128,7 +131,7 @@ namespace EntityStates.CloneDrone
                 }
             }
 
-            float cooldown = 60f;
+            cooldown = baseCooldown;
             duration = baseDuration;
 
             Material lightMat = (pickupTier) switch
@@ -145,6 +148,7 @@ namespace EntityStates.CloneDrone
                 ItemTier.FoodTier => foodMat,
                 ItemTier.Hex => hexMat,
                 ItemTier.Cursed => curseMat,
+                _ => t1Mat,
             };
             if (gpc._pickupState.pickupIndex.pickupDef.equipmentIndex != EquipmentIndex.None)
                 lightMat = equipMat;
@@ -181,7 +185,8 @@ namespace EntityStates.CloneDrone
             bool anyAllyInRadius = CheckAllyInRadius();
             if (!target || !anyAllyInRadius)
             {
-                skillLocator.primary.RechargeFraction(0.975f);
+                canceled = true;
+                skillLocator.primary.rechargeStopwatch += cooldown - 2.5f;
                 outer.SetNextStateToMain();
                 return;
             }
@@ -215,7 +220,8 @@ namespace EntityStates.CloneDrone
                         anyAllyPlayerControlled = true;
                     }
                     Vector3 between = teamMember.transform.position - target.transform.position;
-                    if (between.sqrMagnitude <= radius * radius)
+                    float fullRadius = radius + teamMember.body.radius;
+                    if (between.sqrMagnitude <= fullRadius * fullRadius)
                     {
                         alliesInRadius++;
                         if (teamMember.body.isPlayerControlled)
@@ -266,7 +272,10 @@ namespace EntityStates.CloneDrone
             characterBody.moveSpeed = originalMoveSpeed;
 
             //set stock to 0 again :slight_smile:
-            skillLocator.primary.DeductStock(1);
+            if (!canceled)
+            {
+                skillLocator.primary.DeductStock(1);
+            }
             
             //destroy sparks effect
             if (sparksObj != null)
@@ -291,10 +300,8 @@ namespace EntityStates.CloneDrone
             if (circle)
             {
                 circle.transform.SetParent(null, true);
-                foreach (var scale in circle.GetComponents<ObjectScaleCurve>()) // theres 2 and we swap thme
-                {
-                    scale.enabled = !scale.enabled;
-                }    
+                circle.GetComponent<ObjectScaleCurve>().enabled = true;
+                circle.transform.Find("Mesh").GetComponent<ObjectScaleCurve>().enabled = false;
                 circle.GetComponent<DestroyOnTimer>().enabled = true;
             }
         }
