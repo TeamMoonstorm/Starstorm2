@@ -4,7 +4,7 @@
     * No longer a debug build. Sorry about that!
     * Fixed Risk Of Options icons showing up as "?"
     * Removed GildedChunkSpamFix as a dependency (Thank you for your service Lordryn...)
-    * Marked Duplicator Drones, Shock Drones, Followers and Archer Bugs as isFlier 
+    * Marked Duplicator Drones, Shock Drones, Followers and Archer Bugs as isFlier which should fix AI issues
 * Survivors
     * Nemesis Commando can now read the N'Tormat alongside everyone else
 
