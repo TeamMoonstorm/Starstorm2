@@ -28694,13 +28694,16 @@ MonoBehaviour:
         m_CallState: 2
   cutoffDistance: 20
   canUseTemporaryItems: 0
+  canUseRentalItems: 1
   contextString: SS2_PEDESTAL_CONTEXT
   shouldProximityHighlight: 1
   synchronizeItemSelectionAcrossNetwork: 0
   isDelusionChoice: 0
   isRebirthChoice: 0
   allowRemoteOpInteraction: 0
+  forceAllowedTiers: []
   excludedItemsDropTable: {fileID: 0}
+  shouldCheckForMinions: 0
   includedItemsDropTable: {fileID: 0}
   chestGeneratedFrom: {fileID: 0}
   multiOptionsAvailable: 0
@@ -28716,7 +28719,9 @@ MonoBehaviour:
   m_Script: {fileID: 871971028, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useForPingHighlight: 0
   targetRenderer: {fileID: 3728295370608735390}
+  targetRendererList: []
   strength: 1
   highlightColor: 0
   CustomColor: {r: 1, g: 0, b: 1, a: 1}
@@ -28749,12 +28754,12 @@ MonoBehaviour:
   m_Script: {fileID: -1699741063, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forcedAnimatorAtStart: {fileID: 0}
   _modelTransform: {fileID: 2591465611997614065}
   modelVisibility: {fileID: 0}
   modelBaseTransform: {fileID: 2444905892250821584}
-  modelScaleCompensation: 1
-  initialScale: {x: 0, y: 0, z: 0}
   autoUpdateModelTransform: 0
+  compensateForInitialScale: 1
   dontDetatchFromParent: 1
   noCorpse: 0
   dontReleaseModelOnDeath: 0
@@ -28851,9 +28856,21 @@ MonoBehaviour:
   bossParticleEffect: {fileID: 1666572385605266216}
   voidParticleEffect: {fileID: 1666691531681853866}
   foodParticleEffect: {fileID: 0}
+  cursedParticleEffect: {fileID: 0}
+  hexParticleEffect: {fileID: 0}
+  keyItemParticleEffect: {fileID: 0}
+  pageParticleEffect: {fileID: 0}
   coloredParticleSystems: []
   temporaryItemIndicator: {fileID: 0}
+  rentalItemIndicator: {fileID: 0}
+  initialModelObject: {fileID: 0}
   highlight: {fileID: 1480968228821720891}
+  onModelDiscoveredUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onModelLostUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1480968228821720891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28866,7 +28883,9 @@ MonoBehaviour:
   m_Script: {fileID: 871971028, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useForPingHighlight: 0
   targetRenderer: {fileID: 0}
+  targetRendererList: []
   strength: 1
   highlightColor: 2
   CustomColor: {r: 1, g: 0, b: 1, a: 1}
@@ -28896,7 +28915,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2443041757034816129}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28911,7 +28930,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2443041757034816129}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: -2119659324, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
@@ -28920,6 +28939,7 @@ MonoBehaviour:
   offsetDistance: 0
   changePositionOnly: 0
   realignOnEnable: 0
+  resetOnDisable: 0
   protectForHorizontalPlacement: 0
   randomYRotationMax: 360
 --- !u!1 &2935621910336263499
