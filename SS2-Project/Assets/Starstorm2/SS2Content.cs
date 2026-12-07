@@ -455,6 +455,8 @@ namespace SS2
             public static ItemDef GalvanicCore;
 
             public static ItemDef Revolver;
+
+            public static ItemDef RelicOfTime;
         }
 
         public static class Equipments
@@ -744,6 +746,8 @@ namespace SS2
             public static BuffDef bdPowerupIce;
             public static BuffDef bdPowerupLightning;
             public static BuffDef bdPowerupEarth;
+
+            public static BuffDef bdAccelerated;
         }
 
         public static class Elites
