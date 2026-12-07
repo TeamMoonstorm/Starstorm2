@@ -185,15 +185,15 @@ namespace SS2.Items
             private TemporaryVisualEffect instance;
             private void FixedUpdate()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.BuffHitListMark));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
             }
             private void OnEnable()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.BuffHitListMark));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
             }
             private void OnDisable()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.BuffHitListMark));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
             }
         }
     }
