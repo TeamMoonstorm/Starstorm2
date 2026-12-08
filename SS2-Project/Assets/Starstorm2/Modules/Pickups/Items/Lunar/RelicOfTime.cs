@@ -41,7 +41,7 @@ namespace SS2.Items
 
         private void RecalculateStatsAPI_GetStatCoefficients(CharacterBody sender, RecalculateStatsAPI.StatHookEventArgs args)
         {
-            int buffCount = sender.GetBuffCount(SS2Content.Buffs.bdAccelerated);
+            int buffCount = sender.GetBuffCount(SS2Content.Buffs.bdAcceleration);
 
             if (buffCount > 0)
             {
@@ -67,9 +67,11 @@ namespace SS2.Items
             float intervalMultiplier = 1f;
             if (self.victimObject && self.victimBody)
             {
-                int buffCount = self.victimBody.GetBuffCount(SS2Content.Buffs.bdAccelerated);
-                intervalMultiplier = 1f + (1f / (buffCount * tickRateBonus));
+                int buffCount = self.victimBody.GetBuffCount(SS2Content.Buffs.bdAcceleration);
+
+                intervalMultiplier = 1f / (1 + (buffCount * tickRateBonus));
                 DotController.GetDotDef(dotIndex).interval *= intervalMultiplier;
+                
             }
 
             orig(self, attackerObject, duration, hitHurtBox, dotIndex, damageMultiplier, procChainMask, maxStacksFromAttacker, totalDamage, preUpgradeDotIndex);
@@ -90,12 +92,13 @@ namespace SS2.Items
             // modify dotDef interval. its used in several places in FixedUpdate so modifying it here and undoing it after is way easier than several ilhooks
             if (self.victimObject && self.victimBody)
             {
-                int buffCount = self.victimBody.GetBuffCount(SS2Content.Buffs.bdAccelerated);
-                intervalMultiplier = 1f + (1f / (buffCount * tickRateBonus));
+                int buffCount = self.victimBody.GetBuffCount(SS2Content.Buffs.bdAcceleration);
+                intervalMultiplier = 1f / (1 + (buffCount * tickRateBonus));
                 for (DotController.DotIndex dotIndex = 0; dotIndex < DotController.DotIndex.Count; dotIndex++)
                 {
                     DotController.GetDotDef(dotIndex).interval *= intervalMultiplier;
                 }
+                
             }
 
             orig(self);
@@ -158,16 +161,20 @@ namespace SS2.Items
                 {
                     attackerToBuffStack.Add(attacker, itemCount);
                 }
-                // remove current buff stacks from attacker
-                for (int i = 0; i < currentBuffCountFromAttacker; i++)
+
+                int delta = desiredBuffCountFromAttacker - currentBuffCountFromAttacker;
+                for (int i = 0; i < Mathf.Abs(delta); i++)
                 {
-                    body.RemoveBuff(SS2Content.Buffs.bdAccelerated);
+                    if (delta > 0)
+                    {
+                        body.AddBuff(SS2Content.Buffs.bdAcceleration);
+                    }
+                    else
+                    {
+                        body.RemoveBuff(SS2Content.Buffs.bdAcceleration);
+                    }
                 }
-                // use new buff count for attacker
-                for (int i = 0; i < desiredBuffCountFromAttacker; i++)
-                {
-                    body.AddBuff(SS2Content.Buffs.bdAccelerated);
-                }
+
                 attackerToBuffStack[attacker] = itemCount;
             }
             private void Awake()
@@ -180,20 +187,20 @@ namespace SS2.Items
         public sealed class BuffBehavior : BaseBuffBehaviour
         {
             [BuffDefAssociation()]
-            private static BuffDef GetBuffDef() => SS2Content.Buffs.bdAccelerated;
+            private static BuffDef GetBuffDef() => SS2Content.Buffs.bdAcceleration;
 
             private TemporaryVisualEffect instance;
             private void FixedUpdate()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAcceleration));
             }
             private void OnEnable()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAcceleration));
             }
             private void OnDisable()
             {
-                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAccelerated));
+                characterBody.UpdateSingleTemporaryVisualEffect(ref instance, buffEffect, Mathf.Max(characterBody.radius, 1), characterBody.HasBuff(SS2Content.Buffs.bdAcceleration));
             }
         }
     }

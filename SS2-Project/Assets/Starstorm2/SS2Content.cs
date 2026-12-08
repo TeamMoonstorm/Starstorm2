@@ -747,7 +747,7 @@ namespace SS2
             public static BuffDef bdPowerupLightning;
             public static BuffDef bdPowerupEarth;
 
-            public static BuffDef bdAccelerated;
+            public static BuffDef bdAcceleration;
         }
 
         public static class Elites
