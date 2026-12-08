@@ -80,6 +80,13 @@ namespace EntityStates.NemExecutioner
                 Ray aimRay = GetAimRay();
                 indicatorInstance = GameObject.Instantiate(indicatorPrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction));
                 indicatorInstance.transform.localScale = new Vector3(indicatorScale.x, indicatorScale.y, minDashDistance);
+
+                var highlighter = indicatorInstance.GetComponent<UnseenHandIndicator>();
+                if (highlighter)
+                {
+                    highlighter.caster = characterBody;
+                    highlighter.teamMask = TeamMask.GetUnprotectedTeams(teamComponent.teamIndex);
+                }
             }
         }
 

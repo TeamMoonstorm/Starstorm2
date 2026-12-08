@@ -76,7 +76,12 @@ namespace EntityStates.Executioner2
             {
                 indicatorInstance = GameObject.Instantiate(indicator);
                 indicatorInstance.transform.localScale = Vector3.one * ExecuteSlam.slamRadius;
-                indicatorInstance.GetComponent<TeamFilter>().teamIndex = teamComponent.teamIndex;
+                var highlighter = indicatorInstance.GetComponent<UnseenHandIndicator>();
+                if (highlighter)
+                {
+                    highlighter.caster = characterBody;
+                    highlighter.teamMask = TeamMask.GetUnprotectedTeams(teamComponent.teamIndex);
+                }
                 UpdateIndicator();
             }
 
