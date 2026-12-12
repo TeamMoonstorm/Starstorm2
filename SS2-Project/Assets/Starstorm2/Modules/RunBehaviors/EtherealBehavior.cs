@@ -35,10 +35,9 @@ namespace SS2
         public bool runIsEclipse;
         public int bonusLevels = 0;
         private int lastBonusLevels;
-
-
-        [SystemInitializer]
-        internal static void Init()
+        
+        [MSU.AsyncAssetLoad]
+        internal static IEnumerator Init()
         {
             //Save default level cap
             defaultLevelCap = Run.ambientLevelCap;
@@ -52,11 +51,12 @@ namespace SS2
                 On.RoR2.UI.RuleBookViewerStrip.SetData += RuleBookViewerStrip_SetData;
             }
 
-
             //Initialize related prefabs
             shrinePrefab = SS2Assets.LoadAsset<GameObject>("ShrineEthereal", SS2Bundle.Indev);
             portalPrefab = SS2Assets.LoadAsset<GameObject>("PortalStranger1", SS2Bundle.SharedStages);
             SS2Content.SS2ContentPack.networkedObjectPrefabs.Add(new GameObject[] { shrinePrefab });
+            
+            yield return null;
         }
 
         private static bool hasFixedDifficulty = false;
@@ -132,8 +132,8 @@ namespace SS2
             instance = this;
             runIsEclipse = GameModeCatalog.GetGameModeName(Run.instance.gameModeIndex) == "EclipseRun";
             Run.ambientLevelCap = defaultLevelCap;
+            Stage.onServerStageBegin += StageOnonServerStageBegin;
             Stage.onServerStageComplete += OnServerStageComplete;
-            On.RoR2.SceneDirector.Start += SceneDirector_Start;
             On.RoR2.UI.AmbientLevelDisplay.Update += AmbientLevelDisplay_Update;
         }
 
@@ -146,28 +146,26 @@ namespace SS2
         private void OnDestroy()
         {
             Run.ambientLevelCap = defaultLevelCap;
-            On.RoR2.SceneDirector.Start -= SceneDirector_Start;
+            Stage.onServerStageBegin -= StageOnonServerStageBegin;
             Stage.onServerStageComplete -= OnServerStageComplete;
             On.RoR2.UI.AmbientLevelDisplay.Update -= AmbientLevelDisplay_Update;
+        }
+
+        private void StageOnonServerStageBegin(Stage stage)
+        {
+            if (TeleporterInteraction.instance)
+            {
+                SpawnShrine();
+                // from what i could tell, we only wanted to increase difficulty if the new stage had time running
+                if (pendingDifficultyUp && stage.sceneDef.sceneType == SceneType.Stage)
+                    SetEtherealsCompleted(etherealsCompleted + 1);
+            }
         }
 
         public void OnEtherealTeleporterCharged()
         {
             pendingDifficultyUp = true;
             onEtherealTeleporterChargedGlobal?.Invoke(this);
-        }
-
-        // probably not the right hook but new async stage stuff makes timing a headache so im not going to bother changing it
-        public void SceneDirector_Start(On.RoR2.SceneDirector.orig_Start orig, SceneDirector self)
-        {
-            orig(self);
-            if (self.teleporterInstance && NetworkServer.active)
-            {
-                SpawnShrine();
-                // from what i could tell, we only wanted to increase difficulty if the new stage had time running
-                if (pendingDifficultyUp && SceneCatalog.GetSceneDefForCurrentScene().sceneType == SceneType.Stage)
-                    SetEtherealsCompleted(etherealsCompleted + 1);
-            }
         }
 
         private void SpawnShrine()

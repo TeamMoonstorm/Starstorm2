@@ -1,4 +1,16 @@
 **Warning: content spoilers below!**
+### 0.6.49
+* General
+    * No longer a debug build. Sorry about that!
+    * Fixed Risk Of Options icons showing up as "?"
+    * Removed GildedChunkSpamFix as a dependency (Thank you for your service Lordryn...)
+    * Marked Duplicator Drones, Shock Drones, Followers and Archer Bugs as isFlier which should fix AI issues
+* Survivors
+    * Nemesis Commando can now read the N'Tormat alongside everyone else
+* 0.7 Beta
+    * Ethereal Saplings should now be networked again
+    * Networked Pedestals
+
 ### 0.6.48
 * General
 	* Recompiled for 1.5.1

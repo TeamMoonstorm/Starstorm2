@@ -19,7 +19,8 @@ namespace SS2
         { 
             purchaseInteraction = GetComponent<PurchaseInteraction>(); 
             purchaseInteraction.onDetailedPurchaseServer.AddListener(ActivateEtherealTerminal); 
-            TeleporterInteraction.onTeleporterBeginChargingGlobal += DisableShrine; 
+            if(NetworkServer.active)
+                TeleporterInteraction.onTeleporterBeginChargingGlobal += _ => RpcDisableShrine(); 
             childLocator = GetComponent<ChildLocator>(); 
             
             if (valueProjector)
@@ -28,7 +29,8 @@ namespace SS2
             }
         }
 
-        private void DisableShrine(TeleporterInteraction _)
+        [ClientRpc]
+        private void RpcDisableShrine()
         {
             if (!childLocator) return;
                 
@@ -49,7 +51,7 @@ namespace SS2
                 childLocator.FindChild("Symbol").gameObject.SetActive(false); 
             } 
             
-            DisableShrine(null);
+            RpcDisableShrine();
 
             if (TeleporterUpgradeController.instance) 
                 TeleporterUpgradeController.instance.UpgradeEthereal(); 
