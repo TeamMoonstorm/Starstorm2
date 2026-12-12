@@ -1,4 +1,14 @@
 **Warning: content spoilers below!**
+### 0.6.48
+* General
+	* Recompiled for 1.5.1
+
+### 0.6.47
+* Enemies
+    * Fixed Security Chests overpopulating DLC4's Trial scenes. Thank you Chinchi!
+* Drones
+    * Added a null check to Duplicator Drone's behavior which should prevent instances of it locking up
+	
 ### 0.6.46
 * Survivors
     * All SS2 Survivors now have KeyItemComponent and should be able to use N'Tormant
