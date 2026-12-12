@@ -1,4 +1,8 @@
 **Warning: content spoilers below!**
+### 0.6.50
+* 0.7 Beta
+    * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage
+
 ### 0.6.49
 * General
     * No longer a debug build. Sorry about that!

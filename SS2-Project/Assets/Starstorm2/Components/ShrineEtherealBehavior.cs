@@ -20,13 +20,24 @@ namespace SS2
             purchaseInteraction = GetComponent<PurchaseInteraction>(); 
             purchaseInteraction.onDetailedPurchaseServer.AddListener(ActivateEtherealTerminal); 
             if(NetworkServer.active)
-                TeleporterInteraction.onTeleporterBeginChargingGlobal += _ => RpcDisableShrine(); 
+                TeleporterInteraction.onTeleporterBeginChargingGlobal += CallRpcDisable; 
             childLocator = GetComponent<ChildLocator>(); 
             
             if (valueProjector)
             {
                 valueProjector.contentProvider = this;
             }
+        }
+
+        public void OnDestroy()
+        {
+            if(NetworkServer.active)
+                TeleporterInteraction.onTeleporterBeginChargingGlobal -= CallRpcDisable; 
+        }
+
+        private void CallRpcDisable(TeleporterInteraction obj)
+        {
+            RpcDisableShrine();
         }
 
         [ClientRpc]
