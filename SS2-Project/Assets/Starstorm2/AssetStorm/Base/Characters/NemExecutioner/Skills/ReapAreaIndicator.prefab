@@ -31,7 +31,6 @@ Transform:
   m_Children:
   - {fileID: 4184762841070199036}
   - {fileID: 1408334197502950461}
-  - {fileID: 6937874190574118086}
   m_Father: {fileID: 986467740358274276}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -49,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 0
   resetOnAwake: 1
+  resetOnReady: 0
   resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
@@ -150,6 +150,7 @@ MonoBehaviour:
   timeMax: 0.2
   ignoreResetOnEnable: 0
   loop: 0
+  playOnlyWhenReady: 0
 --- !u!1 &3413660058043820472
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,6 +309,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 0
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -323,7 +326,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 986467740358274276}
-  m_Layer: 0
+  - component: {fileID: 3349750130219115954}
+  - component: {fileID: 3653503221881459496}
+  m_Layer: 15
   m_Name: ReapAreaIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,66 +351,32 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6677976777301701540
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6937874190574118086}
-  - component: {fileID: 1188534839416394565}
-  - component: {fileID: 5925245451102507103}
-  m_Layer: 15
-  m_Name: Indicator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6937874190574118086
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6677976777301701540}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.49999997}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3408124305686779710}
-  m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1188534839416394565
+--- !u!65 &3349750130219115954
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6677976777301701540}
+  m_GameObject: {fileID: 5604654403337507499}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5925245451102507103
+  m_Center: {x: 0, y: 0, z: 0.5}
+--- !u!114 &3653503221881459496
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6677976777301701540}
+  m_GameObject: {fileID: 5604654403337507499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f251c24c9f8200a449f8eb5cb33a9cf2, type: 3}
+  m_Script: {fileID: -10805909, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  customColor: {r: 1, g: 0.18032296, b: 0.08962262, a: 1}
-  teamFilter: {fileID: 0}
+  customColor: {r: 1, g: 0.18039216, b: 0.09019608, a: 1}
 --- !u!1 &8025013066695003953
 GameObject:
   m_ObjectHideFlags: 0
@@ -5128,6 +5099,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 0
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:

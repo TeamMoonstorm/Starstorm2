@@ -11,8 +11,8 @@ namespace EntityStates.AcidBug
         public static GameObject projectilePrefab;
         public static GameObject muzzleEffectPrefab;
 
-        private static float minSpeed = 70f;
-        private static float maxSpeed = 120f;
+        private static float minSpeed = 33f;
+        private static float maxSpeed = 100f;
         private static float minSpreadCoefficient = 0.5f;
         private static float minSpread = 0.5f;
         private static float maxSpread = 8f;
@@ -98,7 +98,7 @@ namespace EntityStates.AcidBug
                     float maxSpreadLerped = Mathf.Lerp(minSpread, maxSpread, t);
 
                     Vector3 forward = Util.ApplySpread(direction, minSpreadLerped, maxSpreadLerped, spreadYaw, spreadPitch);
-                    float speed = UnityEngine.Random.Range(minSpeed, maxSpeed);
+                    float speed = Mathf.Lerp(maxSpeed, minSpeed, t);
                     FireProjectileInfo fireProjectileInfo = new FireProjectileInfo
                     {
                         projectilePrefab = projectilePrefab,

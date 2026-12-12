@@ -19,6 +19,84 @@ namespace SS2
             DLC2 = UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<ExpansionDef>("RoR2/DLC1/Common/DLC1.asset").WaitForCompletion();
         }
 
+        // Token: 0x06003DC3 RID: 15811 RVA: 0x00131188 File Offset: 0x0012F388
+        public static CombatShrineUtils.DirectorCardReasonabilityResult GetDirectorCardReasonability(CombatShrineUtils.DirectorCardReasonabilityArgs args)
+        {
+            float num = (float)(args.card.cost * args.minimumToSpawn);
+            float num2 = (float)(args.card.cost * args.maximumNumberToSpawnBeforeSkipping) * ((args.card.GetSpawnCard() as CharacterSpawnCard).noElites ? 1f : args.combatDirectorHighestEliteCostMultiplier);
+            return new CombatShrineUtils.DirectorCardReasonabilityResult
+            {
+                lowestPossibleCreditsConsumable = num,
+                highestPossibleCreditsConsumable = num2,
+                isExpensiveEnough = (args.availableCredit <= num2 / 2f),
+                isCheapEnough = (args.availableCredit > num),
+                isAvailable = args.card.IsAvailable()
+            };
+        }
+
+        // copypaste of vanilla util method but we can give it our own monster selection
+        public static WeightedSelection<DirectorCard> CreateReasonableDirectorCardSpawnList(CombatShrineUtils.CreateReasonableDirectorCardSpawnListArgs args, WeightedSelection<DirectorCard> monsterSelection)
+        {
+            if (monsterSelection == null)
+            {
+                monsterSelection = ClassicStageInfo.instance.monsterSelection;
+            }
+            
+            WeightedSelection<DirectorCard> weightedSelection = new WeightedSelection<DirectorCard>(8);
+            int num = -1;
+            float num2 = float.PositiveInfinity;
+            int num3 = -1;
+            float num4 = float.NegativeInfinity;
+            bool flag = false;
+            bool flag2 = false;
+            for (int i = 0; i < monsterSelection.Count; i++)
+            {
+                WeightedSelection<DirectorCard>.ChoiceInfo choice = monsterSelection.GetChoice(i);
+                DirectorCard value = choice.value;
+                float weight = choice.weight;
+                if (value.IsAvailable())
+                {
+                    float combatDirectorHighestEliteCostMultiplier = CombatDirector.CalcHighestEliteCostMultiplier(value.GetSpawnCard().eliteRules);
+                    CombatShrineUtils.DirectorCardReasonabilityResult directorCardReasonability = CombatShrineUtils.GetDirectorCardReasonability(new CombatShrineUtils.DirectorCardReasonabilityArgs
+                    {
+                        card = value,
+                        minimumToSpawn = args.minimumToSpawn,
+                        maximumNumberToSpawnBeforeSkipping = args.maximumNumberToSpawnBeforeSkipping,
+                        combatDirectorHighestEliteCostMultiplier = combatDirectorHighestEliteCostMultiplier,
+                        availableCredit = args.availableCredit
+                    });
+                    flag |= directorCardReasonability.isCheapEnough;
+                    flag2 |= directorCardReasonability.isExpensiveEnough;
+                    if (num2 > directorCardReasonability.lowestPossibleCreditsConsumable)
+                    {
+                        num = i;
+                        num2 = directorCardReasonability.lowestPossibleCreditsConsumable;
+                    }
+                    if (num4 < directorCardReasonability.highestPossibleCreditsConsumable)
+                    {
+                        num3 = i;
+                        num4 = directorCardReasonability.highestPossibleCreditsConsumable;
+                    }
+                    if (directorCardReasonability.isReasonable)
+                    {
+                        weightedSelection.AddChoice(value, weight);
+                    }
+                }
+            }
+            if (weightedSelection.Count == 0)
+            {
+                if (!flag && num != -1)
+                {
+                    weightedSelection.AddChoice(monsterSelection.GetChoice(num).value, monsterSelection.GetChoice(num).weight);
+                }
+                if (!flag2 && num3 != -1)
+                {
+                    weightedSelection.AddChoice(monsterSelection.GetChoice(num3).value, monsterSelection.GetChoice(num3).weight);
+                }
+            }
+            return weightedSelection;
+        }
+
         // if you want a DoT to deal a specific amount of damage over a set duration, this method will return the necessary value for InflictDotInfo.damageMultiplier
         // using InflictDotInfo.totalDamage would make the DoT have a variable duration with a static damage-per-tick
         public static float GetDotDamageMultiplier(CharacterBody attackerBody, float desiredTotalDamage, float desiredDuration, DotController.DotIndex dotIndex)

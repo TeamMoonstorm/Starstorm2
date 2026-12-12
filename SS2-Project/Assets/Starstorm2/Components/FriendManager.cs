@@ -50,7 +50,28 @@ namespace SS2
 
 		}
 
-		[ClientRpc]
+        public void SpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, DamageColorIndex damageColorIndex, bool ignoreTeam)
+        {
+            RpcSpawnDamageNumber(attacker, damage, position, crit, (int)damageColorIndex, ignoreTeam);
+        }
+
+        [ClientRpc]
+        public void RpcSpawnDamageNumber(GameObject attacker, float damage, Vector3 position, bool crit, int damageColorIndex, bool ignoreTeam)
+        {
+            TeamComponent teamComponent = null;
+            if (attacker)
+            {
+                teamComponent = attacker.GetComponent<TeamComponent>();
+            }
+            var teamIndex = teamComponent ? teamComponent.teamIndex : TeamIndex.None;
+            if (ignoreTeam)
+            {
+                teamIndex = TeamIndex.Player; // if team is None or Monster, SpawnDamageNumber changes the color
+            }
+            DamageNumberManager.instance.SpawnDamageNumber(damage, position, crit, teamIndex, (DamageColorIndex)damageColorIndex);
+        }
+
+        [ClientRpc]
 		public void RpcSetupNemBoss(GameObject bodyObject, string prefabName)
         {
 			CharacterBody body = bodyObject.GetComponent<CharacterBody>();

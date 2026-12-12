@@ -7216,8 +7216,9 @@ MonoBehaviour:
   parentToReferencedTransform: 0
   noEffectData: 0
   applyScale: 0
-  soundName: ChirrSpitBombImpact
+  soundName: Play_elite_purple_bomb_explode
   disregardZScale: 0
+  applyScaleFirst: 0
 --- !u!1 &6973274798145306297
 GameObject:
   m_ObjectHideFlags: 0
@@ -9572,6 +9573,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 1
   resetOnAwake: 1
+  resetOnReady: 0
+  resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
     serializedVersion: 2
@@ -9670,6 +9673,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   timeMax: 3
+  ignoreResetOnEnable: 0
+  loop: 0
+  playOnlyWhenReady: 0
 --- !u!1 &8514087608972058553
 GameObject:
   m_ObjectHideFlags: 0

@@ -207,7 +207,24 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
-				<Folder Name="Events" ID="{A474E84B-734A-4D97-946C-9B5E3E5C502A}" ShortID="514409171"/>
+				<Folder Name="Events" ID="{A474E84B-734A-4D97-946C-9B5E3E5C502A}" ShortID="514409171">
+					<ChildrenList>
+						<Event Name="Play_UI_weather_alert" ID="{98700B88-241A-46EC-B46D-FF7D57DAABA3}">
+							<ChildrenList>
+								<Action Name="" ID="{38685255-950A-41E3-B32D-1D67854BBE14}" ShortID="876803949">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="UI_weather_alert_v2" ID="{A8DE66DB-6768-4699-BBF4-646C9EE977E4}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 				<Folder Name="Nemmando" ID="{DA78C131-F6C3-4EB0-9817-B54B8C36B2A4}" ShortID="707922423">
 					<PropertyList>
 						<Property Name="Color" Type="int16" Value="10"/>
@@ -969,6 +986,48 @@
 									<ReferenceList>
 										<Reference Name="Target">
 											<ObjectRef Name="item_proc_armedBackpack" ID="{AD028BC8-89FF-4574-BCE2-015EF1D37D74}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_item_use_magnet_dig" ID="{8A1B9BE3-9A7B-4777-828A-6949A0FB1277}">
+							<ChildrenList>
+								<Action Name="" ID="{CC1B1908-8265-4B0F-ABF0-31052B215C3F}" ShortID="860660111">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="item_use_magnet_dig" ID="{A26564CB-105A-428F-B31F-A54D5875CCC4}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_UI_buriedTreasure_unlock" ID="{3EB9A14A-0090-4FC9-972A-29BFD60F2212}">
+							<ChildrenList>
+								<Action Name="" ID="{1A3D6201-8B8A-44C1-B08A-FC74B0D52B69}" ShortID="587911262">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="UI_buriedTreasure_unlock" ID="{70CDB8B0-1FAB-4DDE-A1A0-6F9EFC281FA1}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_item_revolver_fire" ID="{D6AC1947-041B-4DA4-92A8-622EF693D038}">
+							<ChildrenList>
+								<Action Name="" ID="{DE2F340B-FF6A-4DB1-ABA6-98F47BF74A4B}" ShortID="87840308">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="revolver_fire" ID="{D3F88139-37FE-4579-A6B5-0B4E90728832}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -2024,7 +2083,94 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
-				<Folder Name="Elites" ID="{2773EFB8-1825-4137-B93E-C852D3052340}" ShortID="594742518"/>
+				<Folder Name="Elites" ID="{2773EFB8-1825-4137-B93E-C852D3052340}" ShortID="594742518">
+					<ChildrenList>
+						<Event Name="Play_elite_poison_bomb_loop" ID="{DFAB85FC-984A-4B80-9473-9AA1F380358D}">
+							<ChildrenList>
+								<Action Name="" ID="{93665944-6274-4BC7-B3D0-DFEA90650A23}" ShortID="772487906">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_poison_bomb_loop" ID="{2EC07817-F0A7-48C2-86B0-96FF2910A813}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_elite_poison_bomb_loop" ID="{11E8C0B0-3BC8-4FC6-B481-25469064C0E4}">
+							<ChildrenList>
+								<Action Name="" ID="{D6FF98CE-0B68-447D-A18D-492D877CBAEC}" ShortID="880154871">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_poison_bomb_loop" ID="{2EC07817-F0A7-48C2-86B0-96FF2910A813}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_elite_purple_bomb_explode" ID="{2FE9FC1B-921E-463F-8760-86AB67820E6B}">
+							<ChildrenList>
+								<Action Name="" ID="{2BCC8F2D-3E4D-4EAD-A543-10DE3DFC5550}" ShortID="247129411">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_purple_bomb_explode" ID="{2E262945-37F8-410F-9EE0-45B1ADAE0ADD}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_elite_purple_bomb_shoot" ID="{3EA67D1D-4693-4EA4-8252-9CD893A40D47}">
+							<ChildrenList>
+								<Action Name="" ID="{CF5F9A6D-C581-4DCC-9675-B3F2F60A76F8}" ShortID="685206066">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_purple_bomb_shoot" ID="{06D1015E-8A23-4EEB-9306-6174E43DB099}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_elite_purple_explosion" ID="{CD3368AA-E7D6-4461-8C6D-89D010153E19}">
+							<ChildrenList>
+								<Action Name="" ID="{1E2E225F-C0C7-4051-A3D3-E39E50B7AC06}" ShortID="125437888">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_purple_explosion" ID="{F7EE2CF7-48FF-4C62-A0C8-DEA4C05F0AE3}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_elite_purple_bomb_charge" ID="{E80B3047-2E74-4139-9CAF-DDF53D06E51D}">
+							<ChildrenList>
+								<Action Name="" ID="{7F3085D9-47BA-4AAB-8BFF-5C95CFC3BDCE}" ShortID="180700356">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="elite_purple_bomb_charge" ID="{8625A79C-4A44-4BEC-A213-8B94556EEACB}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 				<Folder Name="Ethereal" ID="{63341D7A-5DF2-47DF-8A34-B52A1258BD0A}" ShortID="376923916">
 					<PropertyList>
 						<Property Name="Color" Type="int16" Value="16"/>

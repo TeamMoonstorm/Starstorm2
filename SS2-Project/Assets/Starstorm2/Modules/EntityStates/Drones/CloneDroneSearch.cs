@@ -10,9 +10,9 @@ namespace EntityStates.CloneDrone
 {
     public class CloneDroneSearch : BaseSkillState
     {
-        private static float duration = 0.6f;
-        //public static float damageCoefficient = 1.0f;
-        private static float radius = 18f;
+        private static float duration = 0.2f;
+        private static float radius = 28f;
+        private static float itemSearchRadius = 6f;
         public static string muzzleString = "Muzzle";
         public static GameObject blastEffect;
         private ChildLocator childLocator;
@@ -33,7 +33,7 @@ namespace EntityStates.CloneDrone
                 sphereSearch.origin = transform.position;
                 sphereSearch.mask = LayerIndex.pickups.mask;
                 sphereSearch.queryTriggerInteraction = QueryTriggerInteraction.Collide;
-                sphereSearch.radius = radius;
+                sphereSearch.radius = itemSearchRadius;
                 Search();
             }
             
@@ -45,40 +45,92 @@ namespace EntityStates.CloneDrone
             //shit.
         }
 
-        private void Search()
+        private List<CharacterBody> GetAlliesInRadius(Vector3 position, float radius)
         {
-            List<Collider> list = CollectionPool<Collider, List<Collider>>.RentCollection();
-            sphereSearch.mask = LayerIndex.CommonMasks.interactable;
-            sphereSearch.ClearCandidates();
-            sphereSearch.RefreshCandidates();
-            sphereSearch.FilterCandidatesByColliderEntities();
-            sphereSearch.OrderCandidatesByDistance();
-            sphereSearch.FilterCandidatesByDistinctColliderEntities();
-            sphereSearch.GetColliders(list);
-            var objectList = new List<GameObject>();
-
-            foreach (Collider c in list)
+            List<CharacterBody> alliesInRadius = new List<CharacterBody>();
+            List<CharacterBody> playersInRadius = new List<CharacterBody>();
+            bool anyAllyPlayerControlled = false;
+            foreach (var teamMember in TeamComponent.GetTeamMembers(teamComponent.teamIndex))
             {
-                GameObject obj = c.transform.parent.gameObject;
-                objectList.Add(obj);
-            }
-
-            GameObject closestObject = null;
-
-            foreach (GameObject obj in objectList)
-            {
-                //bypass non-items
-                var tempGPC = obj.GetComponent<GenericPickupController>();
-                if (tempGPC && !tempGPC.Duplicated && !tempGPC._pickupState.isRental && !tempGPC._pickupState.isTempItem && (IsWhitelistTier(tempGPC._pickupState.pickupIndex.pickupDef) || tempGPC._pickupState.pickupIndex.pickupDef.equipmentIndex != EquipmentIndex.None) && clonedPickupChecker.CanBeCloned(tempGPC.gameObject))
+                if (teamMember)
                 {
-                    float distance = Vector3.Distance(transform.position, obj.transform.position);
-                    //if no closest object or obj is closer than old closest object
-                    if (!closestObject || distance < Vector3.Distance(transform.position, closestObject.transform.position))
+                    if (teamMember.body.isPlayerControlled)
                     {
-                        closestObject = obj;
-                    }                                        
+                        anyAllyPlayerControlled = true;
+                    }
+                    Vector3 between = teamMember.transform.position - position;
+                    if (between.sqrMagnitude <= radius * radius)
+                    {
+                        alliesInRadius.Add(teamMember.body);
+                        if (teamMember.body.isPlayerControlled)
+                        {
+                            playersInRadius.Add(teamMember.body);
+                        }
+                    }
                 }
             }
+            if (anyAllyPlayerControlled)
+            {
+                return playersInRadius;
+            }
+            else
+            {
+                return alliesInRadius;
+            }
+        }
+        public int OrderByDistance(CharacterBody a, CharacterBody b)
+        {
+            Vector3 between1 = a.transform.position - transform.position;
+            Vector3 between2 = b.transform.position - transform.position;
+            return between1.sqrMagnitude.CompareTo(between2.sqrMagnitude);
+        }
+
+        private void Search()
+        {
+            var alliesToCheck = GetAlliesInRadius(transform.position, radius);
+            alliesToCheck.Sort(new System.Comparison<CharacterBody>(OrderByDistance));
+            GameObject closestObject = null;
+            for (int i = 0; i < alliesToCheck.Count; i++)
+            {
+                CharacterBody ally = alliesToCheck[i];
+                if (!ally)
+                {
+                    continue;
+                }
+                List<Collider> list = CollectionPool<Collider, List<Collider>>.RentCollection();
+                sphereSearch.mask = LayerIndex.CommonMasks.interactable;
+                sphereSearch.origin = ally.transform.position;
+                sphereSearch.radius = ally.radius + itemSearchRadius;
+                sphereSearch.ClearCandidates();
+                sphereSearch.RefreshCandidates();
+                sphereSearch.FilterCandidatesByColliderEntities();
+                sphereSearch.OrderCandidatesByDistance();
+                sphereSearch.FilterCandidatesByDistinctColliderEntities();
+                sphereSearch.GetColliders(list);
+                var objectList = new List<GameObject>();
+
+                foreach (Collider c in list)
+                {
+                    GameObject obj = c.transform.root.gameObject;
+                    objectList.Add(obj);
+                }
+
+                foreach (GameObject obj in objectList)
+                {
+                    //bypass non-items
+                    var tempGPC = obj.GetComponent<GenericPickupController>();
+                    if (tempGPC && !tempGPC.Duplicated && !tempGPC._pickupState.isRental && !tempGPC._pickupState.isTempItem && (IsWhitelistTier(tempGPC._pickupState.pickupIndex.pickupDef) || tempGPC._pickupState.pickupIndex.pickupDef.equipmentIndex != EquipmentIndex.None) && clonedPickupChecker.CanBeCloned(tempGPC.gameObject))
+                    {
+                        float distance = Vector3.Distance(transform.position, obj.transform.position);
+                        //if no closest object or obj is closer than old closest object
+                        if (!closestObject || distance < Vector3.Distance(transform.position, closestObject.transform.position))
+                        {
+                            closestObject = obj;
+                        }
+                    }
+                }
+            }
+            
 
             if (closestObject)
             {

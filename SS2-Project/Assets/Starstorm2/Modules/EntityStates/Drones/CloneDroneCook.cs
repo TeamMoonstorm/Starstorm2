@@ -18,6 +18,8 @@ namespace EntityStates.CloneDrone
         public static float dropUpVelocityStrength = -5f;
         public static float dropForwardVelocityStrength = 3f;
         public static GameObject targetIndicatorVfxPrefab;
+        private static float radius = 8f;
+        private static float baseCooldown = 60f;
         public GenericPickupController gpc;
         public GameObject target;
 
@@ -44,11 +46,14 @@ namespace EntityStates.CloneDrone
         private GameObject sparksObj;
         private GameObject lightObj;
         private GameObject startObj;
+        private GameObject circle;
 
         private GameObject glowMesh;
         private MeshRenderer glowMeshRenderer;
         private Material glowMeshMat;
 
+        private float cooldown;
+        private bool canceled = false;
         private float originalMoveSpeed;
 
         public override void OnEnter()
@@ -117,10 +122,16 @@ namespace EntityStates.CloneDrone
                         startTransform.SetParent(FindModelChild(spawnMuzzle).transform);
                         startObj = startTransform.gameObject;
                     }
+
+                    Transform indicator = cl.FindChild("AreaIndicator");
+                    if (indicator)
+                    {
+                        circle = indicator.gameObject;
+                    }
                 }
             }
 
-            float cooldown = 60f;
+            cooldown = baseCooldown;
             duration = baseDuration;
 
             Material lightMat = (pickupTier) switch
@@ -137,6 +148,7 @@ namespace EntityStates.CloneDrone
                 ItemTier.FoodTier => foodMat,
                 ItemTier.Hex => hexMat,
                 ItemTier.Cursed => curseMat,
+                _ => t1Mat,
             };
             if (gpc._pickupState.pickupIndex.pickupDef.equipmentIndex != EquipmentIndex.None)
                 lightMat = equipMat;
@@ -170,13 +182,15 @@ namespace EntityStates.CloneDrone
         {
             base.FixedUpdate();
             characterBody.moveSpeed = originalMoveSpeed * 0.1f;
-            if (!target)
+            bool anyAllyInRadius = CheckAllyInRadius();
+            if (!target || !anyAllyInRadius)
             {
-                //Debug.Log("was interrupted grabbing item");
-                skillLocator.primary.rechargeStopwatch *= 0.25f; //as a treat
+                canceled = true;
+                skillLocator.primary.rechargeStopwatch += cooldown - 2.5f;
                 outer.SetNextStateToMain();
                 return;
             }
+
             if (fixedAge >= duration)
             {
                 outer.SetNextStateToMain();
@@ -188,8 +202,49 @@ namespace EntityStates.CloneDrone
 
         }
 
+        private bool CheckAllyInRadius()
+        {
+            if (!target)
+            {
+                return false;
+            }
+            bool anyAllyPlayerControlled = false;
+            int playersInRadius = 0;
+            int alliesInRadius = 0;
+            foreach(var teamMember in TeamComponent.GetTeamMembers(teamComponent.teamIndex))
+            {
+                if (teamMember)
+                {
+                    if (teamMember.body.isPlayerControlled)
+                    {
+                        anyAllyPlayerControlled = true;
+                    }
+                    Vector3 between = teamMember.transform.position - target.transform.position;
+                    float fullRadius = radius + teamMember.body.radius;
+                    if (between.sqrMagnitude <= fullRadius * fullRadius)
+                    {
+                        alliesInRadius++;
+                        if (teamMember.body.isPlayerControlled)
+                        {
+                            playersInRadius++;
+                        }
+                    }
+                }
+            }
+            if (anyAllyPlayerControlled)
+            {
+                return playersInRadius > 0;
+            }
+            else
+            {
+                return alliesInRadius > 0;
+            }
+        }
+
         public void CreateClone()
         {
+            gameObject.GetComponent<SS2.Components.CloneDroneCooldownComponent>()?.OnCloneFinished();
+
             GenericPickupController.CreatePickupInfo info = new GenericPickupController.CreatePickupInfo
             {
                 prefabOverride = CloneDroneDamaged.pickupPrefab,
@@ -217,8 +272,11 @@ namespace EntityStates.CloneDrone
             characterBody.moveSpeed = originalMoveSpeed;
 
             //set stock to 0 again :slight_smile:
-            skillLocator.primary.DeductStock(1);
-
+            if (!canceled)
+            {
+                skillLocator.primary.DeductStock(1);
+            }
+            
             //destroy sparks effect
             if (sparksObj != null)
                 Destroy(sparksObj);
@@ -238,8 +296,14 @@ namespace EntityStates.CloneDrone
             {
                 charModel.baseRendererInfos[2].defaultMaterial = SS2Assets.LoadAsset<Material>("matCloneDroneNoLight", SS2Bundle.Interactables); ;
             }
-                    
 
+            if (circle)
+            {
+                circle.transform.SetParent(null, true);
+                circle.GetComponent<ObjectScaleCurve>().enabled = true;
+                circle.transform.Find("Mesh").GetComponent<ObjectScaleCurve>().enabled = false;
+                circle.GetComponent<DestroyOnTimer>().enabled = true;
+            }
         }
 
         public override void OnSerialize(NetworkWriter writer)
