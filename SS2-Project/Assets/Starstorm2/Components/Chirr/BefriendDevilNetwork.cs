@@ -24,16 +24,12 @@ namespace Starstorm2.Components.Chirr
             skeletonObject.SetActive(true);
             skeletonObject.GetComponent<CharacterBody>().AddModdedBodyFlag(BefriendLockedReaverController.achievementBefriendFlag);
             
-            SS2Log.Debug("aefn s dfsd");
             ChirrFriendOrb.FriendOrbLandServer += BefriendedBody;
         }
 
         private void BefriendedBody(ChirrFriendTracker tracker, CharacterBody body)
         {
-            SS2Log.Debug("sdg dgfd fgd gf");
             if (body.baseNameToken != RoR2Content.BodyPrefabs.AltarSkeletonBody.baseNameToken) return;
-            
-            SS2Log.Debug("sending out rpc .,.,");
             RpcAddAltarController(tracker.gameObject);
         }
         
@@ -46,7 +42,6 @@ namespace Starstorm2.Components.Chirr
         [ClientRpc]
         private void RpcAddAltarController(GameObject body)
         {
-            SS2Log.Debug("recieved rpc .,");
             BefriendAltarController bac = skeletonObject.AddComponent<BefriendAltarController>();
             bac.chirrTracker = body.GetComponent<ChirrFriendTracker>();
             bac.Befriend();

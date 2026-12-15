@@ -105,8 +105,6 @@ namespace Starstorm2.Components.Chirr
         private void OnFriendAdded(GameObject chirr, CharacterMaster friendMaster)
         {
             if (gameObject != chirr) return;
-            
-            SS2Log.Warning("new friend added abort .,,");
             FailedMission();
         }
 
@@ -137,13 +135,9 @@ namespace Starstorm2.Components.Chirr
 
             void LookAtChirr(CharacterBody body)
             {
-                SS2Log.Debug("raaddsfs");
                 var bodyPos = chirrMaster.GetBody() ? chirrMaster.GetBody().transform.position : position;
                 if (body.characterDirection)
-                {
-                    SS2Log.Debug("chadas dsi da");
                     body.characterDirection.yaw = Quaternion.LookRotation(bodyPos - position, Vector3.up).eulerAngles.y;
-                }
                 body.transform.rotation = Quaternion.LookRotation(bodyPos - position, Vector3.up);
                 body.aimOriginTransform.rotation = Quaternion.LookRotation(bodyPos - position, Vector3.up);
                 master.onBodyStart -= LookAtChirr;

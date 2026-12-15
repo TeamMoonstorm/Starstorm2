@@ -4,9 +4,9 @@
     * White Flag
         * Fixed Pride Flag year long round config option
         * Fixed Pride Flag SteamID overrides config 
-        * Added new item displays for all new survivors
+        * Added new item displays for SOTS and HC survivors
 * Chirr
-    * Officially implemented Starnoenas' [ChirrStorm2](https://thunderstore.io/c/riskofrain2/p/Stars_In_The_Sky/ChirrStorm2/) skin pack with achievements! 
+    * Officially implemented Starnoenas' [ChirrStorm2](https://thunderstore.io/c/riskofrain2/p/Stars_In_The_Sky/ChirrStorm2/) skin pack with achievements and new vfx! 
         * CH1R - Grand Mastery
             * As Chirr, beat the game or obliterate on Typhoon or harder.
         * Pollen - Honor Majesty

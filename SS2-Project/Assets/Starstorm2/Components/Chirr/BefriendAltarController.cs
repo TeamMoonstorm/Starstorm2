@@ -40,6 +40,7 @@ namespace Starstorm2.Components.Chirr
 
             if (!NetworkServer.active) return;
             
+            //create a fake master on the host to pair the existing altar body to (it works so like ,,. :soyheart: .,.,
             var spawnCard = Addressables.LoadAssetAsync<CharacterSpawnCard>("RoR2/Base/Beetle/cscBeetle.asset").WaitForCompletion();
             var spawnRequest = new DirectorSpawnRequest(
                 spawnCard,
@@ -71,7 +72,6 @@ namespace Starstorm2.Components.Chirr
             master.aiComponents = new BaseAI[0];
             
             Chat.SendBroadcastChat(new Chat.SimpleChatMessage { baseToken = "SS2_ACHIEVEMENT_CHIRR_DEMON_FOREVERMORE" });
-            //master.minionOwnership.SetOwner(chirrTracker.characterBody.master);
             master.inventory.GiveItemPermanent(SS2Content.Items.ChirrFriendHelper);
         }
 

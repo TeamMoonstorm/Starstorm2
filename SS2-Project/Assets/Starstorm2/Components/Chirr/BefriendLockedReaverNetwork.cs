@@ -56,7 +56,6 @@ namespace Starstorm2.Components.Chirr
             foreach (var controller in BefriendLockedReaverController.instances)
             {
                 controller.chirrFriendTracker = tracker;
-                SS2Log.Debug("befriended void reaver body !!");
                 controller.hurtBox.enabled = false;
                 
                 Animator reaverAnimator = controller.frozenReaver.GetComponent<Animator>();

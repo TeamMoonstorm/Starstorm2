@@ -45,7 +45,6 @@ namespace Starstorm2.Components.Chirr
         private void BefriendedBody(ChirrFriendTracker tracker, CharacterBody body)
         {
             if (body.baseNameToken != RoR2Content.BodyPrefabs.NullifierBody.baseNameToken) return;
-            SS2Log.Debug("landed network ? " + NetworkServer.active);
             BefriendLockedReaverNetwork.instance.RpcReaverUnlocked(tracker.gameObject);
         }
 

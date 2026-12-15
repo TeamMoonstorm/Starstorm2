@@ -82,7 +82,6 @@ namespace SS2.Items
                 {
                     skinnedBody.modelLocator.modelTransform.GetComponent<ModelSkinController>().onSkinApplied += i => 
                     {
-                        SS2Log.Debug("different skin applied ,.");
                         OwnerMasterOnonBodyStart(skinnedBody, false);
                     };
                 }
@@ -101,7 +100,6 @@ namespace SS2.Items
                 if (this.jitterBonesEffect) Destroy(this.jitterBonesEffect);
                 if (NetworkServer.active && base.body.enabled)
                 {
-                    SS2Log.Debug($"removing buff {friendBuff.name}");
                     body.SetBuffCount(friendBuff.buffIndex, 0);
                 }
             }
@@ -232,6 +230,7 @@ namespace SS2.Items
             }
         }
 
+        //copy of cognation code ,.., basically replace all standard shaders with ghost on buff add,.,. 
         public sealed class BuffBehavior : BaseBuffBehaviour
         {
             [BuffDefAssociation]
@@ -242,7 +241,6 @@ namespace SS2.Items
 
             public void OnEnable()
             {
-                SS2Log.Debug("ran buff behavior");
                 ModelLocator modelLoc = characterBody.modelLocator;
                 if (modelLoc)
                 {
@@ -258,18 +256,11 @@ namespace SS2.Items
             
             private void ApplyGhostMat(int obj)
             {
-                SS2Log.Debug("asdasdads");
                 if (!model) return;
-                SS2Log.Debug("3234");
                 
                 for (int i = 0; i < model.baseRendererInfos.Length; i++)
                 {
-                    SS2Log.Debug("efefwefwef");
-                    var mat = model.baseRendererInfos[i].defaultMaterial;
-                   
-                    SS2Log.Debug("swapping shader real " + mat.shader.name + " | " + DemonMatReplacement);
-                    mat = DemonMatReplacement;
-                    
+                    Material mat = DemonMatReplacement;
                     baseMats.Add(model.baseRendererInfos[i].defaultMaterial);
                     if (model.baseRendererInfos[i].defaultMaterial.shader.name.StartsWith("Hopoo Games/Deferred"))
                     {
