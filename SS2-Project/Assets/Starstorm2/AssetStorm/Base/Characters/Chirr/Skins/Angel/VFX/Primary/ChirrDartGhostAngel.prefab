@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3370729334561313888}
   - component: {fileID: 4246994714336756131}
+  - component: {fileID: 9004618333858737708}
   m_Layer: 0
   m_Name: DartAngel
   m_TagString: Untagged
@@ -84,6 +85,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &9004618333858737708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54019348072444148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 422384671, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4303210804826106945
 GameObject:
   m_ObjectHideFlags: 0
@@ -5278,11 +5291,16 @@ MonoBehaviour:
   m_Script: {fileID: 678291247, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ghostReference:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   emh: {fileID: 0}
   inheritScaleFromProjectile: 0
   ParentProjectileDestroyedEvent:
     m_PersistentCalls:
       m_Calls: []
+  resetScaleOnDisable: 0
 --- !u!114 &4327626260700569351
 MonoBehaviour:
   m_ObjectHideFlags: 0

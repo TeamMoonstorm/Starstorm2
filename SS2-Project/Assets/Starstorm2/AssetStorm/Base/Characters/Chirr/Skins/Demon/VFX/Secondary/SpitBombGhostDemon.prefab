@@ -104,9 +104,9 @@ TrailRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.99297506, g: 1, b: 0.7122642, a: 1}
-      key1: {r: 1, g: 0.9926723, b: 0.27058828, a: 0.7254902}
-      key2: {r: 0.94189847, g: 0.9528302, b: 0.6966447, a: 1}
+      key0: {r: 0.7137255, g: 1, b: 0.8662274, a: 1}
+      key1: {r: 0.27058828, g: 1, b: 0.44045967, a: 0.7254902}
+      key2: {r: 0.69803923, g: 0.9529412, b: 0.80770606, a: 1}
       key3: {r: 0.27027968, g: 0.9716981, b: 0.22459061, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
       key5: {r: 0, g: 0, b: 0, a: 0}
@@ -1445,8 +1445,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.9801095, g: 1, b: 0.6839622, a: 1}
-        key1: {r: 0.97196853, g: 1, b: 0.3537736, a: 0}
+        key0: {r: 0.68235296, g: 1, b: 0.8436625, a: 1}
+        key1: {r: 0.35294116, g: 1, b: 0.45868748, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -5025,7 +5025,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 238c306617beeb7dbb1610741c049e0e, type: 2}
+  - {fileID: 2100000, guid: 3e0a3b43879879f1a9d3d9559dde9bcc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6361,9 +6361,9 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.976789, g: 0.990566, b: 0.4438857, a: 1}
-        key1: {r: 0.9839682, g: 1, b: 0.8349056, a: 0.43137255}
-        key2: {r: 0.9707614, g: 0.9811321, b: 0.54147387, a: 0}
+        key0: {r: 0.44313732, g: 0.99215686, b: 0.5899932, a: 1}
+        key1: {r: 0.8352941, g: 1, b: 0.91323435, a: 0.43137255}
+        key2: {r: 0.5411765, g: 0.98039216, b: 0.7109069, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -9894,7 +9894,7 @@ GameObject:
   - component: {fileID: 3402876149552147572}
   - component: {fileID: 6669464949417812311}
   m_Layer: 0
-  m_Name: SpitBombGhostAngel
+  m_Name: SpitBombGhostDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9929,11 +9929,16 @@ MonoBehaviour:
   m_Script: {fileID: 678291247, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ghostReference:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   emh: {fileID: 0}
   inheritScaleFromProjectile: 0
   ParentProjectileDestroyedEvent:
     m_PersistentCalls:
       m_Calls: []
+  resetScaleOnDisable: 0
 --- !u!114 &4327626260700569351
 MonoBehaviour:
   m_ObjectHideFlags: 0

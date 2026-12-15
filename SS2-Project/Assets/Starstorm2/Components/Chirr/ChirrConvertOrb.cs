@@ -20,6 +20,11 @@ namespace SS2.Components
             {
                 "SS2_SKIN_CHIRR_ISOPOD" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectIsopod", SS2Bundle.Chirr),
                 "SS2_SKIN_CHIRR_ANGEL" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectAngel", SS2Bundle.Chirr),
+                "SS2_SKIN_CHIRR_DEMON" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectDemon", SS2Bundle.Chirr),
+                "SS2_SKIN_CHIRR_BEE" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectBee", SS2Bundle.Chirr),
+                "SS2_SKIN_CHIRR_GRANDMASTERY" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectBot", SS2Bundle.Chirr),
+                "SS2_SKIN_CHIRR_DROWNED" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectDrowned", SS2Bundle.Chirr),
+                "SS2_SKIN_CHIRR_ORCHID" => SS2Assets.LoadAsset<GameObject>("BefriendOrbEffectOrchid", SS2Bundle.Chirr),
                 _ => UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Croco/CrocoDiseaseOrbEffect.prefab").WaitForCompletion()
             };
         }

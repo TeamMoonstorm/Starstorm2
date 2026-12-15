@@ -120,6 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &6592054057736226815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,16 +134,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   catalogIndex: -1
-  ghostPrefab: {fileID: 7834849732648028603, guid: ac594d0484681aff4bb8a6d0696382f6,
+  ghostPrefab: {fileID: 7834849732648028603, guid: e2c05207a9846882f93a0de65559e589,
     type: 3}
-  ghostPrefabReference:
+  ghostPrefabAddress:
     m_AssetGUID: 
     m_SubObjectName: 
     m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
@@ -150,7 +154,9 @@ MonoBehaviour:
   localCollisionHappened: 0
   procCoefficient: 1
   combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &6563357345274864233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,6 +177,7 @@ MonoBehaviour:
     damageType: 0
     damageTypeExtended: 0
     damageSource: 0
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &4811216657060050309
@@ -185,7 +192,6 @@ MonoBehaviour:
   m_Script: {fileID: -1819008361, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnEffect: {fileID: 0}
   lifetime: 5
   lifetimeExpiredEffect: {fileID: 0}
   desiredForwardSpeed: 150
@@ -245,10 +251,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   yAxisOnly: 0
+  useAuthorityNotServer: 0
   rotationSpeed: 15
-  increaseSpeedOverTime: 0
+  modifySpeedOverTime: 0
   maxRotationSpeed: 0
-  rotationAddPerSecond: 0
+  minRotationSpeed: 0
+  rotationChangePerSecond: 0
 --- !u!114 &4294439361429175789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,6 +276,7 @@ MonoBehaviour:
   allowTargetLoss: 0
   testLoS: 0
   ignoreAir: 0
+  canTargetNeutral: 0
   flierAltitudeTolerance: Infinity
   sortMode: 3
   onNewTargetFound:

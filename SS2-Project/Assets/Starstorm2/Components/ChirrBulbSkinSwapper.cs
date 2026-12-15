@@ -23,6 +23,7 @@ namespace Starstorm2.Components
         {
             if (gameObject.transform.root?.TryGetComponent(out characterModel) != true) return;
 
+            
             CharacterBody ownerBody = characterModel.AsValidOrNull()?.body.AsValidOrNull()?.master.AsValidOrNull()?.minionOwnership.AsValidOrNull()?.ownerMaster.AsValidOrNull()?.GetBody();
             int tokenIndex = skinBulbTokens.IndexOf(SkinSpecificOverrides.GetSkinName(ownerBody));
             if (tokenIndex == -1) return;

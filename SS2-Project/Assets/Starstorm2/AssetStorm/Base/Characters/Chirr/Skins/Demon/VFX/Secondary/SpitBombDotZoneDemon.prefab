@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 2178493299486029189}
   - component: {fileID: 5431892742174082256}
   m_Layer: 14
-  m_Name: SpitBombDotZoneAngel
+  m_Name: SpitBombDotZoneDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -248,6 +248,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &6592054057736226815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,17 +263,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   catalogIndex: -1
   ghostPrefab: {fileID: 0}
+  ghostPrefabAddress:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
   localCollisionHappened: 0
   procCoefficient: 1
+  combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &2178493299486029189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +304,7 @@ MonoBehaviour:
     damageType: 8
     damageTypeExtended: 0
     damageSource: 0
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &5431892742174082256
@@ -315,7 +327,7 @@ MonoBehaviour:
   lifetime: 3
   scaledTransforms:
   - {fileID: 5014247575102229675}
-  impactEffect: {fileID: 1482395004782029, guid: c9dcbcff1c2ccc8468dcb4339924c2c3,
+  impactEffect: {fileID: 1482395004782029, guid: e929f88c8108bb11fa68d81b98dfb5c4,
     type: 3}
   allyBuff: {fileID: 11400000, guid: 300dbf22a7529cb49ad8270e23bdb2a2, type: 2}
   allyBuffDuration: 3
@@ -392,6 +404,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 0
   resetOnAwake: 1
+  resetOnReady: 0
+  resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
     serializedVersion: 2
@@ -490,6 +504,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   timeMax: 0.25
+  ignoreResetOnEnable: 0
+  loop: 0
+  playOnlyWhenReady: 0
 --- !u!1 &7783971471378997050
 GameObject:
   m_ObjectHideFlags: 0
@@ -538,3 +555,7 @@ MonoBehaviour:
   maxDistance: 7
   offsetDistance: 3
   changePositionOnly: 0
+  realignOnEnable: 0
+  resetOnDisable: 0
+  protectForHorizontalPlacement: 0
+  randomYRotationMax: 0

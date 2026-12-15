@@ -1,4 +1,5 @@
-﻿using R2API;
+﻿using System;
+using R2API;
 using RoR2;
 using RoR2.Items;
 using RoR2.CharacterAI;
@@ -25,10 +26,12 @@ namespace SS2.Items
         public static float leashTeleportOffset = 10f;
 
         private static GameObject _jitterEffect;
+        private static Material DemonMatReplacement;
         
         public override void Initialize()
         {
             _jitterEffect = AssetCollection.FindAsset<GameObject>("FriendJitterEffect");
+            DemonMatReplacement = AssetCollection.FindAsset<Material>("matFriendOverlayDemonReplacement");
         }
 
         public override bool IsAvailable(ContentPack contentPack)
@@ -88,9 +91,7 @@ namespace SS2.Items
                 if (nameToken != null && skinBuffReplacements.TryGetValue(nameToken, out BuffDef buffDef))
                 {
                     body.RemoveBuff(friendBuff);
-                    SS2Log.Debug("old friend buff " + friendBuff.name);
                     friendBuff = buffDef;
-                    SS2Log.Debug("new friend buff " + friendBuff.name);
                     body.AddBuff(friendBuff);
                 }
             }
@@ -227,6 +228,69 @@ namespace SS2.Items
                     ai.buddy.Reset();
                     ai.enemyAttention = 0f;
                     ai.ForceAcquireNearestEnemyIfNoCurrentEnemy();
+                }
+            }
+        }
+
+        public sealed class BuffBehavior : BaseBuffBehaviour
+        {
+            [BuffDefAssociation]
+            private static BuffDef GetBuffDef() => SS2Content.Buffs.BuffChirrFriendDemon;
+            
+            private List<Material> baseMats = new();
+            private CharacterModel model;
+
+            public void OnEnable()
+            {
+                SS2Log.Debug("ran buff behavior");
+                ModelLocator modelLoc = characterBody.modelLocator;
+                if (modelLoc)
+                {
+                    Transform modelTransform = modelLoc.modelTransform;
+                    if (modelTransform)
+                    {
+                        model = modelTransform.gameObject.GetComponent<CharacterModel>();
+                    }
+                }
+
+                ApplyGhostMat(0);
+            }
+            
+            private void ApplyGhostMat(int obj)
+            {
+                SS2Log.Debug("asdasdads");
+                if (!model) return;
+                SS2Log.Debug("3234");
+                
+                for (int i = 0; i < model.baseRendererInfos.Length; i++)
+                {
+                    SS2Log.Debug("efefwefwef");
+                    var mat = model.baseRendererInfos[i].defaultMaterial;
+                   
+                    SS2Log.Debug("swapping shader real " + mat.shader.name + " | " + DemonMatReplacement);
+                    mat = DemonMatReplacement;
+                    
+                    baseMats.Add(model.baseRendererInfos[i].defaultMaterial);
+                    if (model.baseRendererInfos[i].defaultMaterial.shader.name.StartsWith("Hopoo Games/Deferred"))
+                    {
+                        model.baseRendererInfos[i].defaultMaterial = mat;
+                        model.baseRendererInfos[i].renderer.materials[0] = mat;
+                    }
+                }
+            }
+
+            public void OnDisable()
+            {
+                if (model)
+                {
+                    for (int i = 0; i < baseMats.Count; i++)
+                    {
+                        if (model.baseRendererInfos[i].defaultMaterial == DemonMatReplacement)
+                        {
+                            model.baseRendererInfos[i].defaultMaterial = baseMats[i];
+                            model.baseRendererInfos[i].renderer.materials[0] = baseMats[i];
+                        }
+                    }
                 }
             }
         }

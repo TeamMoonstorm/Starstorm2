@@ -115,7 +115,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.9775395, g: 0.9811321, b: 0.49519405, a: 1}
+      maxColor: {r: 0.49411765, g: 0.98039216, b: 0.76619405, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -607,8 +607,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.9977721, b: 0.6556604, a: 0.25490198}
-        key1: {r: 0.9566227, g: 1, b: 0, a: 0}
+        key0: {r: 0.654902, g: 1, b: 0.84637946, a: 0.25490198}
+        key1: {r: 0, g: 1, b: 0.19978666, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -4493,7 +4493,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 238fe94140931b3b9970ed69c72decb9, type: 2}
+  - {fileID: 2100000, guid: 047da315d3975df6c9b9008aa8d88a3c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6765,7 +6765,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 63bbc1f0f538d566b8c3b119cc18a4b0, type: 2}
+  - {fileID: 2100000, guid: de7c2c19b4755bba5b0f428ba445f843, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6860,7 +6860,7 @@ Light:
   serializedVersion: 10
   m_Type: 2
   m_Shape: 0
-  m_Color: {r: 1, g: 0.99467236, b: 0.4481132, a: 1}
+  m_Color: {r: 0.4470588, g: 1, b: 0.6925619, a: 1}
   m_Intensity: 12
   m_Range: 3
   m_SpotAngle: 30
@@ -6965,7 +6965,7 @@ GameObject:
   - component: {fileID: 114411696042223734}
   - component: {fileID: 114685037463111067}
   m_Layer: 0
-  m_Name: BefriendOrbImpactEffectAngel
+  m_Name: BefriendOrbImpactEffectDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

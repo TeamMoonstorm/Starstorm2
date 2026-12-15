@@ -2358,7 +2358,7 @@ TrailRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 63bbc1f0f538d566b8c3b119cc18a4b0, type: 2}
+  - {fileID: 2100000, guid: de7c2c19b4755bba5b0f428ba445f843, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2486,6 +2486,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 1
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -2598,7 +2600,7 @@ TrailRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 63bbc1f0f538d566b8c3b119cc18a4b0, type: 2}
+  - {fileID: 2100000, guid: de7c2c19b4755bba5b0f428ba445f843, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2726,6 +2728,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 1
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -2778,7 +2782,7 @@ GameObject:
   - component: {fileID: 54463911213719602}
   - component: {fileID: 114728141808363339}
   m_Layer: 0
-  m_Name: BefriendOrbEffectAngel
+  m_Name: BefriendOrbEffectDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2869,7 +2873,7 @@ MonoBehaviour:
   startEffect: {fileID: 0}
   startEffectScale: 1
   startEffectCopiesRotation: 0
-  endEffect: {fileID: 1456466659497852, guid: b4e922b948d90e24f90313dbc8785f5b, type: 3}
+  endEffect: {fileID: 1456466659497852, guid: c765873a703721fd095b1d0841070c93, type: 3}
   endEffectScale: 1
   endEffectCopiesRotation: 0
   onArrival:

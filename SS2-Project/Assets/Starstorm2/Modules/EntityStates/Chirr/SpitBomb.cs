@@ -9,10 +9,15 @@ namespace EntityStates.Chirr
 {
     public class SpitBomb : BaseSkillState
 	{
-
 		public static GameObject projectilePrefab;
 		public static GameObject projectilePrefabIsopod;
 		public static GameObject projectilePrefabAngel;
+		public static GameObject projectilePrefabDemon;
+		public static GameObject projectilePrefabBee;
+		public static GameObject projectilePrefabBot;
+		public static GameObject projectilePrefabDrowned;
+		public static GameObject projectilePrefabOrchid;
+		
 		public string soundString;
 		public GameObject muzzleEffectPrefab = null;
 		public string muzzleName;
@@ -86,6 +91,11 @@ namespace EntityStates.Chirr
 				{
 					"SS2_SKIN_CHIRR_ISOPOD" => projectilePrefabIsopod,
 					"SS2_SKIN_CHIRR_ANGEL" => projectilePrefabAngel,
+					"SS2_SKIN_CHIRR_DEMON" => projectilePrefabDemon,
+					"SS2_SKIN_CHIRR_BEE" => projectilePrefabBee,
+					"SS2_SKIN_CHIRR_GRANDMASTERY" => projectilePrefabBot,
+					"SS2_SKIN_CHIRR_DROWNED" => projectilePrefabDrowned,
+					"SS2_SKIN_CHIRR_ORCHID" => projectilePrefabOrchid,
 					_ => projectilePrefab
 				};
 

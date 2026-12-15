@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 1922794004357343169}
   - component: {fileID: 4659359474804015676}
   m_Layer: 5
-  m_Name: ChirrBefriendIndicatorAngel
+  m_Name: ChirrBefriendIndicatorDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -337,7 +337,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 8c79aeffc4a9412d292d021fa64ff28d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f7720eb32761a262a8c08dbcf7f37b28, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -362,6 +362,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 0
   resetOnAwake: 1
+  resetOnReady: 0
   resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
@@ -463,3 +464,4 @@ MonoBehaviour:
   timeMax: 0.3
   ignoreResetOnEnable: 0
   loop: 0
+  playOnlyWhenReady: 0
