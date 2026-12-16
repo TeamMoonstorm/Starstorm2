@@ -216,7 +216,8 @@ namespace SS2.Items
                     if (token.isBoss)
                     {
                         var deathRewards = ((obj.victimBody != null) ? obj.victimBody.GetComponent<DeathRewards>() : null);
-                        if (deathRewards)
+                        // Bosses from other mods can have DeathRewards without a boss drop table; they get a random boss item instead
+                        if (deathRewards && deathRewards.bossDropTable)
                         {
                             PickupDropletController.CreatePickupDroplet(new GenericPickupController.CreatePickupInfo
                             {

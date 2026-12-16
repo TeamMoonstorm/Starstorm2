@@ -63,18 +63,20 @@ namespace SS2
             etherealIcon.gameObject.SetActive(false);
 
             //passive vfx
+            // Some teleporters lack some of these effects; missing ones stay null instead of throwing, which used to skip the
+            // event subscriptions below and lose an ethereal teleporter's extra credits, boss items and portal.
             Transform effects = teleBase.Find("BuiltInEffects");
-            telePassiveParticles = effects.Find("PassiveParticle, Sphere").GetComponent<ParticleSystem>();
-            teleCenterParticles = effects.Find("PassiveParticle, Center").GetComponent<ParticleSystem>();
-            lightningParticles = effects.Find("ChargedEffect/LightningAlongProngs").GetComponent<ParticleSystem>();
-            lightningLightRef = effects.Find("ChargedEffect/LightningAlongProngs/ReferencePointLight").GetComponent<Light>();
-            betweenProngsCore = effects.Find("IdleToChargingEffect/BetweenProngs/Core").GetComponent<ParticleSystem>();
-            coreLightRef = effects.Find("IdleToChargingEffect/BetweenProngs/Point light").GetComponent<Light>();
-            debris = effects.Find("IdleToChargingEffect/3DDebris").GetComponent<ParticleSystem>();
-            chargingRing = effects.Find("ChargingEffect/Ring").GetComponent<ParticleSystem>();
-            loopLight = effects.Find("ChargingEffect/BetweenProngs/Loop/Point light").GetComponent<Light>();
-            core = effects.Find("ChargingEffect/BetweenProngs/Loop/Core").GetComponent<ParticleSystem>();
-            beam = effects.Find("ChargingEffect/BetweenProngs/Loop/Beam").GetComponent<ParticleSystem>();
+            telePassiveParticles = FindEffect<ParticleSystem>(effects, "PassiveParticle, Sphere");
+            teleCenterParticles = FindEffect<ParticleSystem>(effects, "PassiveParticle, Center");
+            lightningParticles = FindEffect<ParticleSystem>(effects, "ChargedEffect/LightningAlongProngs");
+            lightningLightRef = FindEffect<Light>(effects, "ChargedEffect/LightningAlongProngs/ReferencePointLight");
+            betweenProngsCore = FindEffect<ParticleSystem>(effects, "IdleToChargingEffect/BetweenProngs/Core");
+            coreLightRef = FindEffect<Light>(effects, "IdleToChargingEffect/BetweenProngs/Point light");
+            debris = FindEffect<ParticleSystem>(effects, "IdleToChargingEffect/3DDebris");
+            chargingRing = FindEffect<ParticleSystem>(effects, "ChargingEffect/Ring");
+            loopLight = FindEffect<Light>(effects, "ChargingEffect/BetweenProngs/Loop/Point light");
+            core = FindEffect<ParticleSystem>(effects, "ChargingEffect/BetweenProngs/Loop/Core");
+            beam = FindEffect<ParticleSystem>(effects, "ChargingEffect/BetweenProngs/Loop/Beam");
 
             //teleporterSprite = GameObject.Find("TeleporterChargingPositionIndicator(Clone)/TeleporterSprite").GetComponent<SpriteRenderer>();
 
@@ -86,6 +88,12 @@ namespace SS2
             if(ti.bossDirector)
                 ti.bossDirector.onSpawnedServer.AddListener(new UnityEngine.Events.UnityAction<GameObject>(ModifySpawnedBoss));
         }       
+        private static T FindEffect<T>(Transform root, string path) where T : Component
+        {
+            Transform child = root ? root.Find(path) : null;
+            return child ? child.GetComponent<T>() : null;
+        }
+
         private void OnDestroy()
         {
             TeleporterInteraction.onTeleporterBeginChargingGlobal -= OnTeleporterBeginChargingGlobal;
@@ -263,37 +271,41 @@ namespace SS2
             //radiusScaler.transform.localScale *= 0.67f;
 
             //resize & recolor large teleporter particles
-            var tppMain = telePassiveParticles.main;
-            telePassiveParticles.transform.localScale *= 1.5f;
-            tppMain.startColor = new Color(0f, .89f, .39f);
+            if (telePassiveParticles)
+            {
+                var tppMain = telePassiveParticles.main;
+                telePassiveParticles.transform.localScale *= 1.5f;
+                tppMain.startColor = new Color(0f, .89f, .39f);
+            }
 
             //resize & recolor particles above teleporter well
-            var tcpMain = teleCenterParticles.main;
-            tcpMain.startColor = new Color(.0f, .89f, .39f);
+            if (teleCenterParticles)
+            {
+                var tcpMain = teleCenterParticles.main;
+                tcpMain.startColor = new Color(.0f, .89f, .39f);
+            }
 
             //re-material the range indicator
-            rangeIndicator.material = SS2Assets.LoadAsset<Material>("matEthTeleporterRangeIndicator", SS2Bundle.Indev);
+            if (rangeIndicator) rangeIndicator.material = SS2Assets.LoadAsset<Material>("matEthTeleporterRangeIndicator", SS2Bundle.Indev);
 
             //lightning effects
-            lightningParticles.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLightning", SS2Bundle.Indev);
-            lightningLightRef.color = new Color(.0f, .89f, .39f);
+            if (lightningParticles) lightningParticles.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLightning", SS2Bundle.Indev);
+            if (lightningLightRef) lightningLightRef.color = new Color(.0f, .89f, .39f);
 
             //idletocharging
-            betweenProngsCore.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
-            coreLightRef.color = new Color(.0f, .89f, .39f);
+            if (betweenProngsCore) betweenProngsCore.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
+            if (coreLightRef) coreLightRef.color = new Color(.0f, .89f, .39f);
 
             //3DDebris
-            debris.GetComponent<ParticleSystemRenderer>().trailMaterial = SS2Assets.LoadAsset<Material>("matEthExplosion", SS2Bundle.Indev);
+            if (debris) debris.GetComponent<ParticleSystemRenderer>().trailMaterial = SS2Assets.LoadAsset<Material>("matEthExplosion", SS2Bundle.Indev);
 
             //charging effects
-            chargingRing.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPShockwave", SS2Bundle.Indev);
+            if (chargingRing) chargingRing.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPShockwave", SS2Bundle.Indev);
 
             //center beam
-            loopLight.color = new Color(.0f, .89f, .39f);
-            var beamCorePSR = core.GetComponent<ParticleSystemRenderer>();
-            beamCorePSR.material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
-            var beamPSR = beam.GetComponent<ParticleSystemRenderer>();
-            beamPSR.material = SS2Assets.LoadAsset<Material>("matEthTPLaser", SS2Bundle.Indev);
+            if (loopLight) loopLight.color = new Color(.0f, .89f, .39f);
+            if (core) core.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
+            if (beam) beam.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLaser", SS2Bundle.Indev);
 
             //indicator sprite
             //teleporterSprite.color = new Color(.0f, .89f, .39f);
