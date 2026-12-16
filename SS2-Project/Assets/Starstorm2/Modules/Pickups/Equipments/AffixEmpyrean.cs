@@ -210,7 +210,8 @@ namespace SS2.Equipments
             }
             foreach (EliteDef ed in EliteCatalog.eliteDefs)
             {
-                if (characterBody.HasBuff(ed.eliteEquipmentDef.passiveBuffDef))
+                // Modded elites can have no equipment
+                if (ed.eliteEquipmentDef && characterBody.HasBuff(ed.eliteEquipmentDef.passiveBuffDef))
                     characterBody.RemoveBuff(ed.eliteEquipmentDef.passiveBuffDef);
             }
 
