@@ -20,7 +20,7 @@ namespace EntityStates.Pyro
         private static float maxChargeForwardVelocity = 1f;
         private static float duration = 0.3f;
 
-        private static string enterSoundString = "";
+        private static string enterSoundString = "Play_pyro_shift_jump";
         public static GameObject launchEffectPrefab;
 
         private static float airControl = 0.15f;

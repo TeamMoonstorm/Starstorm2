@@ -5,6 +5,7 @@ using SS2.Components;
 using SS2;
 using System;
 using UnityEngine.Networking;
+using RoR2;
 
 namespace EntityStates.Pyro
 {
@@ -30,6 +31,11 @@ namespace EntityStates.Pyro
         private static float jetBuffDuration = 1f;
 
         public static float upwardVelocity;
+
+        private static string enterSoundString = "Play_pyro_jetpack_start";
+        private static string exitSoundString = "Play_pyro_jetpack_end";
+        private static string startLoopSoundString = "Play_pyro_jetpack_loop";
+        private static string endLoopSoundString = "Stop_pyro_jetpack_loop";
 
         private float heatTimer = 0f;
 
@@ -64,6 +70,8 @@ namespace EntityStates.Pyro
                 hoverR.Play();
             }
 
+            Util.PlaySound(enterSoundString, gameObject);
+            Util.PlaySound(startLoopSoundString, gameObject);
             animator = GetModelAnimator();
             if (animator != null)
             {
@@ -152,6 +160,8 @@ namespace EntityStates.Pyro
             base.OnExit();
             characterBody.bodyFlags &= ~RoR2.CharacterBody.BodyFlags.SprintAnyDirection;
 
+            Util.PlaySound(exitSoundString, gameObject);
+            Util.PlaySound(endLoopSoundString, gameObject);
             if (animator != null) animator.SetBool("isHovering", false);
 
             if (hoverL != null && hoverR != null)
