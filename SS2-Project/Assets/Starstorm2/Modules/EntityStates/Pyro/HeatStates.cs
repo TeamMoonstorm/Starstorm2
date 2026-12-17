@@ -16,7 +16,7 @@ namespace EntityStates.Pyro
     }
     public class LowHeat : BaseHeatState
     {
-        private static string enterSoundString = "Play_item_void_bleedOnHit_explo";
+        private static string enterSoundString = "Play_pyro_jetpack_stop";
         public static GameObject effectPrefab;
         public override void OnEnter()
         {
@@ -38,7 +38,7 @@ namespace EntityStates.Pyro
     }
     public class HighHeat : BaseHeatState
     {
-        private static string enterSoundString = "Play_voidman_m2_shoot_fullCharge";
+        private static string enterSoundString = "Play_pyro_m2_activate";
         public static GameObject effectPrefab;
         public static Material flashMaterial;
         public static Material overlayMaterial;

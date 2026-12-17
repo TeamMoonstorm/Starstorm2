@@ -35,6 +35,7 @@ namespace EntityStates.Pyro
             base.OnEnter();
             characterMotor.Motor.ForceUnground();
             characterMotor.velocity = Vector3.zero;
+            //Util.PlaySound(enterSoundString, gameObject);
 
             if (isAuthority)
             {

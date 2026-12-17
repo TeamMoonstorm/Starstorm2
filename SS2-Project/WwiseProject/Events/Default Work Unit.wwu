@@ -2761,6 +2761,20 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_pyro_jetpack_stop" ID="{EB4B536D-A2CA-4D9C-8EB8-03C06CF27F72}">
+							<ChildrenList>
+								<Action Name="" ID="{802A5BDD-C8E0-4694-B954-787A393AEE62}" ShortID="693829522">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_jetpack_stop" ID="{8877E4B8-A360-4452-AFEE-7D853D28C5CE}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

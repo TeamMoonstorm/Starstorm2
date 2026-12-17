@@ -34,7 +34,8 @@ namespace EntityStates.Pyro
         private static string muzzleString = "Muzzle";
         private static string smokeMuzzleEffectString = "SmokeEffect";
 
-        private static string enterSoundString = "Play_pyro_m1_activate";
+        private static string enterSoundString = "Play_pyro_m1_end";
+        private static string startSoundString = "Play_pyro_m1_activate";
         private static string exitSoundString = "Play_pyro_m1_stop";
         private static string startLoopSoundString = "Play_pyro_m1_loop";
         private static string endLoopSoundString = "Stop_pyro_m1_loop";
@@ -84,7 +85,6 @@ namespace EntityStates.Pyro
             }
 
             Util.PlaySound(enterSoundString, gameObject);
-            Util.PlaySound(startLoopSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "FirePrimary", 0.1f);
 
             // fake "agile", only while hovering.
@@ -123,8 +123,6 @@ namespace EntityStates.Pyro
                 if (!hasBegunFlamethrower)
                 {
                     BeginFlamethrower();
-
-                    Util.PlaySound("Play_pyro_primary_loop", gameObject);
                     Fire();
                 }
             }
@@ -151,6 +149,9 @@ namespace EntityStates.Pyro
         }
         private void BeginFlamethrower()
         {
+            Util.PlaySound(startSoundString, gameObject);
+            Util.PlaySound(startLoopSoundString, gameObject);
+
             //Debug.Log("entering flamethrower");
             hasBegunFlamethrower = true;
             // silly visual flamethrower for sake of making it look fuller
