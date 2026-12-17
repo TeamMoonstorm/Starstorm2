@@ -16,7 +16,7 @@ namespace EntityStates.Cyborg2
 
         private static float damageCoefficient = 1.5f;
         public static float procCoefficient = 1f;
-        public static float baseFireDuration = 0.5f;
+        public static float baseFireDuration = 0.4f;
         public static float force = 150f;
         public static float recoil = 1;
         public static float bloom = .4f;
