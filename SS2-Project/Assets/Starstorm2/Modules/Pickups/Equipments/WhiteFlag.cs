@@ -86,10 +86,8 @@ namespace SS2.Equipments
                 Pride();
         }
         
-        [InitDuringStartupPhase(GameInitPhase.PostProgressBar)]
         private static void Pride()
         {
-            SS2Log.Debug("runnign check pride " + usePrideEdits + " year rout " + yearRoundPride);
             //yearRoundPride doesnt seem to be changed by config in Initialize .,,. this should work ,..
             if (!usePrideEdits) return;
             if (appliedPrideEdits) return;
@@ -109,7 +107,6 @@ namespace SS2.Equipments
             PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("genderfluid", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF76A4"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#C011D7"), PrideHelper.GetHex("#000000"), PrideHelper.GetHex("#2F3CBE")});
             PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("pansexual", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF218C"), PrideHelper.GetHex("#FFD800"), PrideHelper.GetHex("#21B1FF")});
 
-            SS2Log.Debug("always disaply ! " + alwaysDisplay);
             if(alwaysDisplay)
                 On.RoR2.CharacterModel.Start += CharacterModel_Start;
                 
@@ -142,10 +139,11 @@ namespace SS2.Equipments
         {
             orig(self);
             //if (self.body?.AsValidOrNull()?.isPlayerControlled != true) return;
-            SS2Log.Debug("adding new ,..,");
+            if (!self.itemDisplayRuleSet) return;
+            
             DisplayRuleGroup equipmentDisplayRuleGroup = self.itemDisplayRuleSet.GetEquipmentDisplayRuleGroup(SS2Content.Equipments.WhiteFlag.equipmentIndex);
             self.InstantiateDisplayRuleGroup(equipmentDisplayRuleGroup, ItemIndex.None, SS2Content.Equipments.WhiteFlag.equipmentIndex, KeyItemIndex.None);
-            if (!equipmentDisplayRuleGroup.isEmpty && self.parentedPrefabDisplays.Count != 0)
+            if (!equipmentDisplayRuleGroup.isEmpty && self.parentedPrefabDisplays != null && self.parentedPrefabDisplays.Count != 0)
             {
                 var temp = self.parentedPrefabDisplays[^1];
                 temp.equipmentIndex = EquipmentIndex.None;
@@ -158,6 +156,7 @@ namespace SS2.Equipments
         private static void Init()
         {
             RenameWhiteFlag();
+            Pride();
         }
         
         private static void RenameWhiteFlag()

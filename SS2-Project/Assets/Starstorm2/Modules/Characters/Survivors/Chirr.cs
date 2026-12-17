@@ -70,16 +70,7 @@ namespace SS2.Survivors
             
             RegisterSkinBuffOverlays();
         }
-
-        public override void ModifyContentPack(ContentPack contentPack)
-        {
-            base.ModifyContentPack(contentPack);
-            
-            //her drowned achievement clones a fake void reaver for its hitbox and the void reaver implosion to be smaller .., 
-            // both need to be added as network object and projectile !! 
-            ChirrDrownedAchievement.SetupAchievementPrefabs(contentPack);
-        }
-
+        
         private void ModifyPrefab()
         {
             var cb = CharacterPrefab.GetComponent<CharacterBody>();

@@ -65,8 +65,8 @@ namespace SS2.Modules
             On.EntityStates.Toolbot.ToolbotDualWield.OnEnter += ToolbotDualWield_OnEnter;
             On.EntityStates.Toolbot.ToolbotDash.OnEnter += ToolbotDash_OnEnter;
             //On.EntityStates.Toolbot.ToolbotDash.OnExit += ToolbotDash_OnExit;
-            
-            new Hook(typeof(SkinDef).GetMethod("ApplyAsync"), new Func<Func<SkinDef, GameObject, List<AssetReferenceT<Material>>, List<AssetReferenceT<Mesh>>, int, IEnumerator>, SkinDef, GameObject, List<AssetReferenceT<Material>>, List<AssetReferenceT<Mesh>>, int, IEnumerator>(_DynamicSkinManager.SkinDefApply)).Apply();
+
+            On.RoR2.SkinDef.ApplyAsync += _DynamicSkinManager.SkinDefApply;
             InitializeModifications();
         }
         

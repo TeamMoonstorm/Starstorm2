@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using RoR2;
@@ -94,7 +95,8 @@ namespace SS2.Unlocks.Chirr
         public static GameObject lockedReaverDummy2Prefab;
         public static GameObject shedDeathProjectilePrefab;
 
-        public static void SetupAchievementPrefabs(ContentPack contentPack)
+        [MSU.AsyncAssetLoad]
+        public static IEnumerator Init()
         {
             SS2Log.Debug("running prefab setup on achiveemnt ,.");
             reaverFreedom = SS2Assets.LoadAsset<RuntimeAnimatorController>("ReaverFreedom", SS2Bundle.Chirr);
@@ -112,7 +114,7 @@ namespace SS2.Unlocks.Chirr
                         controller.ghostPrefabAddress = new AssetReferenceGameObject(string.Empty);
                     };
                 
-                contentPack.projectilePrefabs.Add(new[] { shedDeathProjectilePrefab });
+                SS2Content.SS2ContentPack.projectilePrefabs.Add(new[] { shedDeathProjectilePrefab });
             };
 
             Addressables.LoadAssetAsync<PickupDropTable>("RoR2/DLC1/TreasureCacheVoid/dtVoidLockbox.asset").Completed += handle =>
@@ -123,28 +125,28 @@ namespace SS2.Unlocks.Chirr
             Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Nullifier/NullifierBody.prefab").Completed += handle =>
             {
                 lockedReaverDummyPrefab = handle.Result.InstantiateClone("dummyReaver", true);
-                NewFunction(lockedReaverDummyPrefab, "HOLDER: Starting Cave/HOLDER: Arena Entrance/LockedNullifier/mdlNullifier");
+                CreateDummyAchievementHurtbox(lockedReaverDummyPrefab, "HOLDER: Starting Cave/HOLDER: Arena Entrance/LockedNullifier/mdlNullifier");
                 
                 lockedReaverDummy2Prefab = handle.Result.InstantiateClone("dummyReaver2", true);
-                NewFunction(lockedReaverDummy2Prefab, "HOLDER: Starting Cave/HOLDER: Arena Entrance/LockedNullifier (3)/mdlNullifier");
+                CreateDummyAchievementHurtbox(lockedReaverDummy2Prefab, "HOLDER: Starting Cave/HOLDER: Arena Entrance/LockedNullifier (3)/mdlNullifier");
                 
-                contentPack.networkedObjectPrefabs.Add(new[] { lockedReaverDummyPrefab, lockedReaverDummy2Prefab });
+                SS2Content.SS2ContentPack.networkedObjectPrefabs.Add(new[] { lockedReaverDummyPrefab, lockedReaverDummy2Prefab });
             };
-
-            void NewFunction(GameObject prefab, string path)
+            
+            yield return null;
+            
+            void CreateDummyAchievementHurtbox(GameObject prefab, string path)
             {
                 CharacterBody dummyBody = prefab.GetComponent<CharacterBody>();
                 dummyBody.bodyFlags = CharacterBody.BodyFlags.Buddha;
                 dummyBody.AddModdedBodyFlag(BefriendLockedReaverController.achievementBefriendFlag);
+                
                 Object.Destroy(prefab.GetComponent<CharacterDeathBehavior>());
                 Object.Destroy(prefab.GetComponent<KinematicCharacterController.KinematicCharacterMotor>());
                 Object.Destroy(prefab.GetComponent<CharacterMotor>());
+                
                 var controller = prefab.AddComponent<BefriendLockedReaverController>();
                 controller.pathTarget = path;
-                
-                //GameObject capsuleObject = new GameObject("chirrIndicatorGrabber");
-                //capsuleObject.transform.SetParent(prefab.transform, false);
-                //capsuleObject.transform.localPosition = new Vector3(0f, 5f, 0f);
             
                 var capsuleCollider = prefab.AddComponent<CapsuleCollider>();
                 capsuleCollider.radius = 2.72f;

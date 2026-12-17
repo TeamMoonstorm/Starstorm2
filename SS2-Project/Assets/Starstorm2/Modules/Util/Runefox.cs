@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Logging;
 using RoR2;
+using RoR2.ContentManagement;
 using SS2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -319,12 +320,10 @@ namespace RuneFoxMods.DynamicSkins
 	internal class DynamicSkinManager
 	{
 		internal Dictionary<string, SkinDef> SkinDefs = new Dictionary<string, SkinDef>();
+        
+		internal Dictionary<string, SortedList<int, Modification>> ModificationList = new();
 
-		private GameObject LastModelObject;
-
-		internal Dictionary<string, SortedList<int, Modification>> ModificationList = new Dictionary<string, SortedList<int, Modification>>();
-
-		private Dictionary<GameObject, AppliedModifications> ModifiedObjects = new Dictionary<GameObject, AppliedModifications>();
+		private Dictionary<GameObject, AppliedModifications> ModifiedObjects = new();
 
 		internal ManualLogSource InstanceLogger;
 
@@ -343,39 +342,36 @@ namespace RuneFoxMods.DynamicSkins
 			SkinDefs.Add(skinDef.nameToken, skinDef);
 		}
 
-		internal IEnumerator SkinDefApply(Func<SkinDef, GameObject, List<AssetReferenceT<Material>>, List<AssetReferenceT<Mesh>>, int, IEnumerator> orig, SkinDef self, GameObject modelObject, List<AssetReferenceT<Material>> loadedMaterials, List<AssetReferenceT<Mesh>> loadedMeshes, int unloadType)
+		internal IEnumerator SkinDefApply(On.RoR2.SkinDef.orig_ApplyAsync orig, SkinDef self, GameObject modelObject, List<AssetReferenceT<Material>> loadedMaterials, List<AssetReferenceT<Mesh>> loadedMeshes, AsyncReferenceHandleUnloadType asyncReferenceHandleUnloadType)
 		{
-			IEnumerator result = orig(self, modelObject, loadedMaterials, loadedMeshes, unloadType);
+			IEnumerator result = orig(self, modelObject, loadedMaterials, loadedMeshes, asyncReferenceHandleUnloadType);
 			RemoveInvalidModelObjects();
 			ModifiedObjects.TryGetValue(modelObject, out var value);
+			
 			try
 			{
+				if (value != null)
+					ClearSkinModifications(modelObject, value);
+				
 				if (!SkinDefs.TryGetValue(self.nameToken, out var _))
-				{
-					if (value != null)
-					{
-						ClearSkinModifications(LastModelObject, value);
-					}
 					return result;
-				}
-				if (value == null)
-				{
-					AppliedModifications appliedModifications = new AppliedModifications();
-					ModifiedObjects.Add(modelObject, appliedModifications);
-					ApplySkinModifications(self, modelObject, appliedModifications);
-				}
+				
+				AppliedModifications appliedModifications = new AppliedModifications();
+				ModifiedObjects.Add(modelObject, appliedModifications);
+				ApplySkinModifications(self, modelObject, appliedModifications);
 			}
 			catch (Exception ex)
 			{
-				InstanceLogger.LogWarning((object)"An error occured while adding accessories to a skin");
-				InstanceLogger.LogError((object)ex);
+				InstanceLogger.LogWarning("An error occured while adding accessories to a skin");
+				InstanceLogger.LogError(ex);
 			}
+			
 			return result;
 		}
 
 		private void RemoveInvalidModelObjects()
 		{
-			foreach (GameObject item in ModifiedObjects.Keys.Where((GameObject el) => !el).ToList())
+			foreach (GameObject item in ModifiedObjects.Keys.Where(el => !el).ToList())
 			{
 				ModifiedObjects.Remove(item);
 			}
@@ -385,7 +381,7 @@ namespace RuneFoxMods.DynamicSkins
 		{
 			while (modifications.BaseModelModifications.Count != 0)
 			{
-				Modification modification = modifications.BaseModelModifications.Pop();
+				var modification = modifications.BaseModelModifications.Pop();
 				clearModification(modification, modelObject, modifications);
 			}
 			while (modifications.OtherModifications.Count != 0)
@@ -398,7 +394,6 @@ namespace RuneFoxMods.DynamicSkins
 		private void ApplySkinModifications(SkinDef skindef, GameObject modelObject, AppliedModifications modifications)
 		{
 			CharacterModel component = modelObject.GetComponent<CharacterModel>();
-			LastModelObject = modelObject;
 			if (!ModificationList.TryGetValue(skindef.nameToken, out var value))
 			{
 				return;
@@ -413,41 +408,52 @@ namespace RuneFoxMods.DynamicSkins
 		{
 			_ = modification.bodyname;
 			string parentname = modification.parentname;
+			InstanceModification instanceModification = new InstanceModification();
+			instanceModification.baseModification = modification;
 			Transform val = Utils.FindChildInTree(modelObject.transform, parentname);
 			GameObject val2;
 			if (modification.affectsbasemodel)
 			{
 				val2 = Object.Instantiate<GameObject>(modification.prefab, val, false);
 				((Object)val2).name = Utils.RemoveCloneNaming(((Object)val2).name);
-				modification.instance = val2;
-				modification.inst_armature = val2;
-				ModificationApplyBones(modelObject, modification, modifications);
+				instanceModification.instance = val2;
+				instanceModification.inst_armature = val2;
+				ModificationApplyBones(modelObject, instanceModification, modifications);
 			}
 			else
 			{
 				val2 = Object.Instantiate<GameObject>(modification.prefab, modelObject.transform, false);
 				((Object)val2).name = Utils.RemoveCloneNaming(((Object)val2).name);
-				modification.instance = val2;
+				instanceModification.instance = val2;
 				Transform armature = DynamicSkinHelpers.GetArmature(val2);
 				((Component)armature).transform.SetParent(val, false);
-				modification.inst_armature = ((Component)armature).gameObject;
+				instanceModification.inst_armature = ((Component)armature).gameObject;
 			}
-			modification.instance = val2;
+			instanceModification.instance = val2;
 			if (modification.dynamicBoneData != null)
 			{
-				ModificationApplyDynamicBones(modelObject, modification);
+				ModificationApplyDynamicBones(modelObject, instanceModification);
 			}
 			ModificationAddRenderers(val2, characterModel);
-			modifications.OtherModifications.Add(modification);
+			modifications.OtherModifications.Add(instanceModification);
 		}
 
-		private static void ModificationApplyBones(GameObject modelObject, Modification modification, AppliedModifications modifications)
+		public class InstanceModification
+		{
+			public Modification baseModification;
+			public GameObject instance;
+			public GameObject inst_armature;
+			public DynamicBone inst_dynamicBone;
+			public List<DynamicBoneCollider> inst_DB_colliders = new List<DynamicBoneCollider>();
+		}
+
+		private static void ModificationApplyBones(GameObject modelObject, InstanceModification modification, AppliedModifications modifications)
 		{
 			SkinnedMeshRenderer[] baseSkinRenderers = DynamicSkinHelpers.GetBaseSkinRenderers(modelObject);
 			List<Transform> list = baseSkinRenderers[0].bones.ToList();
 			Transform[] array = DynamicSkinHelpers.BoneArrayBuilder(modification.instance.transform);
-			list.InsertRange(modification.boneIndex, array);
-			modification.boneCount = array.Length;
+			list.InsertRange(modification.baseModification.boneIndex, array);
+			modification.baseModification.boneCount = array.Length;
 			SkinnedMeshRenderer[] array2 = baseSkinRenderers;
 			for (int i = 0; i < array2.Length; i++)
 			{
@@ -456,25 +462,11 @@ namespace RuneFoxMods.DynamicSkins
 			modifications.BaseModelModifications.Push(modification);
 		}
 
-		private static void ModificationApplyDynamicBones(GameObject modelObject, Modification modification)
+		private static void ModificationApplyDynamicBones(GameObject modelObject, InstanceModification modification)
 		{
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
 			DynamicBone val = (modification.inst_dynamicBone = modification.instance.AddComponent<DynamicBone>());
 			List<DynamicBoneCollider> list = new List<DynamicBoneCollider>();
-			foreach (DynamicBoneColliderData collider in modification.dynamicBoneData.m_Colliders)
+			foreach (DynamicBoneColliderData collider in modification.baseModification.dynamicBoneData.m_Colliders)
 			{
 				DynamicBoneCollider val2 = ((Component)Utils.FindChildInTree(modelObject.transform, collider.m_parent_name)).gameObject.AddComponent<DynamicBoneCollider>();
 				val2.m_Direction = collider.m_Direction;
@@ -485,24 +477,24 @@ namespace RuneFoxMods.DynamicSkins
 				list.Add(val2);
 			}
 			modification.inst_DB_colliders = list;
-			Transform root = (val.m_Root = Utils.FindChildInTree(modification.inst_armature.transform, modification.dynamicBoneData.m_Root));
-			val.m_Damping = modification.dynamicBoneData.m_Damping;
-			val.m_DampingDistrib = modification.dynamicBoneData.m_DampingDistrib;
-			val.m_Elasticity = modification.dynamicBoneData.m_Elasticity;
-			val.m_ElasticityDistrib = modification.dynamicBoneData.m_ElasticityDistrib;
-			val.m_Stiffness = modification.dynamicBoneData.m_Stiffness;
-			val.m_StiffnessDistrib = modification.dynamicBoneData.m_StiffnessDistrib;
-			val.m_Inert = modification.dynamicBoneData.m_Inert;
-			val.m_InertDistrib = modification.dynamicBoneData.m_InertDistrib;
-			val.m_Radius = modification.dynamicBoneData.m_Radius;
-			val.m_RadiusDistrib = modification.dynamicBoneData.m_RadiusDistrib;
-			val.m_EndLength = modification.dynamicBoneData.m_EndLength;
-			val.m_EndOffset = modification.dynamicBoneData.m_EndOffset;
-			val.m_Gravity = modification.dynamicBoneData.m_Gravity;
-			val.m_Force = modification.dynamicBoneData.m_Force;
+			Transform root = (val.m_Root = Utils.FindChildInTree(modification.inst_armature.transform,  modification.baseModification.dynamicBoneData.m_Root));
+			val.m_Damping =  modification.baseModification.dynamicBoneData.m_Damping;
+			val.m_DampingDistrib =  modification.baseModification.dynamicBoneData.m_DampingDistrib;
+			val.m_Elasticity =  modification.baseModification.dynamicBoneData.m_Elasticity;
+			val.m_ElasticityDistrib =  modification.baseModification.dynamicBoneData.m_ElasticityDistrib;
+			val.m_Stiffness =  modification.baseModification.dynamicBoneData.m_Stiffness;
+			val.m_StiffnessDistrib =  modification.baseModification.dynamicBoneData.m_StiffnessDistrib;
+			val.m_Inert =  modification.baseModification.dynamicBoneData.m_Inert;
+			val.m_InertDistrib =  modification.baseModification.dynamicBoneData.m_InertDistrib;
+			val.m_Radius =  modification.baseModification.dynamicBoneData.m_Radius;
+			val.m_RadiusDistrib =  modification.baseModification.dynamicBoneData.m_RadiusDistrib;
+			val.m_EndLength =  modification.baseModification.dynamicBoneData.m_EndLength;
+			val.m_EndOffset =  modification.baseModification.dynamicBoneData.m_EndOffset;
+			val.m_Gravity =  modification.baseModification.dynamicBoneData.m_Gravity;
+			val.m_Force =  modification.baseModification.dynamicBoneData.m_Force;
 			val.m_Colliders = list;
 			val.m_Exclusions = new List<Transform>();
-			foreach (string exclusion in modification.dynamicBoneData.m_Exclusions)
+			foreach (string exclusion in  modification.baseModification.dynamicBoneData.m_Exclusions)
 			{
 				Transform val3 = Utils.FindChildInTree(root, exclusion);
 				if ((Object)(object)val3 != (Object)null)
@@ -514,15 +506,11 @@ namespace RuneFoxMods.DynamicSkins
 					Debug.LogWarning((object)"Tried to exclude a transform that could not be found");
 				}
 			}
-			val.m_FreezeAxis = modification.dynamicBoneData.m_FreezeAxis;
+			val.m_FreezeAxis =  modification.baseModification.dynamicBoneData.m_FreezeAxis;
 		}
 
 		private static void ModificationAddRenderers(GameObject newPart, CharacterModel characterModel)
 		{
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 			SkinnedMeshRenderer[] componentsInChildren = newPart.GetComponentsInChildren<SkinnedMeshRenderer>(true);
 			Array.Resize(ref characterModel.baseRendererInfos, characterModel.baseRendererInfos.Length + componentsInChildren.Length);
 			if (componentsInChildren.Length != 0)
@@ -531,7 +519,7 @@ namespace RuneFoxMods.DynamicSkins
 				SkinnedMeshRenderer[] array = componentsInChildren;
 				foreach (SkinnedMeshRenderer val in array)
 				{
-					characterModel.baseRendererInfos[characterModel.baseRendererInfos.Length - num] = new CharacterModel.RendererInfo
+					characterModel.baseRendererInfos[^num] = new CharacterModel.RendererInfo
 					{
 						renderer = (Renderer)(object)componentsInChildren[^num],
 						ignoreOverlays = false,
@@ -543,7 +531,7 @@ namespace RuneFoxMods.DynamicSkins
 			}
 		}
 
-		private void clearModification(Modification modification, GameObject modelObject, AppliedModifications modifications)
+		private void clearModification(InstanceModification modification, GameObject modelObject, AppliedModifications modifications)
 		{
 			if (modification.inst_DB_colliders != null)
 			{
@@ -552,11 +540,11 @@ namespace RuneFoxMods.DynamicSkins
 					Object.Destroy((Object)(object)inst_DB_collider);
 				}
 			}
-			if (modification.affectsbasemodel)
+			if (modification.baseModification.affectsbasemodel)
 			{
 				SkinnedMeshRenderer[] baseSkinRenderers = DynamicSkinHelpers.GetBaseSkinRenderers(modelObject);
 				List<Transform> list = baseSkinRenderers[0].bones.ToList();
-				list.RemoveRange(modification.boneIndex, modification.boneCount);
+				list.RemoveRange(modification.baseModification.boneIndex, modification.baseModification.boneCount);
 				SkinnedMeshRenderer[] array = baseSkinRenderers;
 				for (int i = 0; i < array.Length; i++)
 				{
@@ -592,14 +580,6 @@ namespace RuneFoxMods.DynamicSkins
 
 		public int boneCount;
 
-		public GameObject instance;
-
-		public GameObject inst_armature;
-
-		public DynamicBone inst_dynamicBone;
-
-		public List<DynamicBoneCollider> inst_DB_colliders = new List<DynamicBoneCollider>();
-
 		public Modification(string PrefabPath, string ParentName, string BodyName, string ParentSkinToken, int BoneIndex, bool AffectsBaseModel, AssetBundle assetBundle)
 		{
 			bodyname = BodyName;
@@ -617,9 +597,9 @@ namespace RuneFoxMods.DynamicSkins
 	}
 	internal class AppliedModifications
 	{
-		public Stack<Modification> BaseModelModifications = new Stack<Modification>();
+		public Stack<DynamicSkinManager.InstanceModification> BaseModelModifications = new Stack<DynamicSkinManager.InstanceModification>();
 
-		public List<Modification> OtherModifications = new List<Modification>();
+		public List<DynamicSkinManager.InstanceModification> OtherModifications = new List<DynamicSkinManager.InstanceModification>();
 	}
 	internal class DynamicBoneData
 	{
@@ -661,14 +641,6 @@ namespace RuneFoxMods.DynamicSkins
 
 		public DynamicBoneData(string root, float damping, AnimationCurve damping_dist, float elasticity, AnimationCurve elasticity_dist, float stiffness, AnimationCurve stiffness_dist, float inert, AnimationCurve inert_dist, float radius, AnimationCurve radius_dist, float end_length, Vector3 end_offset, Vector3 gravity, Vector3 force, List<DynamicBoneColliderData> colliders, List<string> exclusions, DynamicBone.FreezeAxis freeze_axis)
 		{
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			m_Root = root;
 			m_Damping = damping;
 			m_DampingDistrib = damping_dist;
@@ -705,12 +677,6 @@ namespace RuneFoxMods.DynamicSkins
 
 		public DynamicBoneColliderData(string parent_name, DynamicBoneCollider.Direction direction, Vector3 Center, DynamicBoneCollider.Bound bound, float radius, float heaight)
 		{
-			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 			m_parent_name = parent_name;
 			m_Direction = direction;
 			m_Center = Center;

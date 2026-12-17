@@ -160,7 +160,8 @@ namespace Starstorm2.Components.Chirr
                 body.bodyFlags |= CharacterBody.BodyFlags.ImmuneToVoidDeath;
                 body.bodyFlags |= CharacterBody.BodyFlags.Void;
                 body.bodyFlags |= CharacterBody.BodyFlags.ImmuneToLava;
-                body.SetBuffCount(RoR2Content.Buffs.PermanentCurse.buffIndex, 40);
+                body.bodyFlags |= CharacterBody.BodyFlags.Mechanical; // makes immune to infestors stealing them from you ,., hidden lore theyre actually robots ,..,
+                body.SetBuffCount(RoR2Content.Buffs.PermanentCurse.buffIndex, 60);
             };
         }
         
