@@ -33,7 +33,7 @@ namespace Starstorm2.Components.Chirr
         public void Befriend()
         {
             body.teamComponent.teamIndex = TeamIndex.Player;
-            body.bodyFlags -= CharacterBody.BodyFlags.Masterless;
+            body.bodyFlags &= ~CharacterBody.BodyFlags.Masterless;
             
             Util.PlaySound("Play_item_lunar_use_utilityReplacement_start", altarCenter);
             active = true;
