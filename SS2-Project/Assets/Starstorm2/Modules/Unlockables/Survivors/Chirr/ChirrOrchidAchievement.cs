@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using Mono.Cecil.Cil;
-using MonoMod.Cil;
+﻿using System.Collections.Generic;
 using RoR2;
 using RoR2.Achievements;
-using UnityEngine.SceneManagement;
-using UnityEngine;
 using MSU;
+
 namespace SS2.Unlocks.Chirr
 {
     public sealed class ChirrOrchidAchievement : BaseAchievement
@@ -31,13 +27,14 @@ namespace SS2.Unlocks.Chirr
         {
             private bool failed;
             private List<CharacterMaster> bossGroupMasters = new();
+            
             public override void OnInstall()
             {
                 base.OnInstall();
-                BossGroup.onBossGroupStartServer += BossGroupOnonBossGroupStartServer;
+                BossGroup.onBossGroupStartServer += BossGroupOnBossGroupStartServer;
             }
 
-            private void BossGroupOnonBossGroupStartServer(BossGroup bossGroup)
+            private void BossGroupOnBossGroupStartServer(BossGroup bossGroup)
             {
                 failed = false;
                 bossGroupMasters = new List<CharacterMaster>();
@@ -57,27 +54,20 @@ namespace SS2.Unlocks.Chirr
             {
                 if (failed) return;
                 if (damageReport.victimMaster.IsDeadAndOutOfLivesServer() == false) return;
-                SS2Log.Debug("`3");
                 if (!damageReport.victimBody.HasBuff(SS2Content.Buffs.BuffInsecticide))
-                {
-                    SS2Log.Debug("failed achievement .,.," + damageReport.victimBody.baseNameToken);
                     failed = true;
-                }
                 else
-                {
                     AttemptGrant();
-                }
             }
 
             public override void OnUninstall()
             {
-                BossGroup.onBossGroupStartServer -= BossGroupOnonBossGroupStartServer;
+                BossGroup.onBossGroupStartServer -= BossGroupOnBossGroupStartServer;
                 base.OnUninstall();
             }
 
             private void AttemptGrant()
             {
-                SS2Log.Debug("count " + bossGroupMasters.Count);
                 foreach (var master in bossGroupMasters.ToArray())
                 {
                     if (!master.AsValidOrNull())

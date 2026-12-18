@@ -11,5 +11,4 @@ namespace SS2.Unlocks.Chirr
             return BodyCatalog.FindBodyIndex("ChirrBody");
         }
     }
-    
 }

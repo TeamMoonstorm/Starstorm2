@@ -23,8 +23,8 @@ namespace SS2.Unlocks.Chirr
             lemurianBruiserBodyIndex = BodyCatalog.FindBodyIndex("LemurianBruiserBody");
             
             chirrGrabController = localUser.cachedBody.GetComponent<GrabController>();
-            chirrGrabController.onVictimGrabbedGlobal += ChirrGrabControllerOnonVictimGrabbed;
-            chirrGrabController.onVictimReleasedGlobal += ChirrGrabControllerOnonVictimReleased;
+            chirrGrabController.onVictimGrabbedGlobal += ChirrGrabControllerOnVictimGrabbed;
+            chirrGrabController.onVictimReleasedGlobal += ChirrGrabControllerOnVictimReleased;
         }
 
         public override void OnBodyRequirementBroken()
@@ -33,12 +33,12 @@ namespace SS2.Unlocks.Chirr
             RoR2Application.onFixedUpdate -= CheckGrounded;
         }
 
-        private void ChirrGrabControllerOnonVictimReleased(GameObject bodyObj)
+        private void ChirrGrabControllerOnVictimReleased(GameObject bodyObj)
         {
             RoR2Application.onFixedUpdate -= CheckGrounded;
         }
 
-        private void ChirrGrabControllerOnonVictimGrabbed(GameObject bodyObj)
+        private void ChirrGrabControllerOnVictimGrabbed(GameObject bodyObj)
         {
             CharacterBody grabbedBody = bodyObj?.AsValidOrNull()?.GetComponent<CharacterBody>();
             

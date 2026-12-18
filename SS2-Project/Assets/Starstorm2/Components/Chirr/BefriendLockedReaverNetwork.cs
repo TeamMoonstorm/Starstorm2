@@ -10,6 +10,7 @@ namespace Starstorm2.Components.Chirr
     public class BefriendLockedReaverNetwork : NetworkBehaviour
     {
         public static BefriendLockedReaverNetwork instance;
+        private GameObject preExplosionPrefab;
 
         public void OnEnable()
         {
@@ -32,6 +33,8 @@ namespace Starstorm2.Components.Chirr
             DontDestroyOnLoad(gameObject);
 
             Run.onRunDestroyGlobal += DestroyOnRunEnd;
+
+            preExplosionPrefab = SS2Assets.LoadAsset<GameObject>("ReaverFreedomPreExplosion", SS2Bundle.Chirr);
 
             if (!NetworkServer.active) return;
             
@@ -65,7 +68,10 @@ namespace Starstorm2.Components.Chirr
                 
                 if(controller.pathTarget == "HOLDER: Starting Cave/HOLDER: Arena Entrance/LockedNullifier/mdlNullifier")
                     Util.PlaySound("Play_nullifier_death_vortex_loop", controller.frozenReaver);
-                EffectManager.SimpleEffect(SS2Assets.LoadAsset<GameObject>("ReaverFreedomPreExplosion", SS2Bundle.Chirr), controller.capsuleObject.transform.position, Util.QuaternionSafeLookRotation(Vector3.up), transmit: false);
+                EffectManager.SimpleEffect(preExplosionPrefab, 
+                    controller.capsuleObject.transform.position, 
+                    Util.QuaternionSafeLookRotation(Vector3.up), 
+                    transmit: false);
 
                 controller.freedom = true;
             }

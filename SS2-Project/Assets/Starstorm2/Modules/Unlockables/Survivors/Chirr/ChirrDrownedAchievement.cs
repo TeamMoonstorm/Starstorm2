@@ -98,7 +98,6 @@ namespace SS2.Unlocks.Chirr
         [MSU.AsyncAssetLoad]
         public static IEnumerator Init()
         {
-            SS2Log.Debug("running prefab setup on achiveemnt ,.");
             reaverFreedom = SS2Assets.LoadAsset<RuntimeAnimatorController>("ReaverFreedom", SS2Bundle.Chirr);
 
             Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Nullifier/NullifierDeathBombProjectile.prefab").Completed += handle =>

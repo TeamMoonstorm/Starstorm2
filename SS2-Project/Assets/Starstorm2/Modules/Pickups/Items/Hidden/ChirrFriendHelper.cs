@@ -55,9 +55,9 @@ namespace SS2.Items
                     CharacterBody ownerBody = body.AsValidOrNull()?.master.AsValidOrNull()?.minionOwnership.AsValidOrNull()?.ownerMaster.AsValidOrNull()?.GetBody();
                     friendBuff = SS2Content.Buffs.BuffChirrFriend;
                     if (!ownerBody)
-                        body.master.minionOwnership.ownerMaster.onBodyStart += characterBody => { OwnerMasterOnonBodyStart(characterBody); };
+                        body.master.minionOwnership.ownerMaster.onBodyStart += characterBody => { OwnerMasterOnBodyStart(characterBody); };
                     else
-                        OwnerMasterOnonBodyStart(ownerBody);
+                        OwnerMasterOnBodyStart(ownerBody);
                     
                     body.AddBuff(friendBuff);
                 }
@@ -76,13 +76,13 @@ namespace SS2.Items
                 }
             }
 
-            private void OwnerMasterOnonBodyStart(CharacterBody skinnedBody, bool addSkinListner = true)
+            private void OwnerMasterOnBodyStart(CharacterBody skinnedBody, bool addSkinListner = true)
             {
                 if (addSkinListner)
                 {
                     skinnedBody.modelLocator.modelTransform.GetComponent<ModelSkinController>().onSkinApplied += i => 
                     {
-                        OwnerMasterOnonBodyStart(skinnedBody, false);
+                        OwnerMasterOnBodyStart(skinnedBody, false);
                     };
                 }
                 

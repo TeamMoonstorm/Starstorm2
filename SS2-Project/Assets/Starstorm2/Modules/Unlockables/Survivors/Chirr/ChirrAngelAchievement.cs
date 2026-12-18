@@ -16,10 +16,10 @@ namespace SS2.Unlocks.Chirr
             base.OnInstall();
             FriendManager.Befriend += BefriendedBody;
             if (localUser != null)
-                localUser.onMasterChanged += LocalUserOnonMasterChanged;
+                localUser.onMasterChanged += LocalUserOnMasterChanged;
         }
         
-        private void LocalUserOnonMasterChanged()
+        private void LocalUserOnMasterChanged()
         {
             befriendedIndexes.Clear();
         }
@@ -44,7 +44,7 @@ namespace SS2.Unlocks.Chirr
             base.OnUninstall();
             FriendManager.Befriend -= BefriendedBody;
             if (localUser != null)
-                localUser.onMasterChanged -= LocalUserOnonMasterChanged;
+                localUser.onMasterChanged -= LocalUserOnMasterChanged;
         }
 
         public override BodyIndex LookUpRequiredBodyIndex()

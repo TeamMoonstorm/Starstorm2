@@ -34,7 +34,6 @@ namespace SS2.Unlocks.Chirr
 
         private void ListenForAltarDeath(CharacterBody characterBody)
         {
-            SS2Log.Debug("hit ! body " + characterBody);
             if(localUser.cachedBody == characterBody)
                 Grant();
         }
@@ -63,7 +62,6 @@ namespace SS2.Unlocks.Chirr
             {
                 if (stage.sceneDef.baseSceneName != "foggyswamp") return;
                 if (BefriendDevilNetwork.instance) return;
-                SS2Log.Debug("netspawning devil ,.,");
                 GameObject networkDevil = Object.Instantiate(SS2Assets.LoadAsset<GameObject>("NetworkDevilAchievement", SS2Bundle.Chirr));
                 NetworkServer.Spawn(networkDevil);
             }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using EntityStates;
 using HG;
-using IL.EntityStates.NullifierMonster;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using R2API;
@@ -45,13 +44,13 @@ namespace Starstorm2.Components.Chirr
             
             // i know hooks mid run are bad stinky no good but its either apply them once ever for the player 
             // to get the achievement or apply them always even when the achievement is inactive ,..,
-            On.EntityStates.DeepVoidPortalBattery.Charged.OnEnter += ChargedOnOnEnter;
+            On.EntityStates.DeepVoidPortalBattery.Charged.OnEnter += ChargedOnEnter;
             On.RoR2.HealthComponent.TakeDamageProcess += HealthComponentOnTakeDamageProcess;
-            DeathState.OnEnter += DeathStateOnOnEnter;
-            DeathState.FixedUpdate += DeathStateOnOnExit;
+            IL.EntityStates.NullifierMonster.DeathState.OnEnter += DeathStateOnEnter;
+            IL.EntityStates.NullifierMonster.DeathState.FixedUpdate += DeathStateOnExit;
         }
         
-        private void ChargedOnOnEnter(On.EntityStates.DeepVoidPortalBattery.Charged.orig_OnEnter orig, EntityStates.DeepVoidPortalBattery.Charged self)
+        private void ChargedOnEnter(On.EntityStates.DeepVoidPortalBattery.Charged.orig_OnEnter orig, EntityStates.DeepVoidPortalBattery.Charged self)
         {
             orig(self);
 
@@ -80,10 +79,10 @@ namespace Starstorm2.Components.Chirr
             Inventory.onServerItemGiven -= ShareNewItem;
             ObjectivePanelController.collectObjectiveSources -= OnCollectObjectiveSources;
             
-            On.EntityStates.DeepVoidPortalBattery.Charged.OnEnter -= ChargedOnOnEnter;
+            On.EntityStates.DeepVoidPortalBattery.Charged.OnEnter -= ChargedOnEnter;
             On.RoR2.HealthComponent.TakeDamageProcess -= HealthComponentOnTakeDamageProcess;
-            DeathState.OnEnter -= DeathStateOnOnEnter;
-            DeathState.FixedUpdate -= DeathStateOnOnExit;
+            IL.EntityStates.NullifierMonster.DeathState.OnEnter -= DeathStateOnEnter;
+            IL.EntityStates.NullifierMonster.DeathState.FixedUpdate -= DeathStateOnExit;
         }
 
         public void OnCollectObjectiveSources(CharacterMaster master, List<ObjectivePanelController.ObjectiveSourceDescriptor> objectiveSourcesList)
@@ -208,7 +207,7 @@ namespace Starstorm2.Components.Chirr
             }
         }
         
-        private void DeathStateOnOnExit(ILContext il)
+        private void DeathStateOnExit(ILContext il)
         {
             ILCursor c = new ILCursor(il);
             
@@ -246,7 +245,7 @@ namespace Starstorm2.Components.Chirr
             }
         }
 
-        private void DeathStateOnOnEnter(ILContext il)
+        private void DeathStateOnEnter(ILContext il)
         {
             ILCursor c = new ILCursor(il);
             

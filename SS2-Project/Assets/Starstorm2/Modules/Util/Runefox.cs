@@ -12,6 +12,7 @@ using UnityEngine.Rendering;
 using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 
+//stolen dynamic skins .,., needs to be redone with the new system mwoi and keb setup but will work for now ,.,.
 namespace RuneFoxMods
 {
     class Utils

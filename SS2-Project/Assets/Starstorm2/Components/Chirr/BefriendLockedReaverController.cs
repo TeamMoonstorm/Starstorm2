@@ -19,8 +19,9 @@ namespace Starstorm2.Components.Chirr
 
         public ChirrFriendTracker chirrFriendTracker;
         public bool freedom;
-        private float timer;
         public GameObject frozenReaver;
+        private float timer;
+        private GameObject explosionPrefab;
 
         public void Start()
         {
@@ -38,6 +39,8 @@ namespace Starstorm2.Components.Chirr
             hurtBox.teamIndex = TeamIndex.Monster;
             hurtBox.enabled = false;
             hurtBox.enabled = true; // rerun onenabled .,. ,doesnt work otherwise <3 ,,.
+
+            explosionPrefab = SS2Assets.LoadAsset<GameObject>("ShopkeeperKickFromShopExplosion", SS2Bundle.Chirr);
     
             ChirrFriendOrb.FriendOrbLandServer += BefriendedBody;
         }
@@ -62,7 +65,7 @@ namespace Starstorm2.Components.Chirr
             {
                 origin = gameObject.transform.position,
             }, false);
-            EffectManager.SimpleEffect(SS2Assets.LoadAsset<GameObject>("ShopkeeperKickFromShopExplosion", SS2Bundle.Chirr), 
+            EffectManager.SimpleEffect(explosionPrefab, 
                 base.transform.position, 
                 Util.QuaternionSafeLookRotation(Vector3.up),
                 transmit: false);

@@ -37,24 +37,19 @@ namespace Starstorm2.Components
                 if (flagIndex != -1)
                 {
                     flagType = flagIndex;
-                    SS2Log.Debug($"overriding flag to {characterOverrides[characterIndex + 1]} !!");
                 }
             }
+            
             if(NetworkServer.active)
                 RpcSetSteamID();
-            characterMaster.playerCharacterMasterController.onLinkedToNetworkUserServer += RpcSetSteamID;
             
-            SS2Log.Debug($"set master flag type {PrideHelper.flagMaterials[flagType].name}");
+            characterMaster.playerCharacterMasterController.onLinkedToNetworkUserServer += RpcSetSteamID;
         }
 
         [ClientRpc]
         public void RpcSetSteamID()
         {
             string steamid = (characterMaster?.playerCharacterMasterController?.networkUser?.id.value)?.ToString();
-            SS2Log.Debug("steam id " + characterMaster?.playerCharacterMasterController);
-            SS2Log.Debug("steam id " + characterMaster?.playerCharacterMasterController?.networkUser);
-            SS2Log.Debug("steam id " + characterMaster?.playerCharacterMasterController?.networkUser?.id);
-            SS2Log.Debug("steam id " + characterMaster?.playerCharacterMasterController?.networkUser?.id.value);
             if (steamid == null) return;
             
             string[] steamIds = WhiteFlag.steamidPrideFlagOverrides.Split(',').ToArray();
@@ -74,7 +69,6 @@ namespace Starstorm2.Components
                 if (flagIndex != -1)
                 {
                     flagType = flagIndex;
-                    SS2Log.Debug($"overriding flag to {steamIds[index]} !!");
                 }
             }
         }

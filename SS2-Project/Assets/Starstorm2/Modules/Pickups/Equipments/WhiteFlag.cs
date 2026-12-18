@@ -81,7 +81,6 @@ namespace SS2.Equipments
             _flagObject = AssetCollection.FindAsset<GameObject>("WhiteFlagWard");
             Material overlay = AssetCollection.FindAsset<Material>("matSurrenderOverlay");
             BuffOverlays.AddBuffOverlay(buffSurrender, overlay);
-            //RoR2Application.onLoadFinished += Pride;
             if(usePrideEdits)
                 Pride();
         }
@@ -138,7 +137,6 @@ namespace SS2.Equipments
         private static void CharacterModel_Start(On.RoR2.CharacterModel.orig_Start orig, CharacterModel self)
         {
             orig(self);
-            //if (self.body?.AsValidOrNull()?.isPlayerControlled != true) return;
             if (!self.itemDisplayRuleSet) return;
             
             DisplayRuleGroup equipmentDisplayRuleGroup = self.itemDisplayRuleSet.GetEquipmentDisplayRuleGroup(SS2Content.Equipments.WhiteFlag.equipmentIndex);

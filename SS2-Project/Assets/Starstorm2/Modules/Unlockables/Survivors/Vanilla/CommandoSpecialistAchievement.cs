@@ -20,9 +20,7 @@ namespace SS2.Unlocks.VanillaSurvivors
         private void Stage4Fast(Stage stage)
         {
             if (Run.instance.stageClearCount == 3 && Run.instance.time < (15 * 60) && meetsBodyRequirement)
-            {
                 Grant();
-            }
         }
         public override void OnBodyRequirementBroken()
         {
