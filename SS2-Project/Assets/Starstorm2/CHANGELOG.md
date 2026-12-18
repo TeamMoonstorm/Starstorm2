@@ -1,5 +1,7 @@
 **Warning: content spoilers below!**
-### 0.6.50
+### 0.6.51
+* General
+    * Merry Chirrmas!
 * Items
     * White Flag
         * Fixed Pride Flag year long round config option
