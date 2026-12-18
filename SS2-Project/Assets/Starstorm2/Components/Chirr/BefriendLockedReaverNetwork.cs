@@ -30,11 +30,13 @@ namespace Starstorm2.Components.Chirr
                 lockedReaver4.SetActive(false);
             
             DontDestroyOnLoad(gameObject);
+
+            Run.onRunDestroyGlobal += DestroyOnRunEnd;
+
+            if (!NetworkServer.active) return;
             
             NetworkServer.Spawn(Instantiate(ChirrDrownedAchievement.lockedReaverDummyPrefab));
             NetworkServer.Spawn(Instantiate(ChirrDrownedAchievement.lockedReaverDummy2Prefab));
-
-            Run.onRunDestroyGlobal += DestroyOnRunEnd;
         }
 
         private void DestroyOnRunEnd(Run obj)

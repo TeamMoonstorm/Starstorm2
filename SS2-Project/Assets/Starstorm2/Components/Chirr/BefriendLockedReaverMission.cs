@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using EntityStates;
 using HG;
 using IL.EntityStates.NullifierMonster;
@@ -24,7 +23,6 @@ namespace Starstorm2.Components.Chirr
         public static BefriendLockedReaverMission instance;
         public CharacterMaster chirrMaster;
         public ChirrFriendController chirrFriendController;
-        public FriendManager chirrFriendManager;
         public List<CharacterMaster> friends = new();
         public Action<bool> winState;
         public bool stopTracking;
@@ -154,7 +152,7 @@ namespace Starstorm2.Components.Chirr
             master.inventory.AddItemsFrom(chirrMaster.inventory, chirrFriendController.ItemFilter);
             master.inventory.ResetItemPermanent(RoR2Content.Items.UseAmbientLevel);
             master.inventory.GiveItemPermanent(SS2Content.Items.ChirrFriendHelper);
-            master.inventory.GiveItemPermanent(SS2Content.Items.FlowerTurret);
+            master.inventory.GiveItemPermanent(SS2Content.Items.FlowerTurret, (int)(chirrMaster.GetBody()?.skinIndex ?? 0) + 1);
             master.onBodyStart += body =>
             {
                 body.bodyFlags |= CharacterBody.BodyFlags.ImmuneToVoidDeath;
@@ -170,16 +168,9 @@ namespace Starstorm2.Components.Chirr
             if (inventory != chirrMaster.inventory) return;
             if (!chirrFriendController.ItemFilter(itemIndex)) return;
             
-            foreach (CharacterMaster friend in friends.ToArray())
+            foreach (CharacterMaster friend in friends)
             {
-                if (!friend.AsValidOrNull() || !friend.GetBody()?.AsValidOrNull())
-                {
-                    friends.Remove(friend);
-                    continue;
-                }
-                SS2Log.Debug(friend.name);
-                
-                friend.inventory.GiveItemPermanent(itemIndex, count); // somehow nre ?
+                friend?.AsValidOrNull()?.inventory?.AsValidOrNull()?.GiveItemPermanent(itemIndex, count);
             }
         }
 

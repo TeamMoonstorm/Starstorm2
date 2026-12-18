@@ -15,7 +15,6 @@ namespace SS2.Unlocks.Chirr
         private static BodyIndex lemurianBruiserBodyIndex;
         private const float requirement = 9f;
         private GrabController chirrGrabController;
-        private CharacterBody victim;
         private float timer;
         
         public override void OnBodyRequirementMet()
@@ -42,13 +41,10 @@ namespace SS2.Unlocks.Chirr
         private void ChirrGrabControllerOnonVictimGrabbed(GameObject bodyObj)
         {
             CharacterBody grabbedBody = bodyObj?.AsValidOrNull()?.GetComponent<CharacterBody>();
-            if (!grabbedBody.AsValidOrNull()) return;
             
-            SS2Log.Debug("body index " + grabbedBody.bodyIndex);
+            if (!grabbedBody.AsValidOrNull()) return;
             if (grabbedBody.bodyIndex != lemurianBruiserBodyIndex) return;
-            SS2Log.Debug("startin time ., " + grabbedBody.bodyIndex);
 
-            victim = grabbedBody;
             timer = 0f;
             RoR2Application.onFixedUpdate += CheckGrounded;
         }
@@ -60,7 +56,6 @@ namespace SS2.Unlocks.Chirr
         
         private void CheckGrounded()
         {
-            SS2Log.Debug("timer " + timer);
             timer += Time.fixedDeltaTime;
             if(timer >= requirement)
                 Grant();

@@ -228,9 +228,9 @@ namespace SS2.Components
 			master.minionOwnership.SetOwner(this.master);			
 			master.onBodyDeath.AddListener(OnFriendDeath);
 			master.inventory.AddItemsFrom(this.master.inventory, this.ItemFilter);
-			master.inventory.ResetItem(RoR2Content.Items.UseAmbientLevel);
-			master.inventory.GiveItem(SS2Content.Items.ChirrFriendHelper, 1);
-			master.inventory.GiveItem(SS2Content.Items.FlowerTurret, 1);
+			master.inventory.ResetItemPermanent(RoR2Content.Items.UseAmbientLevel);
+			master.inventory.GiveItemPermanent(SS2Content.Items.ChirrFriendHelper, 1);
+			master.inventory.GiveItemPermanent(SS2Content.Items.FlowerTurret, (int)(this.master.GetBody()?.skinIndex ?? 0) + 1); // cant think of another way to network skins on this ,.,. 
 
 			if(!isScepter)
 				master.inventory.GiveItem(SS2Content.Items.HealthDecayWithRegen, (int)healthDecayTime); // item stack = how long it takes to go from 100% health to 0

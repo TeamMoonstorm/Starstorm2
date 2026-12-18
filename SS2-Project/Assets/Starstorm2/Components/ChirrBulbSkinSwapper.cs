@@ -5,6 +5,8 @@ using RoR2;
 using SS2;
 using SS2.Modules;
 using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Serialization;
 
 namespace Starstorm2.Components
 {
@@ -13,23 +15,25 @@ namespace Starstorm2.Components
         [SerializeField]
         public ItemDisplay itemDisplay;
         [SerializeField]
-        public List<string> skinBulbTokens = new();
-        [SerializeField]
         public List<Material> skinBulbMaterials = new();
         
-        private CharacterModel characterModel;
-
+        public CharacterModel characterModel;
+        public Inventory inventory;
+        
         private void OnEnable()
         {
             if (gameObject.transform.root?.TryGetComponent(out characterModel) != true) return;
 
+            inventory = characterModel.AsValidOrNull()?.body.AsValidOrNull()?.inventory;
+            if (!inventory.AsValidOrNull()) return;
             
-            CharacterBody ownerBody = characterModel.AsValidOrNull()?.body.AsValidOrNull()?.master.AsValidOrNull()?.minionOwnership.AsValidOrNull()?.ownerMaster.AsValidOrNull()?.GetBody();
-            int tokenIndex = skinBulbTokens.IndexOf(SkinSpecificOverrides.GetSkinName(ownerBody));
-            if (tokenIndex == -1) return;
-            
-            itemDisplay.rendererInfos[0].renderer.material = skinBulbMaterials[tokenIndex];
-            itemDisplay.rendererInfos[0].defaultMaterial = skinBulbMaterials[tokenIndex];
+            Skin(inventory.GetItemCountEffective(SS2Content.Items.FlowerTurret));
+        }
+        
+        public void Skin(int skinIndex)
+        {
+            itemDisplay.rendererInfos[0].renderer.material = skinBulbMaterials[skinIndex - 1];
+            itemDisplay.rendererInfos[0].defaultMaterial = skinBulbMaterials[skinIndex - 1];
         }
     }
 }
