@@ -29,24 +29,26 @@ namespace SS2
             }
         }
 
-        public void OnDestroy()
+        public void OnDisable()
         {
-            if(NetworkServer.active)
-                TeleporterInteraction.onTeleporterBeginChargingGlobal -= CallRpcDisable; 
+            TeleporterInteraction.onTeleporterBeginChargingGlobal -= CallRpcDisable; 
         }
 
         private void CallRpcDisable(TeleporterInteraction obj)
         {
-            RpcDisableShrine();
+            RpcDisableShrine(false);
         }
 
         [ClientRpc]
-        private void RpcDisableShrine()
+        private void RpcDisableShrine(bool activateVFX)
         {
             if (!childLocator) return;
-                
-            childLocator.FindChild("Burst").gameObject.SetActive(true); 
-            gameObject.GetComponent<ShakeEmitter>()?.StartShake(); 
+
+            if (activateVFX)
+            {
+                childLocator.FindChild("Burst").gameObject.SetActive(true); 
+                gameObject.GetComponent<ShakeEmitter>()?.StartShake(); 
+            }
 
             childLocator.FindChild("Particles").gameObject.SetActive(false); 
             childLocator.FindChild("Symbol").gameObject.SetActive(false); 
@@ -62,7 +64,7 @@ namespace SS2
                 childLocator.FindChild("Symbol").gameObject.SetActive(false); 
             } 
             
-            RpcDisableShrine();
+            RpcDisableShrine(true);
 
             if (TeleporterUpgradeController.instance) 
                 TeleporterUpgradeController.instance.UpgradeEthereal(); 
