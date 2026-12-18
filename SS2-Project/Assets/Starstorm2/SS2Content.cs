@@ -528,6 +528,8 @@ namespace SS2
             
             public static BuffDef BuffChirrFriendIsopod;
 
+            public static BuffDef BuffChirrFriendDemon;
+
             public static BuffDef BuffChirrGrabFriend;
 
             public static BuffDef BuffChirrRegen;

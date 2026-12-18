@@ -110,12 +110,14 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: SS2_DRONE_SHOCK_NAME
   subtitleNameToken: 
   bodyFlags: 4194306
+  bodyTags: 
   lavaCooldown: 0.2
   shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
@@ -145,15 +147,16 @@ MonoBehaviour:
   levelArmor: 0
   extraSecondaryFromSkill: 0
   extraSpecialFromSkill: 0
+  hasConsumedSprintDamageReadyBuffServer: 0
   increaseDamageOnMultiKillItemDisplayUpdater: {fileID: 0}
   allSkillsDisabled: 0
   isTeleporting: 0
   boostAllStatsDisplay: {fileID: 0}
-  currentGrowthNectarBuffCount: 0
-  maxGrowthNectarBuffCount: 0
   alwaysAim: 0
+  canAimWhileRunning: 0
   wasLucky: 0
   spreadBloomDecayTime: 0.45
+  spreadBloomDecayWithAttackSpeed: 0
   spreadBloomCurve:
     serializedVersion: 2
     m_Curve: []
@@ -178,10 +181,12 @@ MonoBehaviour:
   limitCooldown: 0
   minCooldownCoefficient: 0
   hullClassification: 0
+  isFlier: 1
   portraitIcon: {fileID: 2800000, guid: b5605a7a6143f0240b6485c574b07422, type: 3}
   bodyColor: {r: 0.28390887, g: 0.19045925, b: 0.3773585, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
   isChampion: 0
+  hideExtraEffects: 0
   altDeathBodyName: 
   vehicleIdleStateMachine: []
   currentVehicle: {fileID: 0}
@@ -191,6 +196,9 @@ MonoBehaviour:
       PublicKeyToken=null
   skinIndex: 0
   requestEquipmentFire: 0
+  requestKeyItemFire: 0
+  suspendEquipmentInputCount: 0
+  suspendKeyItemInputCount: 0
   customKillTotalStatName: 
   overrideCoreTransform: {fileID: 0}
 --- !u!114 &7898208978308485934
@@ -207,6 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   shield: 0
+  regainableHealth: 0
   echoDamage: 0
   barrier: 0
   magnetiCharge: 0
@@ -378,6 +387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideAllyCardDisplay: 0
+  hideIndicator: 0
   _teamIndex: -1
 --- !u!114 &3607758563981993346
 MonoBehaviour:
@@ -462,6 +472,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &5936025042182263305
 MonoBehaviour:
@@ -477,6 +488,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxInteractionDistance: 3
   isRemoteOp: 0
+  playInteractionAnimation: 0
 --- !u!114 &2193215588656466112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,12 +534,12 @@ MonoBehaviour:
   m_Script: {fileID: -1699741063, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forcedAnimatorAtStart: {fileID: 0}
   _modelTransform: {fileID: 4730917984568376907}
   modelVisibility: {fileID: 0}
   modelBaseTransform: {fileID: 1858726523299253098}
-  modelScaleCompensation: 1
-  initialScale: {x: 0, y: 0, z: 0}
   autoUpdateModelTransform: 1
+  compensateForInitialScale: 1
   dontDetatchFromParent: 0
   noCorpse: 0
   dontReleaseModelOnDeath: 0
@@ -636,6 +648,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &2214804796294719409
 MonoBehaviour:
@@ -673,12 +686,14 @@ MonoBehaviour:
   dodgeState:
     _typeName: 
   breakoutStateMachineName: 
+  suppressBreakout: 0
   massOverride: 0
   damageOverride: -1
   damageTypeOverride:
     damageType: 0
     damageTypeExtended: 0
     damageSource: 0
+    attackIdentityIndex: 0
   collisionToDisable: []
   renderersToDisable: []
   behavioursToDisable: []
@@ -694,11 +709,17 @@ MonoBehaviour:
   maxDurability: 0
   orientToFloor: 0
   durability: 0
+  totalRendererBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  distOffCenter: 0
   useSkillHighlightRenderers: 0
   skillHighlightRenderers: []
   isVoid: 0
+  overrideBody: 0
   bestName: 
   portraitIcon: {fileID: 0}
+  hauntedInteractableTrigger: {fileID: 0}
 --- !u!1 &3579905535324828154
 GameObject:
   m_ObjectHideFlags: 0

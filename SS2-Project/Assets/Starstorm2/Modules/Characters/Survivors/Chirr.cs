@@ -13,6 +13,7 @@ using static R2API.DamageAPI;
 using R2API;
 using RoR2.ContentManagement;
 using SS2.Items;
+using SS2.Unlocks.Chirr;
 
 namespace SS2.Survivors
 {
@@ -54,7 +55,7 @@ namespace SS2.Survivors
             {
                 On.RoR2.UI.MainMenu.BaseMainMenuScreen.OnEnter += HiChirrHiiiiii;
             }
-
+            
             Stage.onStageStartGlobal += FixGoolakeRaycasts;
 
             ModifyPrefab();
@@ -67,13 +68,9 @@ namespace SS2.Survivors
             BuffDef friendBuffDef = AssetCollection.FindAsset<BuffDef>("BuffChirrFriend");
             BuffOverlays.AddBuffOverlay(friendBuffDef, _matFriendOverlay);
             
-            //evillllll .,.,.,
-            Material _matFriendOverlayIsopod = AssetCollection.FindAsset<Material>("matFriendOverlayIsopod");
-            BuffDef friendBuffDefIsopod = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendIsopod");
-            BuffOverlays.AddBuffOverlay(friendBuffDefIsopod, _matFriendOverlayIsopod);
-            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_ISOPOD", friendBuffDefIsopod);
-        }    
-
+            RegisterSkinBuffOverlays();
+        }
+        
         private void ModifyPrefab()
         {
             var cb = CharacterPrefab.GetComponent<CharacterBody>();
@@ -163,6 +160,43 @@ namespace SS2.Survivors
             }
         }
 
-        
+        private void RegisterSkinBuffOverlays()
+        {
+            //evillllll .,.,.,
+            Material _matFriendOverlayIsopod = AssetCollection.FindAsset<Material>("matFriendOverlayIsopod");
+            BuffDef friendBuffDefIsopod = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendIsopod");
+            BuffOverlays.AddBuffOverlay(friendBuffDefIsopod, _matFriendOverlayIsopod);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_ISOPOD", friendBuffDefIsopod);
+            
+            Material _matFriendOverlayAngel = AssetCollection.FindAsset<Material>("matFriendOverlayAngel");
+            BuffDef friendBuffDefAngel = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendAngel");
+            BuffOverlays.AddBuffOverlay(friendBuffDefAngel, _matFriendOverlayAngel);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_ANGEL", friendBuffDefAngel);
+            
+            Material _matFriendOverlayDemon = AssetCollection.FindAsset<Material>("matFriendOverlayDemon");
+            BuffDef friendBuffDefDemon = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendDemon");
+            BuffOverlays.AddBuffOverlay(friendBuffDefDemon, _matFriendOverlayDemon);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_DEMON", friendBuffDefDemon);
+            
+            Material _matFriendOverlayBee = AssetCollection.FindAsset<Material>("matFriendOverlayBee");
+            BuffDef friendBuffDefBee = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendBee");
+            BuffOverlays.AddBuffOverlay(friendBuffDefBee, _matFriendOverlayBee);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_BEE", friendBuffDefBee);
+            
+            Material _matFriendOverlayBot = AssetCollection.FindAsset<Material>("matFriendOverlayBot");
+            BuffDef friendBuffDefBot = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendBot");
+            BuffOverlays.AddBuffOverlay(friendBuffDefBot, _matFriendOverlayBot);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_GRANDMASTERY", friendBuffDefBot);
+            
+            Material _matFriendOverlayDrowned = AssetCollection.FindAsset<Material>("matFriendOverlayDrowned");
+            BuffDef friendBuffDefDrowned = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendDrowned");
+            BuffOverlays.AddBuffOverlay(friendBuffDefDrowned, _matFriendOverlayDrowned);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_DROWNED", friendBuffDefDrowned);
+            
+            Material _matFriendOverlayOrchid = AssetCollection.FindAsset<Material>("matFriendOverlayOrchid");
+            BuffDef friendBuffDefOrchid = AssetCollection.FindAsset<BuffDef>("BuffChirrFriendOrchid");
+            BuffOverlays.AddBuffOverlay(friendBuffDefOrchid, _matFriendOverlayOrchid);
+            ChirrFriendHelper.BodyBehavior.skinBuffReplacements.Add("SS2_SKIN_CHIRR_ORCHID", friendBuffDefOrchid);
+        }
     }
 }

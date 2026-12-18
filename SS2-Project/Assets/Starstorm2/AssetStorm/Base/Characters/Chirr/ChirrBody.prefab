@@ -254,6 +254,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5874722325762262455}
   indexInGroup: 0
@@ -497,6 +498,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5874722325762262455}
   indexInGroup: 1
@@ -682,12 +684,14 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: SS2_CHIRR_BODY_NAME
   subtitleNameToken: SS2_CHIRR_BODY_SUBTITLE
   bodyFlags: 16
+  bodyTags: 
   lavaCooldown: 0.2
   shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
@@ -769,6 +773,7 @@ MonoBehaviour:
   limitCooldown: 0
   minCooldownCoefficient: 0
   hullClassification: 0
+  isFlier: 0
   portraitIcon: {fileID: 2800000, guid: 4bfcc53b8695b7e4b9e1c6c19dee67ca, type: 3}
   bodyColor: {r: 0.6218916, g: 0.8396226, b: 0.43169275, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
@@ -776,7 +781,6 @@ MonoBehaviour:
   hideExtraEffects: 0
   altDeathBodyName: 
   vehicleIdleStateMachine: []
-  isNotFlying: 0
   currentVehicle: {fileID: 0}
   preferredPodPrefab: {fileID: 0}
   preferredInitialStateType:
@@ -919,6 +923,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &4718152360507850728
 MonoBehaviour:
@@ -941,6 +946,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &6106433074677500060
 MonoBehaviour:
@@ -963,6 +969,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &2614179309427644324
 MonoBehaviour:
@@ -985,6 +992,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &1928097819720342700
 MonoBehaviour:
@@ -1309,6 +1317,10 @@ MonoBehaviour:
   KillRemainingMovementWhenExceedMaxMovementIterations: 1
   timeUntilUpdate: 0
   playerCharacter: 1
+  logDepenGroundCheck: 0
+  logDepenCheap: 0
+  debugDisableDepenProtection: 0
+  debugDisableDepenPriorityProtection: 0
 --- !u!114 &8185657926884690261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1388,9 +1400,19 @@ MonoBehaviour:
   skinBefriendIndicatorTokens:
   - SS2_SKIN_CHIRR_DEFAULT
   - SS2_SKIN_CHIRR_ISOPOD
+  - SS2_SKIN_CHIRR_ANGEL
+  - SS2_SKIN_CHIRR_BEE
+  - SS2_SKIN_CHIRR_GRANDMASTERY
+  - SS2_SKIN_CHIRR_DROWNED
+  - SS2_SKIN_CHIRR_ORCHID
   skinBefriendIndicatorObjects:
   - {fileID: 7176679306960743933, guid: 3ae6902c739467c4097d16782bb1f6b8, type: 3}
   - {fileID: 7176679306960743933, guid: d46d57c61064a31cc900a904a90ee5a6, type: 3}
+  - {fileID: 7176679306960743933, guid: cbae777eccf7c523bbb70f96645057d0, type: 3}
+  - {fileID: 7176679306960743933, guid: 6c7c31eaf1d8288ff8ebac84a6d64625, type: 3}
+  - {fileID: 7176679306960743933, guid: e254cd263f80ca410b13550498e37d1a, type: 3}
+  - {fileID: 7176679306960743933, guid: 74d87d628a26cb59f98b7c900afcc86e, type: 3}
+  - {fileID: 7176679306960743933, guid: a4323af12a9c9f0f194e4479fcdce8b5, type: 3}
   scepterIndicator: {fileID: 7176679306960743933, guid: 824f28409fb672345ba8485084abf603,
     type: 3}
   friendOwnership: {fileID: 0}
@@ -2920,7 +2942,13 @@ MonoBehaviour:
   _avatar: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 81666155377897646b71916d18b7ccfc, type: 2}
+  - {fileID: 11400000, guid: 665b0bd781b9108d0a157cc6e9340791, type: 2}
   - {fileID: 11400000, guid: 17d9f79ad25cb3b8281efbfe17784943, type: 2}
+  - {fileID: 11400000, guid: fc1eb750e62872b6584d8acaf354bcd3, type: 2}
+  - {fileID: 11400000, guid: 927f3be9c1f6d76e98e2b782ceab709c, type: 2}
+  - {fileID: 11400000, guid: 392282224f4ebcb9aba3959136bd00b8, type: 2}
+  - {fileID: 11400000, guid: d0fe2b9d078d202729af6f6c3e273632, type: 2}
+  - {fileID: 11400000, guid: 169b6b0a3fa208ed291e51b7942728f4, type: 2}
   prefabInstantiationDatas: []
 --- !u!114 &3006740090765532883
 MonoBehaviour:

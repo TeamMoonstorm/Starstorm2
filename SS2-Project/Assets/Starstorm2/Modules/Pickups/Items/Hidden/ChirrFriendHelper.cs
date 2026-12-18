@@ -1,4 +1,5 @@
-﻿using R2API;
+﻿using System;
+using R2API;
 using RoR2;
 using RoR2.Items;
 using RoR2.CharacterAI;
@@ -25,10 +26,12 @@ namespace SS2.Items
         public static float leashTeleportOffset = 10f;
 
         private static GameObject _jitterEffect;
+        private static Material DemonMatReplacement;
         
         public override void Initialize()
         {
             _jitterEffect = AssetCollection.FindAsset<GameObject>("FriendJitterEffect");
+            DemonMatReplacement = AssetCollection.FindAsset<Material>("matFriendOverlayDemonReplacement");
         }
 
         public override bool IsAvailable(ContentPack contentPack)
@@ -51,12 +54,16 @@ namespace SS2.Items
                 {
                     CharacterBody ownerBody = body.AsValidOrNull()?.master.AsValidOrNull()?.minionOwnership.AsValidOrNull()?.ownerMaster.AsValidOrNull()?.GetBody();
                     friendBuff = SS2Content.Buffs.BuffChirrFriend;
-                    if(ownerBody && skinBuffReplacements.TryGetValue(SkinSpecificOverrides.GetSkinName(ownerBody), out BuffDef buffDef))
-                        friendBuff = buffDef;
+                    if (!ownerBody)
+                        body.master.minionOwnership.ownerMaster.onBodyStart += characterBody => { OwnerMasterOnBodyStart(characterBody); };
+                    else
+                        OwnerMasterOnBodyStart(ownerBody);
+                    
                     body.AddBuff(friendBuff);
                 }
 
                 CharacterModel model = body.modelLocator.modelTransform.GetComponent<CharacterModel>();
+                if (!model) return;
                 SkinnedMeshRenderer renderer = model.mainSkinnedMeshRenderer;
                 this.jitterBonesEffect = UnityEngine.Object.Instantiate<GameObject>(_jitterEffect, model.transform);
                 if (renderer)
@@ -68,12 +75,35 @@ namespace SS2.Items
                     }
                 }
             }
+
+            private void OwnerMasterOnBodyStart(CharacterBody skinnedBody, bool addSkinListner = true)
+            {
+                if (addSkinListner)
+                {
+                    skinnedBody.modelLocator.modelTransform.GetComponent<ModelSkinController>().onSkinApplied += i => 
+                    {
+                        OwnerMasterOnBodyStart(skinnedBody, false);
+                    };
+                }
+                
+                string nameToken = SkinCatalog.FindCurrentSkinDefForBodyInstance(skinnedBody.gameObject)?.nameToken;
+                if (nameToken != null && skinBuffReplacements.TryGetValue(nameToken, out BuffDef buffDef))
+                {
+                    body.RemoveBuff(friendBuff);
+                    friendBuff = buffDef;
+                    body.AddBuff(friendBuff);
+                }
+            }
+
             private void OnDestroy()
             {
                 if (this.jitterBonesEffect) Destroy(this.jitterBonesEffect);
                 if (NetworkServer.active && base.body.enabled)
-                    body.RemoveBuff(friendBuff);
+                {
+                    body.SetBuffCount(friendBuff.buffIndex, 0);
+                }
             }
+            
             private void FixedUpdate()
             {
                 // get owner
@@ -174,6 +204,7 @@ namespace SS2.Items
             private void ResetTargetIfDead()
             {
                 BaseAI.Target target = ai.currentEnemy;
+                if (!ai.body) return;
                 if (!target.gameObject || (target.healthComponent && !target.healthComponent.alive))
                 {
                     ai.currentEnemy.Reset();
@@ -195,6 +226,62 @@ namespace SS2.Items
                     ai.buddy.Reset();
                     ai.enemyAttention = 0f;
                     ai.ForceAcquireNearestEnemyIfNoCurrentEnemy();
+                }
+            }
+        }
+
+        //copy of cognation code ,.., basically replace all standard shaders with ghost on buff add,.,. 
+        public sealed class BuffBehavior : BaseBuffBehaviour
+        {
+            [BuffDefAssociation]
+            private static BuffDef GetBuffDef() => SS2Content.Buffs.BuffChirrFriendDemon;
+            
+            private List<Material> baseMats = new();
+            private CharacterModel model;
+
+            public void OnEnable()
+            {
+                ModelLocator modelLoc = characterBody.modelLocator;
+                if (modelLoc)
+                {
+                    Transform modelTransform = modelLoc.modelTransform;
+                    if (modelTransform)
+                    {
+                        model = modelTransform.gameObject.GetComponent<CharacterModel>();
+                    }
+                }
+
+                ApplyGhostMat(0);
+            }
+            
+            private void ApplyGhostMat(int obj)
+            {
+                if (!model) return;
+                
+                for (int i = 0; i < model.baseRendererInfos.Length; i++)
+                {
+                    Material mat = DemonMatReplacement;
+                    baseMats.Add(model.baseRendererInfos[i].defaultMaterial);
+                    if (model.baseRendererInfos[i].defaultMaterial.shader.name.StartsWith("Hopoo Games/Deferred"))
+                    {
+                        model.baseRendererInfos[i].defaultMaterial = mat;
+                        model.baseRendererInfos[i].renderer.materials[0] = mat;
+                    }
+                }
+            }
+
+            public void OnDisable()
+            {
+                if (model)
+                {
+                    for (int i = 0; i < baseMats.Count; i++)
+                    {
+                        if (model.baseRendererInfos[i].defaultMaterial == DemonMatReplacement)
+                        {
+                            model.baseRendererInfos[i].defaultMaterial = baseMats[i];
+                            model.baseRendererInfos[i].renderer.materials[0] = baseMats[i];
+                        }
+                    }
                 }
             }
         }

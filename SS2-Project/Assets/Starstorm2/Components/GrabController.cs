@@ -43,6 +43,8 @@ namespace SS2.Components
 
         public event Action<VehicleSeat.PassengerInfo> onVictimGrabbed;
         public event Action<VehicleSeat.PassengerInfo> onVictimReleased;
+        public event Action<GameObject> onVictimGrabbedGlobal;
+        public event Action<GameObject> onVictimReleasedGlobal;
         public ModifyGrabStateDelegate grabStateModifier;
 
         public Transform grabTransform; // USE CHILDLOCATOR
@@ -224,6 +226,11 @@ namespace SS2.Components
         private void SetVictim(GameObject bodyObject)
         {
             if (shouldLog) SS2Log.Info("GrabController.SetVictim " + bodyObject);
+            
+            if (this.victimBodyObject)
+                onVictimReleasedGlobal?.Invoke(victimBodyObject);
+            onVictimGrabbedGlobal?.Invoke(bodyObject);
+                
             if (base.syncVarHookGuard) // i think i understand this? stops code from running an extra time during syncvar. vanilla does this
             {
                 if (shouldLog) SS2Log.Info("GrabController.SetVictim syncVarHookGuard == true");
@@ -335,7 +342,7 @@ namespace SS2.Components
             GrabController.victimsToGrabControllers.Add(victimBodyObject, this);
             if(this.onVictimGrabbed != null)
             {
-                this.onVictimGrabbed(this.victimInfo);
+                this.onVictimGrabbed.Invoke(this.victimInfo);
             }
 
         }
@@ -380,7 +387,7 @@ namespace SS2.Components
             GrabController.victimsToGrabControllers.Remove(victimBodyObject);
             if (this.onVictimReleased != null)
             {
-                this.onVictimReleased(this.victimInfo);
+                this.onVictimReleased.Invoke(this.victimInfo);
             }
         }
 

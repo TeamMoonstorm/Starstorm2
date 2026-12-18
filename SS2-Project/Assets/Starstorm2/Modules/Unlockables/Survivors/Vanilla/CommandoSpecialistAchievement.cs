@@ -10,38 +10,22 @@ namespace SS2.Unlocks.VanillaSurvivors
         {
             return BodyCatalog.FindBodyIndex("CommandoBody");
         }
+        
         public override void OnBodyRequirementMet()
         {
             base.OnBodyRequirementMet();
-            SetServerTracked(true);
+            Stage.onStageStartGlobal += Stage4Fast;
+        }
+        
+        private void Stage4Fast(Stage stage)
+        {
+            if (Run.instance.stageClearCount == 3 && Run.instance.time < (15 * 60) && meetsBodyRequirement)
+                Grant();
         }
         public override void OnBodyRequirementBroken()
         {
             base.OnBodyRequirementBroken();
-            SetServerTracked(false);
-        }
-        private class CommandoSpecialistServerAchievement : BaseServerAchievement
-        {
-            public override void OnInstall()
-            {
-                base.OnInstall();
-                Stage.onServerStageBegin += Stage4Fast;
-            }
-
-            private void Stage4Fast(Stage stage)
-            {
-                if (Run.instance.stageClearCount == 3 && Run.instance.time < (15 * 60))
-                {
-                    Grant();
-                }
-            }
-
-            public override void OnUninstall()
-            {
-                Stage.onServerStageBegin -= Stage4Fast;
-                base.OnUninstall();
-            }
+            Stage.onStageStartGlobal -= Stage4Fast;
         }
     }
-    
 }

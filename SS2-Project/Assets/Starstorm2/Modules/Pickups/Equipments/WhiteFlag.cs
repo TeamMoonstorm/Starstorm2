@@ -8,6 +8,7 @@ using System.Linq;
 using SS2;
 using SS2.Components;
 using SS2.Equipments;
+using Starstorm2.Components;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
@@ -33,18 +34,22 @@ namespace SS2.Equipments
         public static float flagDuration = 15f;
         
         [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Enable year round pride.")]
-        public static bool yearRoundPride = false;
+        public static bool yearRoundPride;
+        
+        [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Always show item display.")]
+        public static bool alwaysDisplay;
         
         [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Pride overrides for survivors. Follows formatting \"BodyName,Flag\" with available options of \"nonbinary\", \"lesbian\", \"gay\", \"trans\", \"pansexual\", \"genderfluid\", \"asexual\", \"aromantic\" and \"bi\".")]
         public static string survivorPrideFlagOverrides = "";
         
-        [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Pride overrides for specific steamids. Will override survivor overrides. Follows formatting \"Steamid,Flag\" with available options of \"nonbinary\", \"lesbian\", \"gay\", \"trans\", \"pansexual\", \"genderfluid\", \"asexual\", \"aromantic\" and \"bi\". Steamid must be in a style such as \"STEAM_0:1:174533492\".")]
+        [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Pride overrides for specific steamids. Will override survivor overrides. Follows formatting \"Steamid,Flag\" with available options of \"nonbinary\", \"lesbian\", \"gay\", \"trans\", \"pansexual\", \"genderfluid\", \"asexual\", \"aromantic\" and \"bi\". Steamid must be in a style such as \"76561198309332713\".")]
         public static string steamidPrideFlagOverrides = "";
         
         [RiskOfOptionsConfigureField(SS2Config.ID_ITEM, configDescOverride = "Custom pride flags. Follows formatting \"FlagName,#Hex,#Hex\" seperated by \";\".")]
         public static string customFlags = "";
         
-        public static readonly bool usePrideEdits = (yearRoundPride || DateTime.Now.Month == 6);
+        public static bool usePrideEdits => (yearRoundPride || DateTime.Now.Month == 6);
+        private static bool appliedPrideEdits;
 
         public override bool Execute(EquipmentSlot slot)
         {            
@@ -54,6 +59,7 @@ namespace SS2.Equipments
             buffWard.radius = flagRadius;
             gameObject.GetComponent<TeamFilter>().teamIndex = slot.teamComponent.teamIndex;
             
+            SS2Log.Debug("yearrouond ? " + yearRoundPride);
             if (usePrideEdits)
             {
                 WhiteFlagWardPrider wardPrider = gameObject.GetComponent<WhiteFlagWardPrider>();
@@ -75,44 +81,71 @@ namespace SS2.Equipments
             _flagObject = AssetCollection.FindAsset<GameObject>("WhiteFlagWard");
             Material overlay = AssetCollection.FindAsset<Material>("matSurrenderOverlay");
             BuffOverlays.AddBuffOverlay(buffSurrender, overlay);
+            if(usePrideEdits)
+                Pride();
+        }
+        
+        private static void Pride()
+        {
+            //yearRoundPride doesnt seem to be changed by config in Initialize .,,. this should work ,..
+            if (!usePrideEdits) return;
+            if (appliedPrideEdits) return;
+            appliedPrideEdits = true;
             
-            //pride month .,,.
-            if (usePrideEdits)
+            SS2Log.Info("its pride month nemesis commando ,.. you know what that means ,.,.,..");
+            SS2Log.Info("what do you want us to make like ,.,. ");
+            SS2Log.Info("gay sibyllines ,..,");
+                
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("texWhiteFlagDiffuse", SS2Bundle.Equipments), new[] {Color.white});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("nonbinary", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FCF434"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#9C59D1"), PrideHelper.GetHex("#2C2C2C")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("trans", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#20bbf8"), PrideHelper.GetHex("#ec5f7b"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#ec5f7b"), PrideHelper.GetHex("#20bbf8")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("lesbian", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#D52D00"), PrideHelper.GetHex("#EF7627"), PrideHelper.GetHex("#FF9A56"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#D162A4"), PrideHelper.GetHex("#B55690"), PrideHelper.GetHex("#A30262")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("bi", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#D60270"), PrideHelper.GetHex("#9B4F96"), PrideHelper.GetHex("#0038A8")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("gay", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#E40303"), PrideHelper.GetHex("#FF8C00"), PrideHelper.GetHex("#FFED00"), PrideHelper.GetHex("#008026"), PrideHelper.GetHex("#004CFF"), PrideHelper.GetHex("#732982")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("aromantic", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#3DA542"), PrideHelper.GetHex("#A7D379"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#A9A9A9"), PrideHelper.GetHex("#000000")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("genderfluid", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF76A4"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#C011D7"), PrideHelper.GetHex("#000000"), PrideHelper.GetHex("#2F3CBE")});
+            PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("pansexual", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF218C"), PrideHelper.GetHex("#FFD800"), PrideHelper.GetHex("#21B1FF")});
+
+            if(alwaysDisplay)
+                On.RoR2.CharacterModel.Start += CharacterModel_Start;
+                
+            if (SS2Content.Equipments.WhiteFlag)
+                SS2Content.Equipments.WhiteFlag.pickupIconSprite = SS2Assets.LoadAsset<Sprite>("texIconPickupPrideFlag", SS2Bundle.Equipments);
+            
+            // was a bit at a loss on how networking the display would go .,.,. figured either a dontdestroyonload object or a master component and since its just a silly event thing master probabl;y fine .,,. if you know a better way please yell at me 🥺 ,..,
+            Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Core/PlayerMaster.prefab").Completed += handle => { handle.Result.AddComponent<PrideFlagTypeStorer>(); };
+
+            PrideHelper.baseTex = (Texture2D)SS2Assets.LoadAsset<Texture>("texWhiteFlagDiffuse", SS2Bundle.Equipments);
+            PrideHelper.texPixels = PrideHelper.baseTex.GetPixels(0, 0, PrideHelper.baseTex.width, PrideHelper.baseTex.height);
+            foreach (string customFlag in customFlags.Split(";"))
             {
-                SS2Log.Info("its pride month nemesis commando ,.. you know what that means ,.,.,..");
+                if (customFlag.Split(',').Length == 1) return;
                 
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("texWhiteFlagDiffuse", SS2Bundle.Equipments), new[] {Color.white});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("nonbinary", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FCF434"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#9C59D1"), PrideHelper.GetHex("#2C2C2C")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("trans", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#20bbf8"), PrideHelper.GetHex("#ec5f7b"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#ec5f7b"), PrideHelper.GetHex("#20bbf8")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("lesbian", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#D52D00"), PrideHelper.GetHex("#EF7627"), PrideHelper.GetHex("#FF9A56"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#D162A4"), PrideHelper.GetHex("#B55690"), PrideHelper.GetHex("#A30262")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("bi", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#D60270"), PrideHelper.GetHex("#9B4F96"), PrideHelper.GetHex("#0038A8")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("gay", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#E40303"), PrideHelper.GetHex("#FF8C00"), PrideHelper.GetHex("#FFED00"), PrideHelper.GetHex("#008026"), PrideHelper.GetHex("#004CFF"), PrideHelper.GetHex("#732982")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("aromantic", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#3DA542"), PrideHelper.GetHex("#A7D379"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#A9A9A9"), PrideHelper.GetHex("#000000")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("genderfluid", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF76A4"), PrideHelper.GetHex("#FFFFFF"), PrideHelper.GetHex("#C011D7"), PrideHelper.GetHex("#000000"), PrideHelper.GetHex("#2F3CBE")});
-                PrideHelper.AddFlag(SS2Assets.LoadAsset<Texture>("pansexual", SS2Bundle.Equipments), new[] {PrideHelper.GetHex("#FF218C"), PrideHelper.GetHex("#FFD800"), PrideHelper.GetHex("#21B1FF")});
+                string[] flagColorString = customFlag.Split(',')[1..];
+                string flagName = customFlag.Split(',')[0];
 
-                EquipmentDef.pickupIconSprite = SS2Assets.LoadAsset<Sprite>("texIconPickupPrideFlag", SS2Bundle.Equipments);
-                
-                // was a bit at a loss on how networking the display would go .,.,. figured either a dontdestroyonload object or a master component and since its just a silly event thing master probabl;y fine .,,. if you know a better way please yell at me 🥺 ,..,
-                Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Core/PlayerMaster.prefab").Completed += handle => { handle.Result.AddComponent<PrideFlagTypeStorer>(); };
-
-                PrideHelper.baseTex = (Texture2D)SS2Assets.LoadAsset<Texture>("texWhiteFlagDiffuse", SS2Bundle.Equipments);
-                PrideHelper.texPixels = PrideHelper.baseTex.GetPixels(0, 0, PrideHelper.baseTex.width, PrideHelper.baseTex.height);
-                foreach (string customFlag in customFlags.Split(";"))
+                Color[] flagColors = new Color[flagColorString.Length];
+                for (int i = 0; i < flagColorString.Length; i++)
                 {
-                    if (customFlag.Split(',').Length == 1) return;
-                    
-                    string[] flagColorString = customFlag.Split(',')[1..];
-                    string flagName = customFlag.Split(',')[0];
-
-                    Color[] flagColors = new Color[flagColorString.Length];
-                    for (int i = 0; i < flagColorString.Length; i++)
-                    {
-                        flagColors[flagColorString.Length - 1 - i] = PrideHelper.GetHex(flagColorString[i].Trim());
-                    }
-                    
-                    PrideHelper.AddFlagFromColors(flagName, flagColors);
+                    flagColors[flagColorString.Length - 1 - i] = PrideHelper.GetHex(flagColorString[i].Trim());
                 }
+                
+                PrideHelper.AddFlagFromColors(flagName, flagColors);
+            }
+        }
+
+        private static void CharacterModel_Start(On.RoR2.CharacterModel.orig_Start orig, CharacterModel self)
+        {
+            orig(self);
+            if (!self.itemDisplayRuleSet) return;
+            
+            DisplayRuleGroup equipmentDisplayRuleGroup = self.itemDisplayRuleSet.GetEquipmentDisplayRuleGroup(SS2Content.Equipments.WhiteFlag.equipmentIndex);
+            self.InstantiateDisplayRuleGroup(equipmentDisplayRuleGroup, ItemIndex.None, SS2Content.Equipments.WhiteFlag.equipmentIndex, KeyItemIndex.None);
+            if (!equipmentDisplayRuleGroup.isEmpty && self.parentedPrefabDisplays != null && self.parentedPrefabDisplays.Count != 0)
+            {
+                var temp = self.parentedPrefabDisplays[^1];
+                temp.equipmentIndex = EquipmentIndex.None;
+                self.parentedPrefabDisplays[^1] = temp;
             }
         }
 
@@ -121,6 +154,7 @@ namespace SS2.Equipments
         private static void Init()
         {
             RenameWhiteFlag();
+            Pride();
         }
         
         private static void RenameWhiteFlag()
@@ -130,9 +164,9 @@ namespace SS2.Equipments
             //this wont change with game config changes even with a listener on ModOptionPanelController.OnModOptionsExit since msu does a coroutine .,.,,. i think its fine since it only effects the desc and its like a silly single word change but istg someones going to open a github issue abt it <////3 .,,.
             List<KeyValuePair<string, string>> replacementTokens = new List<KeyValuePair<string, string>>
             {
-                new KeyValuePair<string, string>("SS2_EQUIP_WHITEFLAG_NAME", Language.GetString("SS2_EQUIP_WHITEFLAG_NAME").Replace("White", "Pride")),
-                new KeyValuePair<string, string>("SS2_EQUIP_WHITEFLAG_PICKUP", Language.GetString("SS2_EQUIP_WHITEFLAG_PICKUP").Replace("white", "pride")),
-                new KeyValuePair<string, string>("SS2_EQUIP_WHITEFLAG_DESC", Language.GetString("SS2_EQUIP_WHITEFLAG_DESC").Replace("white", "pride")),
+                new("SS2_EQUIP_WHITEFLAG_NAME", Language.GetString("SS2_EQUIP_WHITEFLAG_NAME").Replace("White", "Pride")),
+                new("SS2_EQUIP_WHITEFLAG_PICKUP", Language.GetString("SS2_EQUIP_WHITEFLAG_PICKUP").Replace("white", "pride")),
+                new("SS2_EQUIP_WHITEFLAG_DESC", Language.GetString("SS2_EQUIP_WHITEFLAG_DESC").Replace("white", "pride")),
             };
             
             Language.english.SetStringsByTokens(replacementTokens);
@@ -198,8 +232,8 @@ namespace SS2.Equipments
 //pride month stuff ,.,. 
 public static class PrideHelper
 {
-    public static List<Material> flagMaterials = new List<Material>();
-    public static List<Color[]> flagColors = new List<Color[]>();
+    public static List<Material> flagMaterials = new();
+    public static List<Color[]> flagColors = new();
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
     
     //magic numbers .,,.. ,.:nikodurr:,.,..,., (cordinates of where the white flag actually is on the texture(,.,.
@@ -254,9 +288,9 @@ public static class PrideHelper
     
     public static Material GetFlagMaterial(CharacterMaster master)
     {
-        if (!master || !WhiteFlag.usePrideEdits)
+        if (!master)
         {
-            return flagMaterials[0];
+            return WhiteFlag.usePrideEdits ? flagMaterials[5] : flagMaterials[0];
         }
 
         PrideFlagTypeStorer store = master.gameObject.GetComponent<PrideFlagTypeStorer>();
@@ -288,67 +322,5 @@ public static class PrideHelper
         
         ColorUtility.TryParseHtmlString(hex, out Color color);
         return color;
-    }
-}
-
-public class PrideFlagTypeStorer : NetworkBehaviour
-{
-    [SyncVar]
-    public int flagType;
-
-    public void OnEnable()
-    {
-        if (!NetworkServer.active) return;
-
-        flagType = Run.instance.runRNG.RangeInt(1, PrideHelper.flagMaterials.Count);
-
-        CharacterMaster master = gameObject.GetComponent<CharacterMaster>();
-        
-        string[] characterOverrides = WhiteFlag.survivorPrideFlagOverrides.Split(',').ToArray();
-
-        string bodyName = master?.GetBody()?.name.Replace("(Clone)", "");
-        int characterIndex = -1;
-        for (int i = 0; i < characterOverrides.Length; i++)
-        {
-            if (characterOverrides[i] == bodyName && characterOverrides.Length != i + 1)
-            {
-                characterIndex = i;
-            }
-        }
-        if (characterIndex != -1)
-        {
-            int flagIndex = PrideHelper.GetFlagIndexFromName(characterOverrides[characterIndex + 1]);
-            if (flagIndex != -1)
-            {
-                flagType = flagIndex;
-                SS2Log.Debug($"overriding flag to {characterOverrides[characterIndex + 1]} !!");
-            }
-        }
-        
-        string steamid = master?.playerCharacterMasterController?.networkUser?.id.steamId.ToSteamID();
-        if (steamid != null)
-        {
-            string[] steamIds = WhiteFlag.steamidPrideFlagOverrides.Split(',').ToArray();
-            int index = -1;
-            for (int i = 0; i < steamIds.Length; i++)
-            {
-                //in my experience steam ids can be slightly different prior to the numbers .,,. just in case ! ,.
-                if (steamIds[i].Split(":")[steamIds[i].Split(":").Length - 1] == steamid.Split(":")[steamid.Split(":").Length - 1] && steamIds.Length != i + 1)
-                {
-                    index = i;
-                }
-            }
-            if (index != -1)
-            {
-                int flagIndex = PrideHelper.GetFlagIndexFromName(steamIds[characterIndex + 1]);
-                if (flagIndex != -1)
-                {
-                    flagType = flagIndex;
-                    SS2Log.Debug($"overriding flag to {steamIds[characterIndex + 1]} !!");
-                }
-            }
-        }
-        
-        SS2Log.Debug($"set master flag type {PrideHelper.flagMaterials[flagType].name}");
     }
 }

@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pickupModelPrefab: {fileID: 5493388495282764137, guid: 975bf373634ca4f48b26e0a6187bed9b,
     type: 3}
+  pickupModelReference:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   cooldown: 45
   nameToken: SS2_EQUIP_WHITEFLAG_NAME
   pickupToken: SS2_EQUIP_WHITEFLAG_PICKUP
@@ -21,14 +25,20 @@ MonoBehaviour:
   loreToken: EARLY_ACCESS_LORE
   isConsumed: 0
   pickupIconSprite: {fileID: 21300000, guid: 2cd0e377735bfad4a892e89461a5d6df, type: 3}
+  pickupIconSpriteReference:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   unlockableDef: {fileID: 0}
   colorIndex: 5
   canDrop: 1
   dropOnDeathChance: 0
-  canBeRandomlyTriggered: 1
+  canBeRandomlyTriggered: 0
   enigmaCompatible: 1
+  enigmaRequiresSpecialHandling: 0
   isLunar: 0
   isBoss: 0
+  foodRelated: 0
   passiveBuffDef: {fileID: 0}
   appearsInSinglePlayer: 1
   appearsInMultiPlayer: 1

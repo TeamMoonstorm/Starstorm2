@@ -1,3 +1,4 @@
+using HG;
 using RoR2;
 using RoR2.ContentManagement;
 using UnityEngine;
@@ -19,9 +20,9 @@ namespace SS2.Items
             orig(self);
 
             HealthComponent healthComponent = self._source;
-            if (!healthComponent) return;
+            if (!healthComponent.AsValidOrNull()) return;
 
-            if (healthComponent.body?.inventory?.GetItemCountEffective(ItemDef) > 0)
+            if (healthComponent.body.AsValidOrNull()?.inventory.AsValidOrNull()?.GetItemCountEffective(ItemDef) > 0)
             {
                 self.barInfoCollection.trailingOverHealthbarInfo.color = new Color32(100, 200, 255, 255);
             }

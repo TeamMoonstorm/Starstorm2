@@ -42,7 +42,7 @@ Additional thanks to...
 * Writing - Blimblam, Lyrical Endymion, rekkadraws, [swuff★](https://thunderstore.io/package/kinggrinyov/Goku/), T_Dimensional, Zenithrium
 * Translations - Anreol, BannyDee (Spanish), MysticSword + DSOverlord (Russian), Damglador (Ukrainian), 乃茶, Etundit, Dying_Twilight + EternitySwarmCrowm (Chinese), Kauzok + Balorfist (Portuguese), StyleMyk & DarSitam (French)
 * Sound - KevinFromHPCustomerService, Neik, SOM, UnknownGlaze, NAIRB zepol, [eviction notice](https://open.spotify.com/artist/5Ybh1Em8ckE7z8Rjs9DfQq?si=_VWQjaySSR6gSG5OGN0bzw), [Winslow](https://ko-fi.com/winslowror)
-* Special thanks - Altzeus, kina (bread), Lordryn, DestroyedClone, Dee', don, Gnome, JesusPxP, KomradeSpectre, MinimalEffort, Moshinate, MysticSword, Riskka, Ruxbieno, SalvadorBunny, SlipSkip, Twiner, VioletChaolan, valerie♥, Whitedude887 
+* Special thanks - Altzeus, kina (bread), Lordryn, DestroyedClone, Dee', don, Gnome, JesusPxP, KomradeSpectre, MinimalEffort, Moshinate, mwoi, MysticSword, Riskka, Runefox237, Ruxbieno, SalvadorBunny, SlipSkip, Twiner, VioletChaolan, valerie♥, Whitedude887 
 
 ## More Great Mods
 * [EnemiesReturns](https://thunderstore.io/package/Risky_Sleeps/EnemiesReturns/) Adds a new boss fight ported from Starstorm 1.

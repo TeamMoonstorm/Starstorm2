@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using R2API;
 using UnityEngine;
 using RoR2;
 using SS2.Modules;
+using SS2.Unlocks.Chirr;
+using Starstorm2.Components.Chirr;
 
 namespace SS2.Components
 {
@@ -136,7 +139,16 @@ namespace SS2.Components
 				if(this.ShouldSearchForFriend())
                 {
 					Ray aimRay = new Ray(this.inputBank.aimOrigin, this.inputBank.aimDirection);
-					this.SearchForTarget(aimRay);
+					SearchForTarget(aimRay);
+					
+					//for the devil achievement nk altar is on neutral team so the team filter casts it out .,,. #edge case .,,,.
+					if (ChirrDevilAchievement.active)
+					{
+						HurtBox altar = ChirrDevilAchievement.SearchForSkeletonAltar(aimRay, search);
+						if (altar)
+							trackingTarget = altar;
+					}
+						
 					this.indicator.targetTransform = (this.trackingTarget && this.ShouldShowTracker() ? this.trackingTarget.transform : null);
 				}
 				else
@@ -161,15 +173,14 @@ namespace SS2.Components
 			this.search.FilterOutGameObject(base.gameObject);
 			HurtBox[] hurtBoxes = this.search.GetResults().ToArray();
 			foreach(HurtBox hurtBox in hurtBoxes)
-            {
-				if(hurtBox.healthComponent && CheckBody(hurtBox.healthComponent.body))
-                {					
+			{
+				if(hurtBox.healthComponent && CheckBody(hurtBox.healthComponent.body) || hurtBox.healthComponent?.body?.HasModdedBodyFlag(BefriendLockedReaverController.achievementBefriendFlag) == true)
+				{					
 					this.trackingTarget = hurtBox;
 					return;					
-                }
-            }
+				}
+			}
 			this.trackingTarget = null;
 		}
-
 	}
 }

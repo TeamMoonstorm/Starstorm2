@@ -1,14 +1,18 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
-using RoR2;
 using R2API.Networking.Interfaces;
+using RoR2;
+
 namespace SS2
 {
 	// technically we can just throw any rpc methods in here????????? does that really work???????????????? that feels fucking stupid?????????????????????????????????
 	public class FriendManager : NetworkBehaviour
 	{
 		public static FriendManager instance;
+		public static Action<GameObject, CharacterMaster> Befriend; 
+		
 		[SystemInitializer]
 		private static void Init()
 		{
@@ -31,9 +35,10 @@ namespace SS2
         // couldnt be in ChirrFriendTracker since it could only be used if the master's body object was ChirrBody
         // theres like 10 different classes for all of chirr's behavior. theres no way this is correct
         [ClientRpc]
-		public void RpcSetupFriend(GameObject masterObject, bool unfriend, bool isScepter)
+		public void RpcSetupFriend(GameObject chirrMaster, GameObject friendMaster, bool unfriend, bool isScepter)
 		{
-			CharacterMaster master = masterObject.GetComponent<CharacterMaster>();
+			CharacterMaster master = friendMaster.GetComponent<CharacterMaster>();
+			Befriend?.Invoke(chirrMaster, master);
 			if (!unfriend)
 			{
 				if (isScepter)
