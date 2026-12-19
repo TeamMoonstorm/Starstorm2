@@ -80,7 +80,9 @@ namespace SS2.Items
                     check = true;
                 //felt ugly checking all of this in update every frame; these things should never change if they're true once
 
-                body.characterMotor.onMovementHit += OnMovementHit;
+                // Turrets and some minions have no motor
+                if (body.characterMotor)
+                    body.characterMotor.onMovementHit += OnMovementHit;
             }
 
             private void FixedUpdate()
