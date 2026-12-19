@@ -390,7 +390,10 @@ MonoBehaviour:
   healthComponent: {fileID: 5368355793132498959}
   isBullseye: 1
   isSniperTarget: 0
+  isPriorityTarget: 0
+  isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 7581964800146740985}
   indexInGroup: 0
@@ -619,12 +622,14 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: SS2_ACIDBUG_BODY_NAME
   subtitleNameToken: 
   bodyFlags: 0
+  bodyTags: 
   lavaCooldown: 0.2
   shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
@@ -654,15 +659,16 @@ MonoBehaviour:
   levelArmor: 0
   extraSecondaryFromSkill: 0
   extraSpecialFromSkill: 0
+  hasConsumedSprintDamageReadyBuffServer: 0
   increaseDamageOnMultiKillItemDisplayUpdater: {fileID: 0}
   allSkillsDisabled: 0
   isTeleporting: 0
   boostAllStatsDisplay: {fileID: 0}
-  currentGrowthNectarBuffCount: 0
-  maxGrowthNectarBuffCount: 0
   alwaysAim: 0
+  canAimWhileRunning: 0
   wasLucky: 0
   spreadBloomDecayTime: 0.45
+  spreadBloomDecayWithAttackSpeed: 0
   spreadBloomCurve:
     serializedVersion: 2
     m_Curve: []
@@ -687,10 +693,12 @@ MonoBehaviour:
   limitCooldown: 0
   minCooldownCoefficient: 0
   hullClassification: 0
+  isFlier: 1
   portraitIcon: {fileID: 2800000, guid: f7f2c805c6e25984db9b18d0be4d71d1, type: 3}
   bodyColor: {r: 1, g: 1, b: 1, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
   isChampion: 0
+  hideExtraEffects: 0
   altDeathBodyName: 
   vehicleIdleStateMachine: []
   currentVehicle: {fileID: 0}
@@ -699,6 +707,9 @@ MonoBehaviour:
     _typeName: EntityStates.FlyState, RoR2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   skinIndex: 0
   requestEquipmentFire: 0
+  requestKeyItemFire: 0
+  suspendEquipmentInputCount: 0
+  suspendKeyItemInputCount: 0
   customKillTotalStatName: 
   overrideCoreTransform: {fileID: 0}
 --- !u!114 &5368355793132498959
@@ -715,6 +726,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   shield: 0
+  regainableHealth: 0
   echoDamage: 0
   barrier: 0
   magnetiCharge: 0
@@ -886,6 +898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideAllyCardDisplay: 0
+  hideIndicator: 0
   _teamIndex: -1
 --- !u!114 &3886564731572170670
 MonoBehaviour:
@@ -927,6 +940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxInteractionDistance: 3
   isRemoteOp: 0
+  playInteractionAnimation: 0
 --- !u!114 &4355442213320654178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -972,12 +986,12 @@ MonoBehaviour:
   m_Script: {fileID: -1699741063, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forcedAnimatorAtStart: {fileID: 0}
   _modelTransform: {fileID: 6711035304459377498}
   modelVisibility: {fileID: 0}
   modelBaseTransform: {fileID: 5372316484582137104}
-  modelScaleCompensation: 1
-  initialScale: {x: 0, y: 0, z: 0}
   autoUpdateModelTransform: 1
+  compensateForInitialScale: 1
   dontDetatchFromParent: 0
   noCorpse: 0
   dontReleaseModelOnDeath: 0
@@ -1055,6 +1069,8 @@ MonoBehaviour:
   logUnlockableName: 
   logUnlockableDef: {fileID: 11400000, guid: 3d7c2bde279f44047bc4d8b3424163e8, type: 2}
   bossDropTable: {fileID: 0}
+  useLogbookDropChanceOverride: 0
+  logbookDropChanceOverride: 1
   overrideBossDropRewards: 0
   bossPickup:
     pickupName: None
@@ -1115,7 +1131,6 @@ MonoBehaviour:
   canBeHitStunned: 1
   canBeStunned: 1
   canBeFrozen: 1
-  isFrozen: 1
   canBeTaunted: 1
 --- !u!114 &7250879947054496795
 MonoBehaviour:
@@ -1176,6 +1191,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &2798196288741871383
 MonoBehaviour:
@@ -1198,6 +1214,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &531938081435585674
 MonoBehaviour:
@@ -2755,10 +2772,12 @@ MonoBehaviour:
     ignoresMaterialOverrides: 1
   fullBodyPing: 0
   baseLightInfos: []
+  visbilityAffectedByHollow: 0
   constraintItemDisplaysScale: 0
   ignoreJitterBones: 0
   corpseFade: 1
   speedFade: 1
+  disableFade: 0
   CharacterOnScreen: 0
   visibilityChecker: {fileID: 0}
   useHullForFadeCalc: 0
@@ -2808,6 +2827,7 @@ MonoBehaviour:
   hurtBoxes:
   - {fileID: 3931223329937570037}
   mainHurtBox: {fileID: 3931223329937570037}
+  ignoreDeactivateHurtboxes: []
   bullseyeCount: 1
 --- !u!4 &6711035304459377498 stripped
 Transform:

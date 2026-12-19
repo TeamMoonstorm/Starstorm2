@@ -19,7 +19,8 @@ namespace SS2
         { 
             purchaseInteraction = GetComponent<PurchaseInteraction>(); 
             purchaseInteraction.onDetailedPurchaseServer.AddListener(ActivateEtherealTerminal); 
-            TeleporterInteraction.onTeleporterBeginChargingGlobal += DisableShrine; 
+            if(NetworkServer.active)
+                TeleporterInteraction.onTeleporterBeginChargingGlobal += CallRpcDisable; 
             childLocator = GetComponent<ChildLocator>(); 
             
             if (valueProjector)
@@ -28,12 +29,26 @@ namespace SS2
             }
         }
 
-        private void DisableShrine(TeleporterInteraction _)
+        public void OnDisable()
+        {
+            TeleporterInteraction.onTeleporterBeginChargingGlobal -= CallRpcDisable; 
+        }
+
+        private void CallRpcDisable(TeleporterInteraction obj)
+        {
+            RpcDisableShrine(false);
+        }
+
+        [ClientRpc]
+        private void RpcDisableShrine(bool activateVFX)
         {
             if (!childLocator) return;
-                
-            childLocator.FindChild("Burst").gameObject.SetActive(true); 
-            gameObject.GetComponent<ShakeEmitter>()?.StartShake(); 
+
+            if (activateVFX)
+            {
+                childLocator.FindChild("Burst").gameObject.SetActive(true); 
+                gameObject.GetComponent<ShakeEmitter>()?.StartShake(); 
+            }
 
             childLocator.FindChild("Particles").gameObject.SetActive(false); 
             childLocator.FindChild("Symbol").gameObject.SetActive(false); 
@@ -49,7 +64,7 @@ namespace SS2
                 childLocator.FindChild("Symbol").gameObject.SetActive(false); 
             } 
             
-            DisableShrine(null);
+            RpcDisableShrine(true);
 
             if (TeleporterUpgradeController.instance) 
                 TeleporterUpgradeController.instance.UpgradeEthereal(); 

@@ -36,10 +36,6 @@ namespace SS2
                 rng = new Xoroshiro128Plus(Run.instance.treasureRng.nextUlong);
                 GenerateNewPickupServer();
             }
-            if (NetworkClient.active)
-            {
-                UpdatePickupDisplay();
-            }
         }
         [Server]
         public void GenerateNewPickupServer()
@@ -57,6 +53,7 @@ namespace SS2
             if (!pickup.Equals(newPickup))
             {
                 pickup = newPickup;
+                pickupIndex = pickup.pickupIndex.value;
                 currentTier = ItemTier.NoTier;
 
                 var pickupDef = PickupCatalog.GetPickupDef(pickup.pickupIndex);
