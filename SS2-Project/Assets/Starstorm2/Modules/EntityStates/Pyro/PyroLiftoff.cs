@@ -14,7 +14,7 @@ namespace EntityStates.Pyro
         private static float procCoefficient = 1f;
         private static float force = 400f;
 
-        private static float minChargeUpwardVelocity = 20f;
+        private static float minChargeUpwardVelocity = 17f;
         private static float maxChargeUpwardVelocity = 44f;
         private static float minChargeForwardVelocity = 3f;
         private static float maxChargeForwardVelocity = 1f;

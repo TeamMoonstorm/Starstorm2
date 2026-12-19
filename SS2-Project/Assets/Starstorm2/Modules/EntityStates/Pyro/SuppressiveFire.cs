@@ -30,7 +30,7 @@ namespace EntityStates.Pyro
         private bool hasBegunFlamethrower;
 
         private static float heatCostPerSecond = 20f;
-        public static float tickProcCoefficient;
+        private static float tickProcCoefficient = 0.3f;
         private static float damageCoefficientPerSecond = 4.51f;
         public static float recoilForce;
         public static float force;

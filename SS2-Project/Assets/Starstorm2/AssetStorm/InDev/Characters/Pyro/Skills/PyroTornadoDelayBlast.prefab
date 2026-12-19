@@ -182,6 +182,7 @@ GameObject:
   - component: {fileID: 114995871953324794}
   - component: {fileID: 114807265714466271}
   - component: {fileID: 54599944431788419}
+  - component: {fileID: 1350213287532788660}
   m_Layer: 0
   m_Name: PyroTornadoDelayBlast
   m_TagString: Untagged
@@ -252,6 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &114807265714466271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,6 +281,7 @@ MonoBehaviour:
     damageType: 0
     damageTypeExtended: 0
     damageSource: 0
+    attackIdentityIndex: 0
   procChainMask:
     mask: 0
   procCoefficient: 1
@@ -303,6 +306,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1350213287532788660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671768063920160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1295980167, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loopDef: {fileID: 11400000, guid: b2a024953aa71d7478f3c10919c6bd0e, type: 2}
 --- !u!1 &2233918816655581576
 GameObject:
   m_ObjectHideFlags: 0

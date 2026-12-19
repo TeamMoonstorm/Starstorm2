@@ -26,7 +26,7 @@ namespace EntityStates.Pyro
 
         private static float heatPerSecond = 6.25f;
         private static float procCoefficientPerSecond = 5f;
-        private static float damageCoefficientPerSecond = 2.7f;
+        private static float damageCoefficientPerSecond = 3.5f;
         private static float spreadBloonPerSecond = 1f;
         private static float igniteChance = 50f;
         private static float force = 250f;
@@ -161,6 +161,7 @@ namespace EntityStates.Pyro
                 beamTransform = GameObject.Instantiate(beamEffectPrefab, childLocator.FindChild(muzzleString)).transform;
 
         }
+
         public override void Update()
         {
             base.Update();

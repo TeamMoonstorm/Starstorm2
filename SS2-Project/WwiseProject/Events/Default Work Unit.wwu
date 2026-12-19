@@ -2775,6 +2775,90 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_pyro_m1_hit" ID="{87ADD698-E46B-465D-9D4F-A192694F8E96}">
+							<ChildrenList>
+								<Action Name="" ID="{743F2B50-147E-45F4-9C49-BE84ACEE1ECE}" ShortID="27837780">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_m1_hit" ID="{50047E8C-4BF3-4776-AE2C-035D34B450DE}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_pyro_R_fuse" ID="{8C607082-237D-4037-9DEB-E901DAEBA4BC}">
+							<ChildrenList>
+								<Action Name="" ID="{07F130C2-7382-4886-AA7F-4D3A5098F403}" ShortID="707534869">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_R_fuse" ID="{0F0417D9-108A-41F8-9E9A-D3A3D2A51D0D}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_pyro_R_fuse" ID="{93AC842C-00E7-4438-9F9C-43BEC62B1B69}">
+							<ChildrenList>
+								<Action Name="" ID="{63444E53-BA13-4D29-BB4F-EB9C147BB493}" ShortID="1044264202">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_R_fuse" ID="{0F0417D9-108A-41F8-9E9A-D3A3D2A51D0D}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_pyro_R_blast" ID="{020ABBC3-5B8E-4835-9B7D-09182C670B2E}">
+							<ChildrenList>
+								<Action Name="" ID="{65A9DB15-3EFC-40B5-A206-775F88F3B851}" ShortID="996201649">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_R_blast" ID="{1E51C1A2-7877-45A9-9799-FD41B4F84110}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_pyro_R_impact" ID="{1B2539F0-74B8-40D5-B747-C7ADCEC2095E}">
+							<ChildrenList>
+								<Action Name="" ID="{2AF90442-8373-4E60-98D1-694F623D1FF7}" ShortID="197949544">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Special_HitBurningEnemy" ID="{8BBF1172-EEA0-4C2C-8420-65766D321D8F}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_pyro_m2_hit" ID="{03D43EDF-4337-4625-BA7A-3B755D4BF02C}">
+							<ChildrenList>
+								<Action Name="" ID="{742C9D85-B934-46C0-BE94-E3F426FCAD33}" ShortID="437925261">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_m2_hit" ID="{C2F2035C-077C-4230-B5E4-7E5C4AAAB853}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

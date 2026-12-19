@@ -35,6 +35,8 @@ MonoBehaviour:
   dontAllowPastMaxStocks: 0
   beginSkillCooldownOnSkillEnd: 1
   isCooldownBlockedUntilManuallyReset: 0
+  bonusStockMultiplier: 1
+  ignoreCooldownScaling: 0
   cancelSprintingOnActivation: 1
   forceSprintDuringState: 0
   canceledFromSprinting: 0
@@ -45,6 +47,6 @@ MonoBehaviour:
   suppressSkillActivation: 0
   hideStockCount: 0
   hideCooldown: 0
-  heatValue: 10
+  heatValue: 0
   heatConsumed: 10
   canCastIfLowHeat: 0

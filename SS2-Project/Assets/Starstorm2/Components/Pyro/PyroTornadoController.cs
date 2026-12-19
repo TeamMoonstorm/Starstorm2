@@ -27,7 +27,7 @@ public class PyroTornadoController : NetworkBehaviour
     public static float baseRadius = 10f;
     public static float maxRadiusPerIgnite = 4f; // TODO: volume increase instead of radius?
     public static float minRadiusPerIgnite = 1f;
-    public static int maxIgniteHits = 4;
+    public static int maxIgniteHits = 1;
 
     public static float diffForMaxGrowthSpeed = 9f;
     public static float maxGrowthSpeed = 64f; // radius increase in meters per second
@@ -39,7 +39,7 @@ public class PyroTornadoController : NetworkBehaviour
 
     public static float delayBlastDamageCoefficient = 4f;
     public static float delayBlastForce = 1000f;
-    public static float delayBlastRadius = 11f;
+    public static float delayBlastRadius = 9f;
     public static float delayBlastVictimRadiusCoefficient = 1f;
     public static float delayBlastProcCoefficient = 1f;
     public static float delayBlastTimer = 1f;

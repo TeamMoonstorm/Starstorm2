@@ -92,10 +92,11 @@ namespace SS2.Components
         public static float lifetime = 7f;
         public static float endTime = 0.5f;
         public static float damageCoefficientPerSecond = 2f; 
-        public static float procCoefficientPerSecond = 3.6f;
+        public static float procCoefficientPerSecond = 2f;
         public static float minDamageInterval = 0.2f;
         public static float maxDamageInterval = 0.4f;
         public static float optimizedDamageInterval = 0.2f;
+        public static float igniteChance = 0.25f;
 
         private ProjectileController projectileController;
         private ProjectileDamage projectileDamage;
@@ -103,6 +104,7 @@ namespace SS2.Components
         private HitBoxGroup hitBoxGroup;
 
         private float ownerDamage; // huge fucking chain of states spawning projectiles spawning projectiles with a damagecoefficient at each step. no thanks!
+        private CharacterBody ownerBody;
         private float damageStopwatch;
         private float lifetimeStopwatch;
         private bool hasEnded = false;
@@ -120,6 +122,7 @@ namespace SS2.Components
         {
             if (projectileController.owner && projectileController.owner.TryGetComponent(out CharacterBody body))
             {
+                ownerBody = body;
                 ownerDamage = body.damage;
             }
 
@@ -197,7 +200,15 @@ namespace SS2.Components
             damageInfo.damage = damage;
             damageInfo.damageColorIndex = projectileDamage.damageColorIndex;
             damageInfo.damageType = DamageTypeCombo.GenericSecondary;
-            R2API.DamageAPI.AddModdedDamageType(damageInfo, SS2.Survivors.Pyro.PyroIgniteOnHit);
+
+            if (igniteChance > 0f)
+            {
+                if (Util.CheckRoll(igniteChance * 100f, master: ownerBody && ownerBody.master ? ownerBody.master : null))
+                {
+                    R2API.DamageAPI.AddModdedDamageType(damageInfo, SS2.Survivors.Pyro.PyroIgniteOnHit);
+                }
+            }
+            
             damageInfo.force = Vector3.zero;
             damageInfo.procCoefficient = procCoefficient;
             damageInfo.procChainMask = projectileController.procChainMask;
