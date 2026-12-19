@@ -22,6 +22,7 @@ namespace EntityStates.Pyro
 
         public static GameObject muzzleFlashPrefab;
         private static string muzzleString = "Muzzle";
+        private static string fireSoundString = "Play_pyro_R_fire";
 
         private float recoil;
         private float duration;
@@ -53,6 +54,7 @@ namespace EntityStates.Pyro
             {
                 hasFired = true;
 
+                Util.PlaySound(fireSoundString, gameObject);
                 EffectManager.SimpleMuzzleFlash(muzzleFlashPrefab, gameObject, muzzleString, false);
 
                 if (isAuthority)

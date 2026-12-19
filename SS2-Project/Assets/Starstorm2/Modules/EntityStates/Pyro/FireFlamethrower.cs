@@ -33,7 +33,12 @@ namespace EntityStates.Pyro
 
         private static string muzzleString = "Muzzle";
         private static string smokeMuzzleEffectString = "SmokeEffect";
-        
+
+        private static string enterSoundString = "Play_pyro_m1_end";
+        private static string startSoundString = "Play_pyro_m1_activate";
+        private static string exitSoundString = "Play_pyro_m1_stop";
+        private static string startLoopSoundString = "Play_pyro_m1_loop";
+        private static string endLoopSoundString = "Stop_pyro_m1_loop";
 
         public static GameObject flameEffectPrefab;
         public static GameObject beamEffectPrefab;
@@ -73,14 +78,13 @@ namespace EntityStates.Pyro
                 smokeMuzzleEffect = childLocator.FindChild(smokeMuzzleEffectString).GetComponent<ScaleParticleSystemDuration>();
             }
 
-            Util.PlaySound("Play_pyro_primary_start", gameObject);
-
             if (smokeMuzzleEffect)
             {
                 smokeMuzzleEffect.newDuration = entryDuration;
                 smokeMuzzleEffect.UpdateDuration();
             }
 
+            Util.PlaySound(enterSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "FirePrimary", 0.1f);
 
             // fake "agile", only while hovering.
@@ -119,8 +123,6 @@ namespace EntityStates.Pyro
                 if (!hasBegunFlamethrower)
                 {
                     BeginFlamethrower();
-
-                    Util.PlaySound("Play_pyro_primary_loop", gameObject);
                     Fire();
                 }
             }
@@ -147,6 +149,9 @@ namespace EntityStates.Pyro
         }
         private void BeginFlamethrower()
         {
+            Util.PlaySound(startSoundString, gameObject);
+            Util.PlaySound(startLoopSoundString, gameObject);
+
             //Debug.Log("entering flamethrower");
             hasBegunFlamethrower = true;
             // silly visual flamethrower for sake of making it look fuller
@@ -178,10 +183,11 @@ namespace EntityStates.Pyro
             {
                 characterBody.AddTimedBuff(SS2Content.Buffs.bdPyroPressure, pressureDuration);
             }
-            
-            Util.PlaySound("Stop_pryo_primary_loop", gameObject); //
-            Util.PlaySound("Play_pyro_primary_end", gameObject);
+
+            Util.PlaySound(exitSoundString, gameObject);
+            Util.PlaySound(endLoopSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "BufferEmpty", 0.1f);
+
             if (flamethrowerTransform)
             {
                 Destroy(flamethrowerTransform.gameObject);

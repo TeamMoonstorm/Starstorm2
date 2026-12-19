@@ -34,6 +34,50 @@ namespace SS2
             return res;
         }
 
+        [ConCommand(commandName = "ss2_reload_banks", helpText = "Hot reloads SS2 soundbanks.")]
+        private static void CCReloadBanks(ConCommandArgs args)
+        {
+            string bankName = args.TryGetArgString(0);
+            if (string.IsNullOrEmpty(bankName))
+            {
+                SS2Log.Debug($"Reloading all SS2 banks");
+                ReloadBank("SS2Init");
+                ReloadBank("Starstorm2");
+                ReloadBank("SS2Music");
+            }
+            else
+            {
+                SS2Log.Debug($"Reloading {bankName}");
+                ReloadBank(bankName);
+            }
+        }
+        private static void ReloadBank(string bankName)
+        {
+            var initResult = AkSoundEngine.UnloadBank(bankName, IntPtr.Zero, new AkCallbackManager.BankCallback(OnBankUnloaded), null);
+            if (initResult == AKRESULT.AK_Success)
+            {
+                SS2Log.Debug($"Unloaded SoundBank {bankName}");
+            }
+            else
+            {
+                SS2Log.Debug($"Failed to unload SoundBank {bankName} || AKRESULT: {Enum.GetName(typeof(AKRESULT), initResult)}");
+            }
+
+            void OnBankUnloaded(uint in_bankID, IntPtr in_InMemoryBankPtr, AKRESULT in_eLoadResult, object in_Cookie)
+            {
+                // reload the bank
+                var result = AkSoundEngine.LoadBank(bankName, out var bankID);
+                if (result == AKRESULT.AK_Success)
+                {
+                    SS2Log.Debug($"Reloaded SoundBank ID: {bankID}");
+                }
+                else
+                {
+                    SS2Log.Debug($"Failed to reload SoundBank ID: {bankID} || AKRESULT: {Enum.GetName(typeof(AKRESULT), result)}");
+                }
+            }
+        }
+
         private static void LoadBanks()
         {
             //LogCore.LogE(AkSoundEngine.ClearBanks().ToString());

@@ -22,7 +22,7 @@ MonoBehaviour:
     _typeName: EntityStates.Cyborg2.Teleport, Starstorm2, Version=1.0.0.0, Culture=neutral,
       PublicKeyToken=null
   interruptPriority: 3
-  baseRechargeInterval: 1
+  baseRechargeInterval: 0.5
   baseMaxStock: 1
   rechargeStock: 1
   requiredStock: 1
@@ -33,10 +33,16 @@ MonoBehaviour:
   fullRestockOnAssign: 0
   dontAllowPastMaxStocks: 1
   beginSkillCooldownOnSkillEnd: 1
+  isCooldownBlockedUntilManuallyReset: 0
+  bonusStockMultiplier: 1
+  ignoreCooldownScaling: 0
   cancelSprintingOnActivation: 0
   forceSprintDuringState: 0
   canceledFromSprinting: 0
   isCombatSkill: 0
   mustKeyPress: 1
+  triggeredByPressRelease: 0
   autoHandleLuminousShot: 1
+  suppressSkillActivation: 0
   hideStockCount: 0
+  hideCooldown: 0

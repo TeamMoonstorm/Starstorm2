@@ -231,6 +231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &7914846803460764372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,17 +247,27 @@ MonoBehaviour:
   catalogIndex: -1
   ghostPrefab: {fileID: 1288649414446836, guid: 497a8748e6bfabd42b9ca65cf7861f72,
     type: 3}
+  ghostPrefabAddress:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
   localCollisionHappened: 0
   procCoefficient: 1
+  combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &3764736135730988002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,7 +313,8 @@ MonoBehaviour:
   damageType:
     damageType: 0
     damageTypeExtended: 0
-    damageSource: 0
+    damageSource: 8
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &873040815566630765
@@ -341,11 +353,14 @@ MonoBehaviour:
   blastDamageCoefficient: 1
   blastProcCoefficient: 1
   blastAttackerFiltering: 0
+  blastAttackOriginPreference: 1
   bonusBlastForce: {x: 0, y: 0, z: 0}
   canRejectForce: 1
   projectileHealthComponent: {fileID: 0}
   explosionEffect: {fileID: 1365531750748189, guid: 27e7fd746c409f34395b53a521129dc5,
     type: 3}
+  preserveExplosionScale: 0
+  blastImpactEffect: {fileID: 0}
   preserveExplosionOrientation: 0
   explosionSoundString: 
   fireChildren: 1
@@ -353,13 +368,18 @@ MonoBehaviour:
     type: 3}
   childrenCount: 6
   childrenDamageCoefficient: 0.25
+  childrenInheritDamageType: 0
   minAngleOffset: {x: -120, y: -120, z: -120}
   maxAngleOffset: {x: 120, y: 120, z: 120}
   minRollDegrees: -13
   rangeRollDegrees: 26
   minPitchDegrees: -13
   rangePitchDegrees: 26
+  minYawDegrees: 0
+  rangeYawDegrees: 0
   useLocalSpaceForChildren: 0
+  useChildRotation: 0
+  childInheritsRotation: 0
   applyDot: 0
   dotIndex: -1
   dotDuration: 0
@@ -368,11 +388,14 @@ MonoBehaviour:
   maxStacksFromAttacker: 4294967295
   calculateTotalDamage: 0
   totalDamageMultiplier: 0
+  timedDebuffs: []
   impactEffect: {fileID: 0}
+  expiredEffect: {fileID: 0}
   lifetimeExpiredSoundString: 
   lifetimeExpiredSound: {fileID: 0}
   offsetForLifetimeExpiredSound: 0
   destroyOnEnemy: 1
+  detonateOnEnemy: 0
   destroyOnWorld: 1
   destroyOnDistance: 0
   maxDistance: 0
@@ -382,5 +405,5 @@ MonoBehaviour:
   lifetimeAfterImpact: 0
   lifetimeRandomOffset: 0
   minimumPhysicsStepsToKeepAliveAfterImpact: 0
+  onlyFireChildrenOnWorld: 0
   transformSpace: 0
-  explodeOnLifeTimeExpiration: 0

@@ -1,10 +1,19 @@
 ﻿using UnityEngine;
 using RoR2;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
+using System;
+
 namespace SS2.Components
 {
-    public class CloneDroneCooldownComponent : MonoBehaviour
+    public class CloneDroneCooldownComponent : NetworkBehaviour
     {
+        public int maxClonesPerStage = 3;
+
+        [SyncVar]
+        [NonSerialized]
+        public int clonesThisStage;
+
         public Material defaultMat;
 
         public Material disableMat;
@@ -27,9 +36,19 @@ namespace SS2.Components
         private Coroutine flickerCoroutine;
 
         private AkEvent[] droneAkEvents;
+        private CharacterBody body;
 
+        public void OnCloneFinished()
+        {
+            if (!NetworkServer.active)
+            {
+                return;
+            }
+            clonesThisStage++;
+        }
         private void Awake()
         {
+            body = GetComponent<CharacterBody>();
             modelLocator = GetComponent<ModelLocator>();
             model = modelLocator.modelTransform.gameObject;
 
@@ -58,6 +77,10 @@ namespace SS2.Components
 
         private void FixedUpdate()
         {
+            if (clonesThisStage >= maxClonesPerStage) // yes you can re-buy the drone to reset it. no i dont care
+            {
+                skillLoc.primary.stock = 0;
+            }
             if (skillLoc.primary.stock < 1)
             {
                 if (hasSkill){

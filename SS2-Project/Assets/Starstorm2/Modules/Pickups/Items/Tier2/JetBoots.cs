@@ -142,7 +142,7 @@ namespace SS2.Items
                     {
                         attacker = body.gameObject,
                         inflictor = body.gameObject,
-                        attackerFiltering = AttackerFiltering.Default,
+                        attackerFiltering = AttackerFiltering.NeverHitSelf,
                         position = position,
                         teamIndex = body.teamComponent.teamIndex,
                         radius = blastRadius,

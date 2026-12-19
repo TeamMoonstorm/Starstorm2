@@ -38,8 +38,11 @@ namespace SS2.Survivors
         private struct ExplosionRequest
         {
             public HurtBox target;
+            public Vector3 localPosition;
+            public Quaternion localRotation;
             public Vector3 initialPosition;
             public GameObject attacker;
+            public ProcChainMask procChainMask;
             public float damageTotal;
             public bool crit;
             public TeamIndex teamIndex;
@@ -47,10 +50,12 @@ namespace SS2.Survivors
         }
         private static readonly Queue<ExplosionRequest> explosionRequests = new Queue<ExplosionRequest>();
         private static float explosionTimer;
-        private static float explosionRadius = 6f;
+        private static float explosionRadius = 7f;
         private static float explosionEffectRadius = 5f;
         private static float explosionDamageCoefficient = 3f;
         private static float minExplosionInterval = 0.1f;
+
+        private static R2API.ModdedProcType PrimeExplosion;
         public override void Initialize()
         {
             teleporter = DeployableAPI.RegisterDeployableSlot((self, deployableCountMultiplier) => { return maxTeleporters; });
@@ -67,6 +72,7 @@ namespace SS2.Survivors
             {
                 //ScepterCompat();
             }
+            PrimeExplosion = ProcTypeAPI.ReserveProcType();
 
             ModifyPrefab();
             On.RoR2.HealthComponent.GetHealthBarValues += AddSuck;
@@ -87,6 +93,7 @@ namespace SS2.Survivors
             return result;
         }
 
+        private static bool explosionUseLocalPosition = true;
         private void ProcessQueue()
         {
             explosionTimer -= Time.fixedDeltaTime;
@@ -98,7 +105,7 @@ namespace SS2.Survivors
                 Vector3 position = bombRequest.initialPosition;
                 if(bombRequest.target)
                 {
-                    position = bombRequest.target.transform.position;                  
+                    position = explosionUseLocalPosition ? bombRequest.target.transform.TransformPoint(bombRequest.localPosition) : bombRequest.target.transform.position;
                 }
                 BlastAttack blastAttack = new BlastAttack();
                 blastAttack.position = position;
@@ -110,7 +117,8 @@ namespace SS2.Survivors
                 blastAttack.inflictor = bombRequest.attacker;
                 blastAttack.teamIndex = bombRequest.teamIndex;
                 blastAttack.crit = bombRequest.crit;
-                blastAttack.procChainMask = default(ProcChainMask); // :(
+                blastAttack.procChainMask = bombRequest.procChainMask;
+                blastAttack.procChainMask.AddModdedProc(PrimeExplosion);
                 blastAttack.procCoefficient = 1f;
                 blastAttack.falloffModel = BlastAttack.FalloffModel.None;
                 blastAttack.damageColorIndex = DamageColorIndex.Default;
@@ -168,29 +176,76 @@ namespace SS2.Survivors
                 characterBody.UpdateSingleTemporaryVisualEffect(ref instance, primedEffectPrefab, characterBody.radius, characterBody.HasBuff(SS2Content.Buffs.BuffCyborgPrimed));
             }
         }
+
+        private static bool shouldLog = false;
         private void OnServerDamageDealt(DamageReport damageReport)
         {
             DamageInfo damageInfo = damageReport.damageInfo;
-            CharacterBody body = damageReport.victimBody;
+            CharacterBody victimBody = damageReport.victimBody;
             CharacterBody attackerBody = damageReport.attackerBody;
-            if (damageInfo.HasModdedDamageType(applyCyborgPrime)) 
+
+            // if its a new source of damage and has the ApplyCyborgPrime damage type, apply the prime buff
+            if (damageInfo.HasModdedDamageType(applyCyborgPrime))
             {
-                if(!body.HasBuff(SS2Content.Buffs.BuffCyborgPrimed))// buffs can apparently stack even if canStack == false ?>???
-                    body.AddBuff(SS2Content.Buffs.BuffCyborgPrimed);
+                DamageSource damageSource = damageInfo.damageType.damageSource;
+                PrimeTracker primeTracker = GetPrimeTracker(victimBody);
+                if (shouldLog) SS2Log.Debug("current primes " + primeTracker.primeSources);
+                if ((damageSource & primeTracker.primeSources) == DamageSource.NoneSpecified)
+                {
+                    primeTracker.primeSources |= damageSource;
+                    victimBody.AddBuff(SS2Content.Buffs.BuffCyborgPrimed);
+
+                    if (shouldLog) SS2Log.Debug($"applying prime {damageSource}\nnew primes: {primeTracker.primeSources}");
+                }
             }
-            else if (damageInfo.damage > 0 && damageInfo.procCoefficient > 0 && body && attackerBody && body.HasBuff(SS2Content.Buffs.BuffCyborgPrimed))
+
+
+            bool canProcExplosion = damageInfo.damage > 0 && damageInfo.procCoefficient > 0 
+                && victimBody && attackerBody 
+                && victimBody.HasBuff(SS2Content.Buffs.BuffCyborgPrimed)
+                && !damageInfo.damageType.HasModdedDamageType(applyCyborgPrime);
+            if (!canProcExplosion)
             {
-                body.RemoveBuff(SS2Content.Buffs.BuffCyborgPrimed);
+                return;
+            }
+
+            GetPrimeTracker(victimBody).primeSources = DamageSource.NoneSpecified; // reset all primes and proc an explosion for each
+            int buffCount = victimBody.GetBuffCount(SS2Content.Buffs.BuffCyborgPrimed);
+            for (int i = 0; i < buffCount; i++)
+            {
+                victimBody.RemoveBuff(SS2Content.Buffs.BuffCyborgPrimed);
+                Vector3 localPosition = victimBody.corePosition;
+                if (victimBody.mainHurtBox)
+                {
+                    localPosition = victimBody.mainHurtBox.transform.InverseTransformPoint(damageInfo.position);
+                }
                 explosionRequests.Enqueue(new ExplosionRequest
                 {
-                    target = body.mainHurtBox,
-                    initialPosition = body.corePosition,
+                    target = victimBody.mainHurtBox,
+                    localPosition = localPosition,
+                    initialPosition = victimBody.corePosition,
                     attacker = attackerBody.gameObject,
+                    procChainMask = damageInfo.procChainMask,
                     damageTotal = explosionDamageCoefficient * attackerBody.damage,
                     crit = damageInfo.crit,
                     teamIndex = attackerBody.teamComponent.teamIndex,
                 });
-            }        
-        }        
+            }
+            
+        }
+        private class PrimeTracker : MonoBehaviour
+        {
+            public DamageSource primeSources;
+        }
+        private static PrimeTracker GetPrimeTracker(CharacterBody body)
+        {
+            var tracker = body.GetComponent<PrimeTracker>();
+            if (!tracker)
+            {
+                tracker = body.gameObject.AddComponent<PrimeTracker>();
+            }
+            return tracker;
+        }
+               
     }
 }

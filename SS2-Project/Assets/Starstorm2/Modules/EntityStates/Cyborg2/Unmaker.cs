@@ -5,7 +5,7 @@ namespace EntityStates.Cyborg2
 {
     public class Unmaker : BaseSkillState, SteppedSkillDef.IStepSetter
     {
-        private static float baseDuration = 0.625f;
+        private static float baseDuration = 0.5f;
         private static float bulletMaxDistance = 256;
         private static float bulletRadius = 1;
 
@@ -16,7 +16,7 @@ namespace EntityStates.Cyborg2
         public static GameObject hitEffectPrefab;
         public static GameObject muzzleFlashPrefab;
         private static string fireSoundString = "Play_MULT_m1_snipe_shoot"; //"Play_MULT_m1_snipe_shoot"
-        private static float recoil = 2;
+        private static float recoil = 1;
         private static float bloom = 2f;
         private static float fireSoundPitch = 1;
 

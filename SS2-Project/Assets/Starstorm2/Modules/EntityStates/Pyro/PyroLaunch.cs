@@ -26,6 +26,10 @@ namespace EntityStates.Pyro
         private static float heatPerSecond = 10f;
 
         public static float launchHeat;
+        private static string enterSoundString = "";
+        private static string startLoopSoundString = "Play_pyro_shift_loop";
+        private static string endLoopSoundString = "Stop_pyro_shift_loop";
+        private static string maxChargeSoundString = "Play_pyro_shift_maxcharge"; // on effect prefab
 
         private ParticleSystem leftExhaust;
         private ParticleSystem rightExhaust;
@@ -68,6 +72,8 @@ namespace EntityStates.Pyro
                 SmallHop(characterMotor, shorthopVelocity);
             }
 
+            Util.PlaySound(enterSoundString, gameObject);
+            Util.PlaySound(startLoopSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "StartLaunch", 0.1f);
         }
 
@@ -117,7 +123,7 @@ namespace EntityStates.Pyro
             ChildLocator cl = GetModelChildLocator();
             if (cl != null && cl.TryFindChild("JetpackBase", out Transform jetpackBase))
             {
-                EffectManager.SimpleEffect(fullChargePrefab, jetpackBase.position, jetpackBase.rotation, false);
+                EffectManager.SimpleEffect(fullChargePrefab, jetpackBase.position, jetpackBase.rotation, true);
             }
         }
 
@@ -157,6 +163,8 @@ namespace EntityStates.Pyro
             base.OnExit();
 
             characterMotor.walkSpeedPenaltyCoefficient = 1f;
+
+            Util.PlaySound(endLoopSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "Launch", 0.1f);
         }
 

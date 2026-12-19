@@ -173,11 +173,16 @@ namespace SS2.Components
                 rewardIndex = rng.RangeInt(0, potentialRewards.Length);
                 PickupIndex reward = potentialRewards[rewardIndex];
                 pendingRewards.Enqueue(new Reward { drop = reward, target = interactor.gameObject });
-                itemValues[pickup] *= 0.75f; ////////////////////////////////////////////////////////////////////////////////////////////////////////
-                if(itemValues.ContainsKey(reward)) // reward can be none or special item
-                    itemValues[reward] *= 0.75f; //////////////////////////////////;le balace////////////////////////////////////////////////////////////////////////
+                itemValues[pickup] *= 0.75f; // Reduce the value of the item given by the player by 25% (nerf repeat trades of a single item type)
+                if(itemValues.ContainsKey(reward))
+                {
+                    itemValues[reward] = Mathf.Min(itemValues[pickup], itemValues[reward]); // Set the reward's value to the given item's value (reward shouldn't be higher value than the given item)
+                    itemValues[reward] *= 0.75f; // Then reduce it
+                }
+                    
                 base.SetDirtyBit(valuesDirtyBit);
                 /// chance to change favorite item could be good
+                /// true!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             }
             if(rewardControllerPrefab)
             {
