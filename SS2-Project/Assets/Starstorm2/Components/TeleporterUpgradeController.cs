@@ -286,26 +286,56 @@ namespace SS2
             }
 
             //re-material the range indicator
-            if (rangeIndicator) rangeIndicator.material = SS2Assets.LoadAsset<Material>("matEthTeleporterRangeIndicator", SS2Bundle.Indev);
+            if (rangeIndicator)
+            {
+                rangeIndicator.material = SS2Assets.LoadAsset<Material>("matEthTeleporterRangeIndicator", SS2Bundle.Indev);
+            }
 
             //lightning effects
-            if (lightningParticles) lightningParticles.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLightning", SS2Bundle.Indev);
-            if (lightningLightRef) lightningLightRef.color = new Color(.0f, .89f, .39f);
+            if (lightningParticles)
+            {
+                lightningParticles.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLightning", SS2Bundle.Indev);
+            }
+            if (lightningLightRef)
+            {
+                lightningLightRef.color = new Color(.0f, .89f, .39f);
+            }
 
             //idletocharging
-            if (betweenProngsCore) betweenProngsCore.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
-            if (coreLightRef) coreLightRef.color = new Color(.0f, .89f, .39f);
+            if (betweenProngsCore)
+            {
+                betweenProngsCore.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
+            }
+            if (coreLightRef)
+            {
+                coreLightRef.color = new Color(.0f, .89f, .39f);
+            }
 
             //3DDebris
-            if (debris) debris.GetComponent<ParticleSystemRenderer>().trailMaterial = SS2Assets.LoadAsset<Material>("matEthExplosion", SS2Bundle.Indev);
+            if (debris)
+            {
+                debris.GetComponent<ParticleSystemRenderer>().trailMaterial = SS2Assets.LoadAsset<Material>("matEthExplosion", SS2Bundle.Indev);
+            }
 
             //charging effects
-            if (chargingRing) chargingRing.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPShockwave", SS2Bundle.Indev);
+            if (chargingRing)
+            {
+                chargingRing.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPShockwave", SS2Bundle.Indev);
+            }
 
             //center beam
-            if (loopLight) loopLight.color = new Color(.0f, .89f, .39f);
-            if (core) core.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
-            if (beam) beam.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLaser", SS2Bundle.Indev);
+            if (loopLight)
+            {
+                loopLight.color = new Color(.0f, .89f, .39f);
+            }
+            if (core)
+            {
+                core.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPFire", SS2Bundle.Indev);
+            }
+            if (beam)
+            {
+                beam.GetComponent<ParticleSystemRenderer>().material = SS2Assets.LoadAsset<Material>("matEthTPLaser", SS2Bundle.Indev);
+            }
 
             //indicator sprite
             //teleporterSprite.color = new Color(.0f, .89f, .39f);

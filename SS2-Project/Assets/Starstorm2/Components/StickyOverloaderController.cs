@@ -13,6 +13,7 @@ namespace SS2.Components
         {
             // The victim can die while the vine orb is in flight; nothing left to stick to
             if (!victimBody) return;
+
             var goop = GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("StickyOverloaderBomb", SS2Bundle.Items), victimBody.corePosition, Quaternion.identity);
             StickyOverloaderController bomba = goop.GetComponent<StickyOverloaderController>();
             bomba.TrySticking(victimBody, attackerBody);

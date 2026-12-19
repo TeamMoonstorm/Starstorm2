@@ -90,6 +90,7 @@ namespace SS2
 			PickupDef pickupDef = PickupCatalog.GetPickupDef(new PickupIndex(intPickupIndex));
 			// Not a pickup; the trade comparison below would throw
 			if (pickupDef == null) return;
+
 			if (this.interactor)
 			{
 				this.lastTradedItemIndex = pickupDef.itemIndex;

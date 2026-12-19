@@ -269,7 +269,8 @@ namespace SS2
                     Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.up);
                     // ShardStorm is only registered with beta content; otherwise its pickup is invalid and every player got an invisible "???" droplet, so drop the event's own shard instead.
                     PickupIndex drop = PickupCatalog.FindPickupIndex(SS2Content.Items.ShardStorm.itemIndex);
-                    if (PickupCatalog.GetPickupDef(drop) == null) drop = this.drop;
+                    if (PickupCatalog.GetPickupDef(drop) == null)
+                        drop = this.drop;
                     int i = 0;
                     while (i < playerCount)
                     {
