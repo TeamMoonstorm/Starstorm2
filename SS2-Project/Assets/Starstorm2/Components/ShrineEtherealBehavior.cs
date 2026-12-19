@@ -36,7 +36,7 @@ namespace SS2
             }
         }
 
-        public void OnDestroy()
+        public void OnDisable()
         {
             TeleporterInteraction.onTeleporterBeginChargingGlobal -= OnTeleporterBeginCharging;
         }
