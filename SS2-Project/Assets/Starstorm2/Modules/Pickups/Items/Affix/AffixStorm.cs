@@ -38,10 +38,10 @@ namespace SS2.Items
 
 
                     // FOR TESTING, JUST TO MAKE THEM STRONGER. MAKE A REAL EFFECT LATER(?)
-                    body.inventory.GiveItem(SS2Content.Items.BoostMovespeed, 25);
-                    body.inventory.GiveItem(SS2Content.Items.BoostCharacterSize, 20);
-                    body.inventory.GiveItem(RoR2Content.Items.BoostHp, 25);
-                    body.inventory.GiveItem(RoR2Content.Items.BoostAttackSpeed, 10);
+                    body.inventory.GiveItem(SS2Content.Items.BoostMovespeed, 15);
+                    body.inventory.GiveItem(SS2Content.Items.BoostCharacterSize, 25);
+                    body.inventory.GiveItem(RoR2Content.Items.BoostHp, 20);
+                    body.inventory.GiveItem(RoR2Content.Items.BoostAttackSpeed, 5);
                 }
 
                 // If something else is going to override death states, then we need to make a skilloverride equivalent system.

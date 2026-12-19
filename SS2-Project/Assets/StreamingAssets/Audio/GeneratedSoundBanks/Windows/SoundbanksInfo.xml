@@ -9,7 +9,7 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="866530374" Type="User" Language="SFX" Hash="{7BB96DFA-AA26-7F78-88D2-230653CB57BF}">
+		<SoundBank Id="866530374" Type="User" Language="SFX" Hash="{E8E46676-19AF-EDE7-42C1-ACDFCBC7B903}">
 			<ShortName>Starstorm2</ShortName>
 			<Path>Starstorm2.bnk</Path>
 			<Media>
@@ -20,6 +20,10 @@
 				<File Id="5091085" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>NemmandoSubmissionCharge.wav</ShortName>
 					<CachePath>SFX/NemmandoSubmissionCharge_874B2913.wem</CachePath>
+				</File>
+				<File Id="6164730" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_idle1.wav</ShortName>
+					<CachePath>SFX/rushrum_idle1_28044A83.wem</CachePath>
 				</File>
 				<File Id="14785789" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>ethactivate.wav</ShortName>
@@ -73,10 +77,6 @@
 					<ShortName>lamp_loop_start2.wav</ShortName>
 					<CachePath>SFX/lamp_loop_start2_28044A83.wem</CachePath>
 				</File>
-				<File Id="51700066" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>PF_NM_2.wav</ShortName>
-					<CachePath>SFX/PF_NM_2_28044A83.wem</CachePath>
-				</File>
 				<File Id="55113206" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_erraticgadget_02.wav</ShortName>
 					<CachePath>SFX/item_proc_erraticgadget_02_28044A83.wem</CachePath>
@@ -101,17 +101,25 @@
 					<ShortName>item_pickup_coffeebean_03.wav</ShortName>
 					<CachePath>SFX/item_pickup_coffeebean_03_28044A83.wem</CachePath>
 				</File>
-				<File Id="82598891" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>CyborgUtility.wav</ShortName>
-					<CachePath>SFX/CyborgUtility_874B2913.wem</CachePath>
+				<File Id="82936802" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_idle_laugh4.wav</ShortName>
+					<CachePath>SFX/rushrum_idle_laugh4_28044A83.wem</CachePath>
 				</File>
 				<File Id="83181747" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>cry1_v2.wav</ShortName>
 					<CachePath>SFX/cry1_v2_28044A83.wem</CachePath>
 				</File>
+				<File Id="83732315" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_spawn1.wav</ShortName>
+					<CachePath>SFX/rushrum_spawn1_28044A83.wem</CachePath>
+				</File>
 				<File Id="83880130" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_crypticsource_start.wav</ShortName>
 					<CachePath>SFX/item_crypticsource_start_28044A83.wem</CachePath>
+				</File>
+				<File Id="85090839" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_explode-03.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_explode-03_28044A83.wem</CachePath>
 				</File>
 				<File Id="86342755" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_droneOnKill_03.wav</ShortName>
@@ -128,6 +136,10 @@
 				<File Id="89003483" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_intoxicateHit_03.wav</ShortName>
 					<CachePath>SFX/item_proc_intoxicateHit_03_874B2913.wem</CachePath>
+				</File>
+				<File Id="97341024" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_04.wav</ShortName>
+					<CachePath>SFX/revolver_fire_04_28044A83.wem</CachePath>
 				</File>
 				<File Id="101209782" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_crypticsource_burst_01.wav</ShortName>
@@ -173,9 +185,9 @@
 					<ShortName>item_proc_swiftSkateboard_02.wav</ShortName>
 					<CachePath>SFX/item_proc_swiftSkateboard_02_874B2913.wem</CachePath>
 				</File>
-				<File Id="144766640" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>CyborgSpecialPlace.wav</ShortName>
-					<CachePath>SFX/CyborgSpecialPlace_874B2913.wem</CachePath>
+				<File Id="143798756" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_01.wav</ShortName>
+					<CachePath>SFX/revolver_fire_01_28044A83.wem</CachePath>
 				</File>
 				<File Id="148389898" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>chirr_step_03.wav</ShortName>
@@ -184,6 +196,10 @@
 				<File Id="162523517" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>pump1.wav</ShortName>
 					<CachePath>SFX/pump1_28044A83.wem</CachePath>
+				</File>
+				<File Id="173268757" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_shoot-02.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_shoot-02_28044A83.wem</CachePath>
 				</File>
 				<File Id="174116591" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>NemmandoChargeBeam.wav</ShortName>
@@ -200,6 +216,10 @@
 				<File Id="176429966" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>cry4.wav</ShortName>
 					<CachePath>SFX/cry4_28044A83.wem</CachePath>
+				</File>
+				<File Id="184684188" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_explode-02.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_explode-02_28044A83.wem</CachePath>
 				</File>
 				<File Id="190741910" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>283971483.wav</ShortName>
@@ -285,9 +305,17 @@
 					<ShortName>nemmandosaberhit.wav</ShortName>
 					<CachePath>SFX/nemmandosaberhit_874B2913.wem</CachePath>
 				</File>
+				<File Id="295176748" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>wMissileLaunch.wav</ShortName>
+					<CachePath>SFX/wMissileLaunch_28044A83.wem</CachePath>
+				</File>
 				<File Id="307841691" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>fuck2001.wav</ShortName>
 					<CachePath>SFX/fuck2001_28044A83.wem</CachePath>
+				</File>
+				<File Id="313321931" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_charge2.wav</ShortName>
+					<CachePath>SFX/rushrum_charge2_28044A83.wem</CachePath>
 				</File>
 				<File Id="320047585" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>pillarspawn.wav</ShortName>
@@ -325,6 +353,14 @@
 					<ShortName>nemmandoGashChargeC.wav</ShortName>
 					<CachePath>SFX/nemmandoGashChargeC_874B2913.wem</CachePath>
 				</File>
+				<File Id="357780119" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>UI_weather_alert_v2.wav</ShortName>
+					<CachePath>SFX/UI_weather_alert_v2_28044A83.wem</CachePath>
+				</File>
+				<File Id="365367081" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_footstep3.wav</ShortName>
+					<CachePath>SFX/rushrum_footstep3_28044A83.wem</CachePath>
+				</File>
 				<File Id="368397302" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_greaterBanner_01.wav</ShortName>
 					<CachePath>SFX/item_proc_greaterBanner_01_874B2913.wem</CachePath>
@@ -353,9 +389,9 @@
 					<ShortName>item_pickup_coffeebean_04.wav</ShortName>
 					<CachePath>SFX/item_pickup_coffeebean_04_28044A83.wem</CachePath>
 				</File>
-				<File Id="410466958" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>CyborgSecondary.wav</ShortName>
-					<CachePath>SFX/CyborgSecondary_874B2913.wem</CachePath>
+				<File Id="404859846" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_footstep2.wav</ShortName>
+					<CachePath>SFX/rushrum_footstep2_28044A83.wem</CachePath>
 				</File>
 				<File Id="415467812" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_guardamulet_03.wav</ShortName>
@@ -405,13 +441,29 @@
 					<ShortName>VoidAmbience2.wav</ShortName>
 					<CachePath>SFX/VoidAmbience2_874B2913.wem</CachePath>
 				</File>
+				<File Id="473717943" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_06.wav</ShortName>
+					<CachePath>SFX/revolver_fire_06_28044A83.wem</CachePath>
+				</File>
 				<File Id="475245607" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>primarydick1.wav</ShortName>
 					<CachePath>SFX/primarydick1_AB68FF68.wem</CachePath>
 				</File>
+				<File Id="475386721" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_spawn2.wav</ShortName>
+					<CachePath>SFX/rushrum_spawn2_28044A83.wem</CachePath>
+				</File>
 				<File Id="483753104" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_soulonkillPickup_01.wav</ShortName>
 					<CachePath>SFX/item_proc_soulonkillPickup_01_874B2913.wem</CachePath>
+				</File>
+				<File Id="501237402" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_03.wav</ShortName>
+					<CachePath>SFX/revolver_fire_03_28044A83.wem</CachePath>
+				</File>
+				<File Id="526129405" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_explode-04.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_explode-04_28044A83.wem</CachePath>
 				</File>
 				<File Id="530421127" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>WastelanderShoot3.wav</ShortName>
@@ -432,6 +484,10 @@
 				<File Id="559235054" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>nemmercshot2_3.wav</ShortName>
 					<CachePath>SFX/nemmercshot2_3_28044A83.wem</CachePath>
+				</File>
+				<File Id="568086342" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_explode.wav</ShortName>
+					<CachePath>SFX/rushrum_explode_28044A83.wem</CachePath>
 				</File>
 				<File Id="579606469" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_fireonequip_v2_01.wav</ShortName>
@@ -464,6 +520,18 @@
 				<File Id="608395035" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>185609577.wav</ShortName>
 					<CachePath>SFX/185609577_28044A83.wem</CachePath>
+				</File>
+				<File Id="611920055" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_05.wav</ShortName>
+					<CachePath>SFX/revolver_fire_05_28044A83.wem</CachePath>
+				</File>
+				<File Id="614083938" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_charge_01.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_charge_01_28044A83.wem</CachePath>
+				</File>
+				<File Id="622043795" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_charge_02.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_charge_02_28044A83.wem</CachePath>
 				</File>
 				<File Id="632799382" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>chirr_sprint_loop_04.wav</ShortName>
@@ -509,9 +577,9 @@
 					<ShortName>item_proc_intoxicateHit_02.wav</ShortName>
 					<CachePath>SFX/item_proc_intoxicateHit_02_874B2913.wem</CachePath>
 				</File>
-				<File Id="688307028" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>CyborgPrimary.wav</ShortName>
-					<CachePath>SFX/CyborgPrimary_874B2913.wem</CachePath>
+				<File Id="690920764" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>revolver_fire_02.wav</ShortName>
+					<CachePath>SFX/revolver_fire_02_28044A83.wem</CachePath>
 				</File>
 				<File Id="692098495" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>chirr_sprint_loop_02.wav</ShortName>
@@ -520,6 +588,14 @@
 				<File Id="694986444" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>bulletimpact.wav</ShortName>
 					<CachePath>SFX/bulletimpact_28044A83.wem</CachePath>
+				</File>
+				<File Id="707194499" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>item_use_magnet_dig.wav</ShortName>
+					<CachePath>SFX/item_use_magnet_dig_28044A83.wem</CachePath>
+				</File>
+				<File Id="714536331" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>superCharge.wav</ShortName>
+					<CachePath>SFX/superCharge_874B2913.wem</CachePath>
 				</File>
 				<File Id="717055938" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>ethidle2.wav</ShortName>
@@ -560,6 +636,10 @@
 				<File Id="768523229" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>secondaryhit.wav</ShortName>
 					<CachePath>SFX/secondaryhit_28044A83.wem</CachePath>
+				</File>
+				<File Id="789001145" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_charge_03.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_charge_03_28044A83.wem</CachePath>
 				</File>
 				<File Id="805104243" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>DecisiveStrike.wav</ShortName>
@@ -633,6 +713,10 @@
 					<ShortName>NemmandoSubmissionFire.wav</ShortName>
 					<CachePath>SFX/NemmandoSubmissionFire_874B2913.wem</CachePath>
 				</File>
+				<File Id="908159804" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>wChest1.wav</ShortName>
+					<CachePath>SFX/wChest1_28044A83.wem</CachePath>
+				</File>
 				<File Id="917171479" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>10841184.wav</ShortName>
 					<CachePath>SFX/10841184_28044A83.wem</CachePath>
@@ -665,6 +749,10 @@
 					<ShortName>draven_skin13_sfx_audio_47.wav</ShortName>
 					<CachePath>SFX/draven_skin13_sfx_audio_47_28044A83.wem</CachePath>
 				</File>
+				<File Id="953396280" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_idle2.wav</ShortName>
+					<CachePath>SFX/rushrum_idle2_28044A83.wem</CachePath>
+				</File>
 				<File Id="953880137" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_explodejump_v3_01.wav</ShortName>
 					<CachePath>SFX/item_proc_explodejump_v3_01_874B2913.wem</CachePath>
@@ -672,6 +760,10 @@
 				<File Id="965386340" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>utiltiygrabflyup.wav</ShortName>
 					<CachePath>SFX/utiltiygrabflyup_28044A83.wem</CachePath>
+				</File>
+				<File Id="971680702" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_footstep1.wav</ShortName>
+					<CachePath>SFX/rushrum_footstep1_28044A83.wem</CachePath>
 				</File>
 				<File Id="971891891" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_erraticgadget_chain_04.wav</ShortName>
@@ -689,13 +781,25 @@
 					<ShortName>NemmandoShoot1Crit.wav</ShortName>
 					<CachePath>SFX/NemmandoShoot1Crit_874B2913.wem</CachePath>
 				</File>
+				<File Id="988688764" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_charge1.wav</ShortName>
+					<CachePath>SFX/rushrum_charge1_28044A83.wem</CachePath>
+				</File>
 				<File Id="991143574" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>item_proc_moltencoin_02.wav</ShortName>
 					<CachePath>SFX/item_proc_moltencoin_02_28044A83.wem</CachePath>
 				</File>
 				<File Id="997055151" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>lamp_loop.wav</ShortName>
-					<CachePath>SFX/lamp_loop_28044A83.wem</CachePath>
+					<CachePath>SFX/lamp_loop_DBD11281.wem</CachePath>
+				</File>
+				<File Id="997294549" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_shoot-03.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_shoot-03_28044A83.wem</CachePath>
+				</File>
+				<File Id="1004062252" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>rushrum_spawn3.wav</ShortName>
+					<CachePath>SFX/rushrum_spawn3_28044A83.wem</CachePath>
 				</File>
 				<File Id="1004833416" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>chirr_step_05.wav</ShortName>
@@ -721,6 +825,10 @@
 					<ShortName>WastelanderShootIon2.wav</ShortName>
 					<CachePath>SFX/WastelanderShootIon2_874B2913.wem</CachePath>
 				</File>
+				<File Id="1036503094" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_shoot-01.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_shoot-01_28044A83.wem</CachePath>
+				</File>
 				<File Id="1037024320" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>chirr_sprint_loop_03.wav</ShortName>
 					<CachePath>SFX/chirr_sprint_loop_03_874B2913.wem</CachePath>
@@ -737,9 +845,9 @@
 					<ShortName>Augury\Lightning augury.wav</ShortName>
 					<CachePath>SFX/Augury/Lightning augury_28044A83.wem</CachePath>
 				</File>
-				<File Id="1050674871" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>CyborgSpecialTeleport.wav</ShortName>
-					<CachePath>SFX/CyborgSpecialTeleport_874B2913.wem</CachePath>
+				<File Id="1046234981" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>elite_purple_bomb_explode-01.wav</ShortName>
+					<CachePath>SFX/elite_purple_bomb_explode-01_28044A83.wem</CachePath>
 				</File>
 				<File Id="1057107243" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>sheathesound.wav</ShortName>
@@ -763,12 +871,12 @@
 				</ShareSets>
 			</Plugins>
 			<Events>
-				<Event Id="4040666791" Name="ActivateBloodTester" DurationType="OneShot" DurationMin="1.0714285" DurationMax="1.0714285">
+				<Event Id="4040666791" Name="ActivateBloodTester" MaxAttenuation="75" DurationType="OneShot" DurationMin="1.0714285" DurationMax="1.0714285">
 					<MediaRefs>
 						<MediaRef Id="581306615"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="202915568" Name="Augury" MaxAttenuation="600" DurationType="OneShot" DurationMin="13.502209" DurationMax="13.502209">
+				<Event Id="202915568" Name="Augury" MaxAttenuation="200" DurationType="OneShot" DurationMin="13.502209" DurationMax="13.502209">
 					<MediaRefs>
 						<MediaRef Id="878249463"/>
 					</MediaRefs>
@@ -821,7 +929,7 @@
 						<MediaRef Id="878826306"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2661831180" Name="ChirrLeafHit" MaxAttenuation="200" DurationType="OneShot" DurationMin="0.29450843" DurationMax="0.41976812">
+				<Event Id="2661831180" Name="ChirrLeafHit" MaxAttenuation="400" DurationType="OneShot" DurationMin="0.29450843" DurationMax="0.41976812">
 					<MediaRefs>
 						<MediaRef Id="190741910"/>
 						<MediaRef Id="241025732"/>
@@ -834,7 +942,7 @@
 						</ShareSets>
 					</PluginRefs>
 				</Event>
-				<Event Id="670255117" Name="ChirrSpitBombImpact" MaxAttenuation="200" DurationType="OneShot" DurationMin="5.3870416" DurationMax="5.3870416">
+				<Event Id="670255117" Name="ChirrSpitBombImpact" MaxAttenuation="400" DurationType="OneShot" DurationMin="5.3870416" DurationMax="5.3870416">
 					<MediaRefs>
 						<MediaRef Id="768523229"/>
 					</MediaRefs>
@@ -869,7 +977,7 @@
 						<MediaRef Id="1004833416"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="4180439307" Name="ChirrThrowHitGround" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.7357812" DurationMax="2.7357812">
+				<Event Id="4180439307" Name="ChirrThrowHitGround" MaxAttenuation="400" DurationType="OneShot" DurationMin="2.7357812" DurationMax="2.7357812">
 					<MediaRefs>
 						<MediaRef Id="88535758"/>
 					</MediaRefs>
@@ -885,43 +993,6 @@
 						<MediaRef Id="437301329"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2289766868" Name="CrypticSourceStage2" MaxAttenuation="200" DurationType="Infinite">
-					<MediaRefs>
-						<MediaRef Id="241685491"/>
-						<MediaRef Id="437301329"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="2289766869" Name="CrypticSourceStage3" MaxAttenuation="200" DurationType="Infinite">
-					<MediaRefs>
-						<MediaRef Id="241685491"/>
-						<MediaRef Id="437301329"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="3105092465" Name="CyborgPrimary" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.07277" DurationMax="1.2757456">
-					<MediaRefs>
-						<MediaRef Id="688307028"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="4193594557" Name="CyborgSecondary" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.31352" DurationMax="1.5620474">
-					<MediaRefs>
-						<MediaRef Id="410466958"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="1373732423" Name="CyborgSpecialPlace" MaxAttenuation="200" DurationType="OneShot" DurationMin="0.962979" DurationMax="1.1451815">
-					<MediaRefs>
-						<MediaRef Id="144766640"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="2734889455" Name="CyborgSpecialTeleport" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.6146262" DurationMax="3.109332">
-					<MediaRefs>
-						<MediaRef Id="1050674871"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="613000131" Name="CyborgUtility" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.7006795" DurationMax="2.0224602">
-					<MediaRefs>
-						<MediaRef Id="82598891"/>
-					</MediaRefs>
-				</Event>
 				<Event Id="3870731187" Name="DiaryLevelUp" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.0102267" DurationMax="1.0102267">
 					<MediaRefs>
 						<MediaRef Id="239656552"/>
@@ -935,7 +1006,7 @@
 						<MediaRef Id="1040351984"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="3698808448" Name="EtherealActivaGlobal" DurationType="OneShot" DurationMin="6.063857" DurationMax="6.424433">
+				<Event Id="3698808448" Name="EtherealActivaGlobal" MaxAttenuation="200" DurationType="OneShot" DurationMin="6.063857" DurationMax="6.424433">
 					<MediaRefs>
 						<MediaRef Id="14785789"/>
 					</MediaRefs>
@@ -945,7 +1016,7 @@
 						<MediaRef Id="14785789"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2401444224" Name="EtherealBell" DurationType="OneShot" DurationMin="5.004467" DurationMax="5.004467">
+				<Event Id="2401444224" Name="EtherealBell" MaxAttenuation="200" DurationType="OneShot" DurationMin="5.004467" DurationMax="5.004467">
 					<MediaRefs>
 						<MediaRef Id="808118117"/>
 					</MediaRefs>
@@ -985,7 +1056,7 @@
 						<MediaRef Id="1057107243"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1442912802" Name="ExecutionerExitSecondary" DurationType="OneShot" DurationMin="1.3248916" DurationMax="1.4199835">
+				<Event Id="1442912802" Name="ExecutionerExitSecondary" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.3248916" DurationMax="1.4199835">
 					<MediaRefs>
 						<MediaRef Id="641298055"/>
 					</MediaRefs>
@@ -1025,13 +1096,17 @@
 						<MediaRef Id="253409635"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="3396808549" Name="ExecutionerSupercharge" MaxAttenuation="200" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
+				<Event Id="3396808549" Name="ExecutionerSupercharge" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.6247845" DurationMax="3.6247845">
+					<MediaRefs>
+						<MediaRef Id="714536331"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="2830854628" Name="ExecutionerUtility" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.1351452" DurationMax="2.2621076">
 					<MediaRefs>
 						<MediaRef Id="423172737"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="3057152170" Name="FollowerCast" MaxAttenuation="150" DurationType="OneShot" DurationMin="2.4200728" DurationMax="2.5054166">
+				<Event Id="3057152170" Name="FollowerCast" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.4200728" DurationMax="2.5054166">
 					<MediaRefs>
 						<MediaRef Id="921835037"/>
 					</MediaRefs>
@@ -1048,17 +1123,17 @@
 					</MediaRefs>
 				</Event>
 				<Event Id="2787513641" Name="FollowerIdleStop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
-				<Event Id="134703416" Name="FollowerSpawn" MaxAttenuation="150" DurationType="OneShot" DurationMin="3.0621414" DurationMax="3.1701279">
+				<Event Id="134703416" Name="FollowerSpawn" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.0621414" DurationMax="3.1701279">
 					<MediaRefs>
 						<MediaRef Id="386587619"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2589904694" Name="FollowerVO" MaxAttenuation="150" DurationType="OneShot" DurationMin="3.039822" DurationMax="3.2205794">
+				<Event Id="2589904694" Name="FollowerVO" MaxAttenuation="100" DurationType="OneShot" DurationMin="3.039822" DurationMax="3.2205794">
 					<MediaRefs>
 						<MediaRef Id="398590803"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2901870699" Name="GreaterWarbanner" DurationType="OneShot" DurationMin="2.3400419" DurationMax="2.3400419">
+				<Event Id="2901870699" Name="GreaterWarbanner" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.3400419" DurationMax="2.3400419">
 					<MediaRefs>
 						<MediaRef Id="368397302"/>
 					</MediaRefs>
@@ -1075,17 +1150,17 @@
 						<MediaRef Id="953880137"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1316900923" Name="LampBullet" MaxAttenuation="150" DurationType="OneShot" DurationMin="1.087043" DurationMax="1.151682">
+				<Event Id="1316900923" Name="LampBullet" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.087043" DurationMax="1.151682">
 					<MediaRefs>
 						<MediaRef Id="657553960"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1573671621" Name="LampImpact" MaxAttenuation="150" DurationType="OneShot" DurationMin="0.7487405" DurationMax="0.7932629">
+				<Event Id="1573671621" Name="LampImpact" MaxAttenuation="400" DurationType="OneShot" DurationMin="0.7487405" DurationMax="0.7932629">
 					<MediaRefs>
 						<MediaRef Id="694986444"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2831146217" Name="Lightning_Augury" MaxAttenuation="500" DurationType="OneShot" DurationMin="9" DurationMax="9">
+				<Event Id="2831146217" Name="Lightning_Augury" MaxAttenuation="200" DurationType="OneShot" DurationMin="9" DurationMax="9">
 					<MediaRefs>
 						<MediaRef Id="1041292032"/>
 					</MediaRefs>
@@ -1267,7 +1342,7 @@
 						<MediaRef Id="438122999"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="4059362439" Name="PickupCoffeeBean" MaxAttenuation="50" DurationType="OneShot" DurationMin="0.15683334" DurationMax="0.918625">
+				<Event Id="4059362439" Name="PickupCoffeeBean" MaxAttenuation="75" DurationType="OneShot" DurationMin="0.15683334" DurationMax="0.918625">
 					<MediaRefs>
 						<MediaRef Id="69768090"/>
 						<MediaRef Id="404549038"/>
@@ -1275,21 +1350,75 @@
 						<MediaRef Id="850073584"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2871870429" Name="Play_ChirrCSS" DurationType="Infinite">
+				<Event Id="2871870429" Name="Play_ChirrCSS" MaxAttenuation="200" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="116836686"/>
 						<MediaRef Id="200815457"/>
 						<MediaRef Id="542275635"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2747610824" Name="Play_ChirrSpitBombLoop" MaxAttenuation="200" DurationType="Infinite">
+				<Event Id="2747610824" Name="Play_ChirrSpitBombLoop" MaxAttenuation="50" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="355414062"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="520359398" Name="Play_elite_poison_bomb_loop" MaxAttenuation="50" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="355414062"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2690080234" Name="Play_elite_purple_bomb_charge" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.9616458" DurationMax="2.031979">
+					<MediaRefs>
+						<MediaRef Id="614083938"/>
+						<MediaRef Id="622043795"/>
+						<MediaRef Id="789001145"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3446499761" Name="Play_elite_purple_bomb_explode" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.1448958" DurationMax="2.5650418">
+					<MediaRefs>
+						<MediaRef Id="85090839"/>
+						<MediaRef Id="184684188"/>
+						<MediaRef Id="526129405"/>
+						<MediaRef Id="1046234981"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3333327935" Name="Play_elite_purple_bomb_shoot" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.0199584" DurationMax="1.0199791">
+					<MediaRefs>
+						<MediaRef Id="173268757"/>
+						<MediaRef Id="997294549"/>
+						<MediaRef Id="1036503094"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3350077740" Name="Play_elite_purple_explosion" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.0199584" DurationMax="1.0199791">
+					<MediaRefs>
+						<MediaRef Id="173268757"/>
+						<MediaRef Id="997294549"/>
+						<MediaRef Id="1036503094"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="1371804952" Name="Play_ethereal_firePillar_loop" MaxAttenuation="200" DurationType="OneShot" DurationMin="12.654528" DurationMax="13.407005">
 					<MediaRefs>
 						<MediaRef Id="126950648"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1624772560" Name="Play_item_proc_armedBackpack" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.1639616" DurationMax="1.306503">
+					<MediaRefs>
+						<MediaRef Id="295176748"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3281564634" Name="Play_item_revolver_fire" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.1675495" DurationMax="1.6637849">
+					<MediaRefs>
+						<MediaRef Id="97341024"/>
+						<MediaRef Id="143798756"/>
+						<MediaRef Id="473717943"/>
+						<MediaRef Id="501237402"/>
+						<MediaRef Id="611920055"/>
+						<MediaRef Id="690920764"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4233032477" Name="Play_item_use_magnet_dig" MaxAttenuation="200" DurationType="OneShot" DurationMin="0.955805" DurationMax="0.955805">
+					<MediaRefs>
+						<MediaRef Id="707194499"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="3212416563" Name="Play_nemmerc_clone_spawn" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.41647" DurationMax="2.8736835">
@@ -1307,7 +1436,7 @@
 						<MediaRef Id="307841691"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1731428284" Name="Play_nemmerc_knife_impact" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.7163541" DurationMax="1.7163541">
+				<Event Id="1731428284" Name="Play_nemmerc_knife_impact" MaxAttenuation="400" DurationType="OneShot" DurationMin="1.7163541" DurationMax="1.7163541">
 					<MediaRefs>
 						<MediaRef Id="330789530"/>
 					</MediaRefs>
@@ -1330,11 +1459,6 @@
 				<Event Id="282242657" Name="Play_nemmerc_primary_fire2" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.432814" DurationMax="1.5624946">
 					<MediaRefs>
 						<MediaRef Id="559235054"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="282242656" Name="Play_nemmerc_primary_fire3" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.5875409" DurationMax="3.2600973">
-					<MediaRefs>
-						<MediaRef Id="51700066"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="1171975898" Name="Play_nemmerc_primary_reload" MaxAttenuation="200" DurationType="OneShot" DurationMin="0.71701014" DurationMax="0.8573043">
@@ -1369,13 +1493,55 @@
 						<MediaRef Id="594019862"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="263522455" Name="Play_Soft_Rain" DurationType="Infinite">
+				<Event Id="610217428" Name="Play_runshroom_charge" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.5044671" DurationMax="1.5044671">
+					<MediaRefs>
+						<MediaRef Id="313321931"/>
+						<MediaRef Id="988688764"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3490687111" Name="Play_runshroom_explode" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.4062585" DurationMax="1.4062585">
+					<MediaRefs>
+						<MediaRef Id="568086342"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1331158188" Name="Play_runshroom_idle_vo" MaxAttenuation="100" DurationType="OneShot" DurationMin="1.7575637" DurationMax="1.9739828">
+					<MediaRefs>
+						<MediaRef Id="6164730"/>
+						<MediaRef Id="82936802"/>
+						<MediaRef Id="953396280"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1059372549" Name="Play_runshroom_spawn" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.7008843" DurationMax="1.7098186">
+					<MediaRefs>
+						<MediaRef Id="83732315"/>
+						<MediaRef Id="475386721"/>
+						<MediaRef Id="1004062252"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1108501478" Name="Play_runshroom_step" MaxAttenuation="100" DurationType="OneShot" DurationMin="0.23557822" DurationMax="0.24038549">
+					<MediaRefs>
+						<MediaRef Id="365367081"/>
+						<MediaRef Id="404859846"/>
+						<MediaRef Id="971680702"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="263522455" Name="Play_Soft_Rain" MaxAttenuation="350" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="634982983"/>
 						<MediaRef Id="655304851"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1229124563" Name="Play_WayfarerBigLampLoop" MaxAttenuation="200" DurationType="OneShot" DurationMin="5.035714" DurationMax="5.035714">
+				<Event Id="1448182382" Name="Play_UI_buriedTreasure_unlock" MaxAttenuation="150" DurationType="OneShot" DurationMin="3.0046663" DurationMax="3.3726244">
+					<MediaRefs>
+						<MediaRef Id="908159804"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="581228574" Name="Play_UI_weather_alert" DurationType="OneShot" DurationMin="2.4625" DurationMax="2.4625">
+					<MediaRefs>
+						<MediaRef Id="357780119"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1229124563" Name="Play_WayfarerBigLampLoop" MaxAttenuation="350" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="997055151"/>
 					</MediaRefs>
@@ -1387,6 +1553,11 @@
 						<MediaRef Id="415467812"/>
 						<MediaRef Id="586302162"/>
 						<MediaRef Id="741171796"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3890594904" Name="ProcArmedBackpack" MaxAttenuation="200" DurationType="OneShot" DurationMin="1.1639616" DurationMax="1.306503">
+					<MediaRefs>
+						<MediaRef Id="295176748"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="3050313720" Name="ProcErraticGadgetChain" MaxAttenuation="200" DurationType="OneShot" DurationMin="0.61084" DurationMax="0.8959601">
@@ -1423,14 +1594,9 @@
 						<MediaRef Id="1061145637"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2808251015" Name="RefabricatorAction" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.0868933" DurationMax="3.0868933">
+				<Event Id="2808251015" Name="RefabricatorAction" MaxAttenuation="150" DurationType="OneShot" DurationMin="3.0868933" DurationMax="3.0868933">
 					<MediaRefs>
 						<MediaRef Id="379909187"/>
-					</MediaRefs>
-				</Event>
-				<Event Id="159540939" Name="RemunerationSpawn" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.0944445" DurationMax="2.0944445">
-					<MediaRefs>
-						<MediaRef Id="28672179"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="3276263843" Name="RemunerationSpawn2" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.0944445" DurationMax="2.0944445">
@@ -1460,6 +1626,7 @@
 				</Event>
 				<Event Id="3156814475" Name="Stop_ChirrCSS" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="1032313774" Name="Stop_ChirrSpitBombLoop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
+				<Event Id="2783428244" Name="Stop_elite_poison_bomb_loop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="2875515542" Name="Stop_ethereal_firePillar_loop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="4234730185" Name="Stop_Soft_Rain" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="1422521957" Name="Stop_WayfarerBigLampLoop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
@@ -1481,7 +1648,7 @@
 						<MediaRef Id="83880130"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2533932213" Name="VoidAmbient" DurationType="OneShot" DurationMin="12.43805" DurationMax="15.329093">
+				<Event Id="2533932213" Name="VoidAmbient" MaxAttenuation="200" DurationType="OneShot" DurationMin="12.43805" DurationMax="15.329093">
 					<MediaRefs>
 						<MediaRef Id="471547935"/>
 						<MediaRef Id="603837612"/>
@@ -1508,23 +1675,23 @@
 						<MediaRef Id="1027913659"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2495495812" Name="WayfarerAttack" MaxAttenuation="200" DurationType="OneShot" DurationMin="5.712443" DurationMax="7.197227">
+				<Event Id="2495495812" Name="WayfarerAttack" MaxAttenuation="350" DurationType="OneShot" DurationMin="5.712443" DurationMax="7.197227">
 					<MediaRefs>
 						<MediaRef Id="954426"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1568555694" Name="WayfarerBigLampDeath" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.4821315" DurationMax="3.6696372">
+				<Event Id="1568555694" Name="WayfarerBigLampDeath" MaxAttenuation="350" DurationType="OneShot" DurationMin="3.4821315" DurationMax="3.6696372">
 					<MediaRefs>
 						<MediaRef Id="69534286"/>
 						<MediaRef Id="449328052"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2635526886" Name="WayfarerDeath" MaxAttenuation="200" DurationType="OneShot" DurationMin="2.7933333" DurationMax="2.7933333">
+				<Event Id="2635526886" Name="WayfarerDeath" MaxAttenuation="350" DurationType="OneShot" DurationMin="2.7933333" DurationMax="2.7933333">
 					<MediaRefs>
 						<MediaRef Id="116580580"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="808131589" Name="WayfarerEndBigLamp" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.4419727" DurationMax="3.5223129">
+				<Event Id="808131589" Name="WayfarerEndBigLamp" MaxAttenuation="350" DurationType="OneShot" DurationMin="3.4419727" DurationMax="3.5223129">
 					<MediaRefs>
 						<MediaRef Id="17062297"/>
 						<MediaRef Id="435657582"/>
@@ -1536,23 +1703,23 @@
 					</MediaRefs>
 				</Event>
 				<Event Id="3127064350" Name="WayfarerIdleStop" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
-				<Event Id="3741535224" Name="WayfarerRaiseBigLamp" MaxAttenuation="200" DurationType="OneShot" DurationMin="5.147324" DurationMax="5.1607256">
+				<Event Id="3741535224" Name="WayfarerRaiseBigLamp" MaxAttenuation="350" DurationType="OneShot" DurationMin="5.147324" DurationMax="5.1607256">
 					<MediaRefs>
 						<MediaRef Id="220308178"/>
 						<MediaRef Id="944222157"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1131808197" Name="WayfarerSpawn" MaxAttenuation="200" DurationType="OneShot" DurationMin="3.4881942" DurationMax="3.6112053">
+				<Event Id="1131808197" Name="WayfarerSpawn" MaxAttenuation="350" DurationType="OneShot" DurationMin="3.4881942" DurationMax="3.6112053">
 					<MediaRefs>
 						<MediaRef Id="83181747"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="3514444044" Name="WayfarerStartBigLamp" MaxAttenuation="200" DurationType="OneShot" DurationMin="4.718753" DurationMax="4.718753">
+				<Event Id="3514444044" Name="WayfarerStartBigLamp" MaxAttenuation="350" DurationType="OneShot" DurationMin="4.718753" DurationMax="4.718753">
 					<MediaRefs>
 						<MediaRef Id="49638076"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="2393435613" Name="WayfarerVO" MaxAttenuation="200" DurationType="OneShot" DurationMin="0" DurationMax="5.0060005">
+				<Event Id="2393435613" Name="WayfarerVO" MaxAttenuation="350" DurationType="OneShot" DurationMin="0" DurationMax="5.0060005">
 					<MediaRefs>
 						<MediaRef Id="176429966"/>
 						<MediaRef Id="584826101"/>
@@ -1563,9 +1730,9 @@
 				<GameParameter Id="3673881719" Name="Volume_SFX"/>
 			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{02E1E83D-E60D-A3E1-D579-2D42656D33FF}">
-			<ShortName>SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2Init</ShortName>
-			<Path>SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2SS2Init.bnk</Path>
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{238A863C-9A65-4655-33F0-BC570D4AEE6E}">
+			<ShortName>SS2SS2SS2SS2SS2Init</ShortName>
+			<Path>SS2SS2SS2SS2SS2Init.bnk</Path>
 			<Plugins>
 				<AudioDevices>
 					<Plugin Id="2317455096" Name="No_Output" LibName="No Output" LibId="11862023"/>
@@ -1597,7 +1764,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2545819644" Type="User" Language="SFX" Hash="{520F5BEF-A7EE-C2C3-883D-1450B9FFF12B}">
+		<SoundBank Id="2545819644" Type="User" Language="SFX" Hash="{EADD3F64-4A5A-7817-84AE-716B06DF80D2}">
 			<ShortName>SS2Music</ShortName>
 			<Path>SS2Music.bnk</Path>
 			<Media>
@@ -1760,5 +1927,5 @@
 			</StateGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{EFC6165B-491A-D897-6E72-E1B021D6F470}</FileHash>
+	<FileHash>{758D4D4A-3E96-5D82-09E7-2DA453B6227F}</FileHash>
 </SoundBanksInfo>

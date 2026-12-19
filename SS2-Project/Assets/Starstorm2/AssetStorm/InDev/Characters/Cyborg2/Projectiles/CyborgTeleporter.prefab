@@ -1,5 +1,64 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &594407526428230374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8023916571521122479}
+  - component: {fileID: 1060881385714247484}
+  - component: {fileID: 6511704612567301444}
+  m_Layer: 15
+  m_Name: Highlighter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8023916571521122479
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594407526428230374}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7685341893724738095}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1060881385714247484
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594407526428230374}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6511704612567301444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594407526428230374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -10805909, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  customColor: {r: 0, g: 1, b: 0.60588074, a: 1}
 --- !u!1 &3082522374595834180
 GameObject:
   m_ObjectHideFlags: 0
@@ -27,6 +86,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7685341893724738095}
   m_Father: {fileID: 3812967791171488419}
@@ -45,6 +105,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 1
+  resetOnAwake: 1
+  resetOnReady: 0
+  resetOnDisable: 0
+  useUnscaledTime: 0
   curveX:
     serializedVersion: 2
     m_Curve:
@@ -142,6 +206,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   timeMax: 1
+  ignoreResetOnEnable: 0
+  loop: 0
+  playOnlyWhenReady: 0
 --- !u!1 &4620919980068292508
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +237,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3812967791171488419}
   m_RootOrder: 2
@@ -231,7 +299,9 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 30, y: 30, z: 30}
-  m_Children: []
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8023916571521122479}
   m_Father: {fileID: 5904956839830464160}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -254,10 +324,12 @@ MeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -282,6 +354,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &5185293872809746101
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +383,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3812967791171488419}
   m_RootOrder: 3
@@ -383,6 +457,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3637854596112923469}
   - {fileID: 5904956839830464160}
@@ -466,6 +541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &7914846803460764372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,14 +557,27 @@ MonoBehaviour:
   catalogIndex: -1
   ghostPrefab: {fileID: 3919380947226207966, guid: 9f2ccca43a6411a41bd45d7ed73097db,
     type: 3}
+  ghostPrefabAddress:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
+  authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
+  localCollisionHappened: 0
   procCoefficient: 1
+  combo: 0
+  ghostDisplacementDecayDuration: 0.75
+  CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &3764736135730988002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,6 +619,10 @@ MonoBehaviour:
   positionTransmitInterval: 0.033333335
   interpolationFactor: 1
   allowClientsideCollision: 0
+  checkForLocalPlayerAuthority: 0
+  singletonArrayIndex: -1
+  serverPosition: {x: 0, y: 0, z: 0}
+  serverRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &8541194685301945754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -544,10 +637,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stickSoundString: 
   stickParticleSystem: []
+  ignoreImpact: 0
   ignoreCharacters: 1
   ignoreWorld: 0
+  ignoreProjectiles: 0
+  ignoreDeadCharacters: 0
   alignNormals: 0
+  attachToCharacter: 0
+  invertNormal: 0
+  ignoreSteepSlopes: 0
+  disableNetworkTransformOnStick: 0
+  detachOnStuckHurtboxDisabled: 0
+  distanceFromGround: -1
   stickEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  detachEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &-1813405750180765351
@@ -606,6 +711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   localTorque: {x: 6000, y: 6000, z: 6000}
   randomize: 1
+  forceModeToApply: 0
 --- !u!114 &914602251032593278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -621,6 +727,7 @@ MonoBehaviour:
   blinkFrequency: 20
   delayBeforeBeginningBlinking: 1.5
   blinkingRootObject: {fileID: 3632212051023304528}
+  resetOnEnable: 0
 --- !u!114 &1235549754574178143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -635,6 +742,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 1458198767516364851}
   antiGravityCoefficient: 1
+  useCurve: 0
+  duration: 0
+  antiGravityCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &3633679160831547199
 PrefabInstance:
   m_ObjectHideFlags: 0

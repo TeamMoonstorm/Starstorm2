@@ -11,14 +11,14 @@ namespace SS2.Components
     {
         private ProjectileController controller;
         private GameObject owner;
-		private CharacterBody ownerBody;
+        private CharacterBody ownerBody;
         private ProjectileTeleporterOwnership ownership;
-		public float teleportRadius = 10f;
-		public Transform indicatorStartTransform;
-		private float stopwatch;
-		private bool hasTeleported;
+        public float teleportRadius = 10f;
+        public Transform indicatorStartTransform;
+        private float stopwatch;
+        private bool hasTeleported;
 
-		private static float funnyNumber = 0.5f;
+        private static float funnyNumber = 0.5f;
         void Start()
         {
             this.controller = base.GetComponent<ProjectileController>();
@@ -27,7 +27,14 @@ namespace SS2.Components
             {
                 this.ownership = this.owner.AddComponent<ProjectileTeleporterOwnership>();
                 this.ownership.teleporter = this;
-				ownerBody = owner.GetComponent<CharacterBody>();
+                ownerBody = owner.GetComponent<CharacterBody>();
+            }
+
+            var highlighter = GetComponentInChildren<UnseenHandIndicator>();
+            if (highlighter)
+            {
+                highlighter.caster = ownerBody;
+                highlighter.teamMask = TeamMask.GetUnprotectedTeams(controller.teamFilter.teamIndex);
             }
         }
 
@@ -35,31 +42,31 @@ namespace SS2.Components
         {
             if(indicatorStartTransform && owner)
             {
-				indicatorStartTransform.position = owner.transform.position;
+                indicatorStartTransform.position = owner.transform.position;
             }
         }
-		public Vector3 GetSafeTeleportPosition()
+        public Vector3 GetSafeTeleportPosition()
         {
             //lol
             return base.transform.position;
         }
         public void OnTeleport(Vector3 startPosition)
         {
-			Destroy(base.gameObject);
-			if (!this.owner) return;
+            Destroy(base.gameObject);
+            if (!this.owner) return;
 
-			if(NetworkServer.active)
+            if(NetworkServer.active)
             {
-				SphereSearch search = new SphereSearch();
-				search.radius = teleportRadius;
-				search.origin = base.transform.position;
-				search.mask = LayerIndex.entityPrecise.mask;
-				TeamMask mask = TeamMask.GetUnprotectedTeams(this.controller.teamFilter.teamIndex);
-				HurtBox[] hurtBoxes = search.RefreshCandidates().FilterCandidatesByHurtBoxTeam(mask).FilterCandidatesByDistinctHurtBoxEntities().GetHurtBoxes();
+                SphereSearch search = new SphereSearch();
+                search.radius = teleportRadius;
+                search.origin = base.transform.position;
+                search.mask = LayerIndex.entityPrecise.mask;
+                TeamMask mask = TeamMask.GetUnprotectedTeams(this.controller.teamFilter.teamIndex);
+                HurtBox[] hurtBoxes = search.RefreshCandidates().FilterCandidatesByHurtBoxTeam(mask).FilterCandidatesByDistinctHurtBoxEntities().GetHurtBoxes();
 
-				for(int i = 0; i < hurtBoxes.Length; i++)
+                for(int i = 0; i < hurtBoxes.Length; i++)
                 {
-					if(hurtBoxes[i].healthComponent)
+                    if(hurtBoxes[i].healthComponent)
                     {
                         CharacterBody body = hurtBoxes[i].healthComponent.body;
                         Vector3 offset = body.footPosition - base.transform.position;
@@ -69,8 +76,8 @@ namespace SS2.Components
                             dest = hit.point;
                         }
                         EffectManager.SimpleEffect(SS2Assets.LoadAsset<GameObject>("TeleportDashEffect", SS2Bundle.Indev), body.corePosition, Quaternion.LookRotation(dest - body.corePosition), true);
-					
-						TeleportHelper.TeleportBody(body, dest);
+                    
+                        TeleportHelper.TeleportBody(body, dest);
                         SetStateOnHurt setStateOnHurt = body.GetComponent<SetStateOnHurt>();
                         if(setStateOnHurt)
                         {
@@ -90,19 +97,19 @@ namespace SS2.Components
                                 temporaryOverlay2.AddToCharacterModel(modelTransform.GetComponent<CharacterModel>());
                             }
                         }
-					}
-						
+                    }
+                        
                 }
-				
-			}
+                
+            }
 
-			//vfx
-			//sound
-			//teleporter anim??
-		}
+            //vfx
+            //sound
+            //teleporter anim??
+        }
 
 
-		public class ProjectileTeleporterOwnership : MonoBehaviour
+        public class ProjectileTeleporterOwnership : MonoBehaviour
         {
             public TeleporterProjectile teleporter;
             private SkillDef teleportSkillDef;

@@ -58,7 +58,7 @@ namespace EntityStates.AffixStorm
         {
 			return InterruptPriority.Death;
         }
-		public static float duration = 0.5f;
+		public static float duration = 1f;
 
 		public static GameObject spawnBrightEffectPrefab;
 		public static GameObject spawnEffectPrefab;

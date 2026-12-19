@@ -29,7 +29,7 @@ namespace SS2.UI
 		public void ShowInfo(MPButton button, PickupDef pickupDef)
 		{
 			InspectInfo info = pickupDef;
-			if(pickupDef != null)
+			if(pickupDef != null && inspectPanelController != null)
             {
 				info.MarkForceShowInfo();
 				this.inspectPanelController.Show(info, withSidecar);

@@ -14,13 +14,13 @@ namespace EntityStates.Pyro
         private static float procCoefficient = 1f;
         private static float force = 400f;
 
-        private static float minChargeUpwardVelocity = 20f;
+        private static float minChargeUpwardVelocity = 17f;
         private static float maxChargeUpwardVelocity = 44f;
         private static float minChargeForwardVelocity = 3f;
         private static float maxChargeForwardVelocity = 1f;
         private static float duration = 0.3f;
 
-        private static string enterSoundString = "";
+        private static string enterSoundString = "Play_pyro_shift_jump";
         public static GameObject launchEffectPrefab;
 
         private static float airControl = 0.15f;
@@ -35,6 +35,7 @@ namespace EntityStates.Pyro
             base.OnEnter();
             characterMotor.Motor.ForceUnground();
             characterMotor.velocity = Vector3.zero;
+            //Util.PlaySound(enterSoundString, gameObject);
 
             if (isAuthority)
             {

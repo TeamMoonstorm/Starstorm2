@@ -49,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 0
   resetOnAwake: 1
+  resetOnReady: 0
   resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
@@ -150,6 +151,7 @@ MonoBehaviour:
   timeMax: 0.1
   ignoreResetOnEnable: 0
   loop: 0
+  playOnlyWhenReady: 0
 --- !u!114 &4355345387820476057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,7 +273,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 2
   randomSeed: 0
@@ -5076,6 +5078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &5020661841804197829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5090,14 +5093,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   catalogIndex: -1
   ghostPrefab: {fileID: 0}
-  ghostPrefabReference:
+  ghostPrefabAddress:
     m_AssetGUID: 
     m_SubObjectName: 
     m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 1
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
@@ -5105,7 +5111,9 @@ MonoBehaviour:
   localCollisionHappened: 0
   procCoefficient: 1
   combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &2560829006886464098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5141,6 +5149,7 @@ MonoBehaviour:
     damageType: 128
     damageTypeExtended: 0
     damageSource: 2
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!54 &2773260646596719618
@@ -5192,13 +5201,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stickSoundString: 
   stickParticleSystem: []
+  ignoreImpact: 0
   ignoreCharacters: 0
   ignoreWorld: 0
+  ignoreProjectiles: 0
+  ignoreDeadCharacters: 0
   alignNormals: 1
+  attachToCharacter: 0
   invertNormal: 0
   ignoreSteepSlopes: 0
+  disableNetworkTransformOnStick: 0
+  detachOnStuckHurtboxDisabled: 0
   distanceFromGround: -1
   stickEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  detachEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &5695767047908406458
@@ -5466,6 +5484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   useOverallCurveOnly: 0
   resetOnAwake: 1
+  resetOnReady: 0
   resetOnDisable: 0
   useUnscaledTime: 0
   curveX:
@@ -5567,6 +5586,7 @@ MonoBehaviour:
   timeMax: 0.1
   ignoreResetOnEnable: 0
   loop: 0
+  playOnlyWhenReady: 0
 --- !u!114 &6240523700801811838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5660,6 +5680,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 1
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -5707,6 +5729,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 0
   disableOnEnd: 1
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -5924,7 +5948,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 2
   randomSeed: 0
@@ -10790,6 +10814,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 1
   disableOnEnd: 0
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:
@@ -10837,6 +10863,8 @@ MonoBehaviour:
   pauseTime: 0
   destroyOnEnd: 0
   disableOnEnd: 1
+  disableObjectOnEnd: 0
+  resetOnEnable: 0
   time: 0
   initialyEnabled: 0
   OnFinished:

@@ -30,7 +30,7 @@ namespace EntityStates.Pyro
         private bool hasBegunFlamethrower;
 
         private static float heatCostPerSecond = 20f;
-        public static float tickProcCoefficient;
+        private static float tickProcCoefficient = 0.3f;
         private static float damageCoefficientPerSecond = 4.51f;
         public static float recoilForce;
         public static float force;
@@ -44,9 +44,11 @@ namespace EntityStates.Pyro
         public static GameObject flameEffectPrefab;
         public static GameObject crosshairPrefab;
 
-        private static string startFireSoundLoopString = "Play_pyro_primary_loop";
-        private static string stopFireSoundLoopString = "Stop_pyro_primary_loop";
-        private static string exitSoundString = "Play_pyro_primary_end";
+        private static string enterSoundString = "";
+        private static string startFireSoundString = "Play_pyro_m2_start";
+        private static string startFireSoundLoopString = "Play_pyro_m2_loop";
+        private static string stopFireSoundLoopString = "Stop_pyro_m2_loop";
+        private static string exitSoundString = "Play_pyro_m2_stop";
 
         private GameObject effectInstance;
 
@@ -88,6 +90,7 @@ namespace EntityStates.Pyro
             entryDuration = baseEntryDuration / attackSpeedStat;
             fireInterval = baseFireInterval / attackSpeedStat;
 
+            Util.PlaySound(enterSoundString, gameObject);
             PlayCrossfade("Gesture, Override", "FireSecondary", 0.1f);
             StartAimMode();
 
@@ -167,6 +170,7 @@ namespace EntityStates.Pyro
                 if (!hasBegunFlamethrower)
                 {
                     hasBegunFlamethrower = true;
+                    Util.PlaySound(startFireSoundString, gameObject);
                     Util.PlaySound(startFireSoundLoopString, gameObject);
                     effectInstance = GameObject.Instantiate(flameEffectPrefab, childLocator.FindChild(muzzleString));
                     effectInstance.transform.forward = inputBank.aimDirection;
