@@ -23,6 +23,9 @@
             * As Chirr, complete a teleporter event where every boss dies with a stack of Insecticide poison.
     * Reworked Isopod's achievement to no longer require SOTV.
         * As Chirr, keep an Elder Lemurian airborne for 9 seconds.
+### 0.6.50
+* 0.7 Beta
+    * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage
 
 ### 0.6.49
 * General
@@ -32,6 +35,9 @@
     * Marked Duplicator Drones, Shock Drones, Followers and Archer Bugs as isFlier which should fix AI issues
 * Survivors
     * Nemesis Commando can now read the N'Tormat alongside everyone else
+* 0.7 Beta
+    * Ethereal Saplings should now be networked again
+    * Networked Pedestals
 
 ### 0.6.48
 * General

@@ -81,6 +81,10 @@ namespace SS2.Components
 
         public void DropItems()
         {
+            // The model (and its PickupPivot) can be destroyed before the death state gets here; drop from the mimic itself so the stolen items still come out.
+            if (!pickupPivot)
+                pickupPivot = transform;
+
             var temp = pickupPivot.position;
             EffectData effectData = new EffectData
             {

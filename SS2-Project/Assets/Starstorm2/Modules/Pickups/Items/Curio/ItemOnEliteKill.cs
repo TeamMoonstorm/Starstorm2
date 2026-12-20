@@ -16,7 +16,9 @@ namespace SS2.Items
             GlobalEventManager.onCharacterDeathGlobal += OnCharacterDeathGlobal;
             Run.onRunStartGlobal += (run) =>
             {
-                dropRng = new Xoroshiro128Plus(run.treasureRng.nextUlong);
+                // Run's RNGs only exist on the server; throwing here would also skip every later onRunStartGlobal subscriber on clients.
+                if (NetworkServer.active)
+                    dropRng = new Xoroshiro128Plus(run.treasureRng.nextUlong);
             };
         }
         private void OnCharacterDeathGlobal(DamageReport damageReport)

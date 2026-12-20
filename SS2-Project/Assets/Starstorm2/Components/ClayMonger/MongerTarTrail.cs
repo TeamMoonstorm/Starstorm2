@@ -42,7 +42,9 @@ namespace SS2.Components
 
         private void OnDisable()
         {
-            MongerTarTrailManager.instance.RemoveMonger(this);   
+            // The manager clears instance in its own OnDisable and can go first when the run ends
+            if (MongerTarTrailManager.instance)
+                MongerTarTrailManager.instance.RemoveMonger(this);
         }
 
         private void OnDestroy()

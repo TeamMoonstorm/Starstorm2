@@ -88,7 +88,10 @@ namespace SS2
 		public void BeginTrading(int intPickupIndex)
 		{
 			PickupDef pickupDef = PickupCatalog.GetPickupDef(new PickupIndex(intPickupIndex));
-			if (pickupDef != null && this.interactor)
+			// Not a pickup; the trade comparison below would throw
+			if (pickupDef == null) return;
+
+			if (this.interactor)
 			{
 				this.lastTradedItemIndex = pickupDef.itemIndex;
 				CharacterBody component = this.interactor.GetComponent<CharacterBody>();
@@ -103,7 +106,8 @@ namespace SS2
 			}
 			foreach(TradeDef trade in trades) // temp ///////////////////////////////////////////////////////////////////////////////////
             {
-				if(trade.desiredItem.itemIndex == pickupDef.itemIndex)
+				// Trades whose item is disabled have no desiredItem
+				if(trade && trade.desiredItem && trade.desiredItem.itemIndex == pickupDef.itemIndex)
                 {
 					Transform dropTransform = this.dropTransform ? this.dropTransform : base.transform;
 					GenericPickupController.CreatePickupInfo createPickupInfo = new GenericPickupController.CreatePickupInfo

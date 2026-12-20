@@ -190,8 +190,12 @@ namespace SS2.Components
         {
             InstantiateEffect();         
             this.SetEffectIntensity(this.effectIntensity);
-            timeRng = new Xoroshiro128Plus(Run.instance.stageRng.nextUlong);
-            treasureRng = new Xoroshiro128Plus(Run.instance.stageRng.nextUlong);
+            // Run's RNGs only exist on the server, where these are rolled; clients keep the default seed.
+            if (NetworkServer.active)
+            {
+                timeRng = new Xoroshiro128Plus(Run.instance.stageRng.nextUlong);
+                treasureRng = new Xoroshiro128Plus(Run.instance.stageRng.nextUlong);
+            }
 #if DEBUG
             shouldShowObjective = true;
 #endif

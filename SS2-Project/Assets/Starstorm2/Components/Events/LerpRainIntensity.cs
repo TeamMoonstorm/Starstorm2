@@ -13,6 +13,12 @@ namespace SS2.Components
         private float startIntensity;
         private void Awake()
         {
+            // Without a volume with rain there's nothing to lerp; Start and FixedUpdate would throw too.
+            if (!postProcessVolume || !postProcessVolume.profile || !postProcessVolume.profile.HasSettings<SobelRain>())
+            {
+                enabled = false;
+                return;
+            }
             rainIntensity = postProcessVolume.profile.GetSetting<SobelRain>().rainIntensity;
         }
 
