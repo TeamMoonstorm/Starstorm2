@@ -14,15 +14,22 @@ namespace SS2
         public PurchaseInteraction purchaseInteraction; 
         [SerializeField] 
         public HologramProjector valueProjector;
-        
-        public void Start() 
-        { 
-            purchaseInteraction = GetComponent<PurchaseInteraction>(); 
-            purchaseInteraction.onDetailedPurchaseServer.AddListener(ActivateEtherealTerminal); 
-            if(NetworkServer.active)
-                TeleporterInteraction.onTeleporterBeginChargingGlobal += CallRpcDisable; 
-            childLocator = GetComponent<ChildLocator>(); 
-            
+
+        [SyncVar(hook = nameof(OnShrineEnabledChanged))]
+        private bool shrineEnabled = true;
+
+        // Awake rather than Start so childLocator is set before OnStartClient
+        public void Awake()
+        {
+            purchaseInteraction = GetComponent<PurchaseInteraction>();
+            childLocator = GetComponent<ChildLocator>();
+        }
+
+        public void Start()
+        {
+            purchaseInteraction.onDetailedPurchaseServer.AddListener(ActivateEtherealTerminal);
+            TeleporterInteraction.onTeleporterBeginChargingGlobal += OnTeleporterBeginCharging;
+
             if (valueProjector)
             {
                 valueProjector.contentProvider = this;
@@ -31,40 +38,65 @@ namespace SS2
 
         public void OnDisable()
         {
-            TeleporterInteraction.onTeleporterBeginChargingGlobal -= CallRpcDisable; 
+            TeleporterInteraction.onTeleporterBeginChargingGlobal -= OnTeleporterBeginCharging;
         }
 
-        private void CallRpcDisable(TeleporterInteraction obj)
+        // Late joiners get the SyncVar without its hook, so apply the disabled look without the one-off effects
+        public override void OnStartClient()
         {
-            RpcDisableShrine(false);
-        }
-
-        [ClientRpc]
-        private void RpcDisableShrine(bool activateVFX)
-        {
-            if (!childLocator) return;
-
-            if (activateVFX)
+            if (!shrineEnabled)
             {
-                childLocator.FindChild("Burst").gameObject.SetActive(true); 
-                gameObject.GetComponent<ShakeEmitter>()?.StartShake(); 
+                UpdateVisuals(false);
+            }
+        }
+
+        private void OnTeleporterBeginCharging(TeleporterInteraction teleporter)
+        {
+            if (NetworkServer.active)
+            {
+                DisableShrine();
+            }
+        }
+
+        [Server]
+        private void DisableShrine()
+        {
+            if (!shrineEnabled)
+            {
+                return;
             }
 
-            childLocator.FindChild("Particles").gameObject.SetActive(false); 
-            childLocator.FindChild("Symbol").gameObject.SetActive(false); 
+            shrineEnabled = false;
             purchaseInteraction.SetAvailable(false);
         }
 
-        private void ActivateEtherealTerminal(CostTypeDef.PayCostContext payCostContext, CostTypeDef.PayCostResults payCostResults) 
-        { 
-            purchaseInteraction.SetAvailable(false);
-            
-            if (childLocator) 
-            { 
-                childLocator.FindChild("Symbol").gameObject.SetActive(false); 
-            } 
-            
-            RpcDisableShrine(true);
+        private void OnShrineEnabledChanged(bool newShrineEnabled)
+        {
+            shrineEnabled = newShrineEnabled;
+            if (!shrineEnabled)
+            {
+                UpdateVisuals(true);
+            }
+        }
+
+        private void UpdateVisuals(bool playEffects)
+        {
+            if (playEffects)
+            {
+                gameObject.GetComponent<ShakeEmitter>()?.StartShake();
+            }
+
+            if (childLocator)
+            {
+                childLocator.FindChild("Burst").gameObject.SetActive(playEffects);
+                childLocator.FindChild("Particles").gameObject.SetActive(false);
+                childLocator.FindChild("Symbol").gameObject.SetActive(false);
+            }
+        }
+
+        private void ActivateEtherealTerminal(CostTypeDef.PayCostContext payCostContext, CostTypeDef.PayCostResults payCostResults)
+        {
+            DisableShrine();
 
             if (TeleporterUpgradeController.instance) 
                 TeleporterUpgradeController.instance.UpgradeEthereal(); 

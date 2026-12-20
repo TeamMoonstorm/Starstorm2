@@ -11,6 +11,9 @@ namespace SS2.Components
     {
         public static void TrySpawnBomb(CharacterBody victimBody, CharacterBody attackerBody)
         {
+            // The victim can die while the vine orb is in flight; nothing left to stick to
+            if (!victimBody) return;
+
             var goop = GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("StickyOverloaderBomb", SS2Bundle.Items), victimBody.corePosition, Quaternion.identity);
             StickyOverloaderController bomba = goop.GetComponent<StickyOverloaderController>();
             bomba.TrySticking(victimBody, attackerBody);
@@ -143,7 +146,10 @@ namespace SS2.Components
             
             if(!stuckTransform && stuckBody)
             {
-                stuckTransform = stuckBody.hurtBoxGroup.hurtBoxes[stuckHurtboxIndex] ? stuckBody.hurtBoxGroup.hurtBoxes[stuckHurtboxIndex].transform : null;
+                // Bodies whose model is gone have no HurtBoxGroup; with no hurtbox the bomb just falls
+                HurtBox[] hurtBoxes = stuckBody.hurtBoxGroup ? stuckBody.hurtBoxGroup.hurtBoxes : null;
+                HurtBox hurtBox = hurtBoxes != null && stuckHurtboxIndex >= 0 && stuckHurtboxIndex < hurtBoxes.Length ? hurtBoxes[stuckHurtboxIndex] : null;
+                stuckTransform = hurtBox ? hurtBox.transform : null;
             }
             bool hasStuckTransform = stuckTransform;
             if(hasStuckTransform)

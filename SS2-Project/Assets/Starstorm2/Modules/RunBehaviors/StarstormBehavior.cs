@@ -59,7 +59,9 @@ namespace SS2.Components
             instance = this;
             On.RoR2.SceneDirector.Start += SceneDirector_Start; /////// fuck OFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             base.transform.SetParent(Run.instance.transform);
-            voidshopRng = new Xoroshiro128Plus(Run.instance.runRNG.nextUlong);
+            // Run's RNGs only exist on the server.
+            if (NetworkServer.active)
+                voidshopRng = new Xoroshiro128Plus(Run.instance.runRNG.nextUlong);
         }
 
         private void OnDestroy()
