@@ -7204,6 +7204,7 @@
 												</RandomSequenceContainer>
 												<RandomSequenceContainer Name="pyro_m1_hit" ID="{50047E8C-4BF3-4776-AE2C-035D34B450DE}" ShortID="768913615">
 													<PropertyList>
+														<Property Name="3DSpatialization" Type="int16" Value="2"/>
 														<Property Name="IsGlobalLimit" Type="int16" Value="1"/>
 														<Property Name="MakeUpGain" Type="Real64">
 															<ValueList>
@@ -8236,6 +8237,7 @@
 												</Sound>
 												<RandomSequenceContainer Name="pyro_m2_hit" ID="{C2F2035C-077C-4230-B5E4-7E5C4AAAB853}" ShortID="52352445">
 													<PropertyList>
+														<Property Name="3DSpatialization" Type="int16" Value="2"/>
 														<Property Name="IsGlobalLimit" Type="int16" Value="1"/>
 														<Property Name="MakeUpGain" Type="Real64">
 															<ValueList>
@@ -8253,7 +8255,6 @@
 																<ModifierInfo>
 																	<Modifier Name="" ID="{0FDACC6D-5C71-4EE5-A316-8724CD134C63}">
 																		<PropertyList>
-																			<Property Name="Enabled" Type="bool" Value="True"/>
 																			<Property Name="Max" Type="Real64" Value="250"/>
 																			<Property Name="Min" Type="Real64" Value="-250"/>
 																		</PropertyList>
@@ -8310,6 +8311,118 @@
 															</ChildrenList>
 															<ActiveSourceList>
 																<ActiveSource Name="M2_Hit" ID="{30032E14-87B0-4E7D-B2AE-179B15087543}" Platform="Linked"/>
+															</ActiveSourceList>
+														</Sound>
+														<Sound Name="M2_Hit_2" ID="{9ACE808E-1D7F-45F0-B01F-7D1DA6C04BE3}" ShortID="24336136">
+															<ReferenceList>
+																<Reference Name="Conversion">
+																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+																</Reference>
+																<Reference Name="OutputBus">
+																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+																</Reference>
+															</ReferenceList>
+															<ChildrenList>
+																<AudioFileSource Name="M2_Hit_2" ID="{9352D1C0-E1C1-4629-B06F-5988F211A6BA}">
+																	<PropertyList>
+																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+																	</PropertyList>
+																	<Language>SFX</Language>
+																	<AudioFile>M2_Hit_2.wav</AudioFile>
+																	<MediaIDList>
+																		<MediaID ID="746406377"/>
+																	</MediaIDList>
+																</AudioFileSource>
+															</ChildrenList>
+															<ActiveSourceList>
+																<ActiveSource Name="M2_Hit_2" ID="{9352D1C0-E1C1-4629-B06F-5988F211A6BA}" Platform="Linked"/>
+															</ActiveSourceList>
+														</Sound>
+														<Sound Name="M2_Hit_3" ID="{9AC0A4D9-399C-44DA-AB22-00613EB52D86}" ShortID="959166006">
+															<ReferenceList>
+																<Reference Name="Conversion">
+																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+																</Reference>
+																<Reference Name="OutputBus">
+																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+																</Reference>
+															</ReferenceList>
+															<ChildrenList>
+																<AudioFileSource Name="M2_Hit_3" ID="{A725A13F-8DD6-4EBA-ADEC-BC8B5209A517}">
+																	<PropertyList>
+																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+																	</PropertyList>
+																	<Language>SFX</Language>
+																	<AudioFile>M2_Hit_3.wav</AudioFile>
+																	<MediaIDList>
+																		<MediaID ID="614461884"/>
+																	</MediaIDList>
+																</AudioFileSource>
+															</ChildrenList>
+															<ActiveSourceList>
+																<ActiveSource Name="M2_Hit_3" ID="{A725A13F-8DD6-4EBA-ADEC-BC8B5209A517}" Platform="Linked"/>
+															</ActiveSourceList>
+														</Sound>
+														<Sound Name="M2_Hit_4" ID="{31DCDB3F-F95F-4A00-8E22-28781901FE03}" ShortID="321959663">
+															<ReferenceList>
+																<Reference Name="Conversion">
+																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+																</Reference>
+																<Reference Name="OutputBus">
+																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+																</Reference>
+															</ReferenceList>
+															<ChildrenList>
+																<AudioFileSource Name="M2_Hit_4" ID="{A9F58AA4-BCC5-46E9-BDDB-E3E8096081E9}">
+																	<PropertyList>
+																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+																	</PropertyList>
+																	<Language>SFX</Language>
+																	<AudioFile>M2_Hit_4.wav</AudioFile>
+																	<MediaIDList>
+																		<MediaID ID="611342713"/>
+																	</MediaIDList>
+																</AudioFileSource>
+															</ChildrenList>
+															<ActiveSourceList>
+																<ActiveSource Name="M2_Hit_4" ID="{A9F58AA4-BCC5-46E9-BDDB-E3E8096081E9}" Platform="Linked"/>
+															</ActiveSourceList>
+														</Sound>
+														<Sound Name="M2_Hit_5" ID="{F085938F-738E-40F7-8A80-6A8C6701A202}" ShortID="422632839">
+															<ReferenceList>
+																<Reference Name="Conversion">
+																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+																</Reference>
+																<Reference Name="OutputBus">
+																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+																</Reference>
+															</ReferenceList>
+															<ChildrenList>
+																<AudioFileSource Name="M2_Hit_5" ID="{6C2B0D5A-E619-48FD-95C8-B880BE0968B3}">
+																	<PropertyList>
+																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+																	</PropertyList>
+																	<Language>SFX</Language>
+																	<AudioFile>M2_Hit_5.wav</AudioFile>
+																	<MediaIDList>
+																		<MediaID ID="53286223"/>
+																	</MediaIDList>
+																</AudioFileSource>
+															</ChildrenList>
+															<ActiveSourceList>
+																<ActiveSource Name="M2_Hit_5" ID="{6C2B0D5A-E619-48FD-95C8-B880BE0968B3}" Platform="Linked"/>
 															</ActiveSourceList>
 														</Sound>
 													</ChildrenList>
@@ -9332,15 +9445,29 @@
 												</Sound>
 												<RandomSequenceContainer Name="pyro_R_blast" ID="{1E51C1A2-7877-45A9-9799-FD41B4F84110}" ShortID="911647261">
 													<PropertyList>
+														<Property Name="3DSpatialization" Type="int16" Value="2"/>
 														<Property Name="MakeUpGain" Type="Real64">
 															<ValueList>
-																<Value>-2</Value>
+																<Value>-1</Value>
 															</ValueList>
 														</Property>
 														<Property Name="OverridePositioning" Type="bool" Value="True"/>
+														<Property Name="Pitch" Type="int32">
+															<ModifierList>
+																<ModifierInfo>
+																	<Modifier Name="" ID="{9D84D0E2-103C-4F1A-9ACA-0FD94676B673}">
+																		<PropertyList>
+																			<Property Name="Enabled" Type="bool" Value="True"/>
+																			<Property Name="Max" Type="Real64" Value="200"/>
+																			<Property Name="Min" Type="Real64" Value="-200"/>
+																		</PropertyList>
+																	</Modifier>
+																</ModifierInfo>
+															</ModifierList>
+														</Property>
 														<Property Name="Volume" Type="Real64">
 															<ValueList>
-																<Value>-2</Value>
+																<Value>-1</Value>
 															</ValueList>
 														</Property>
 													</PropertyList>
@@ -9356,28 +9483,20 @@
 														</Reference>
 													</ReferenceList>
 													<ChildrenList>
-														<Sound Name="pyro_R_blast_01" ID="{42A1E7ED-BCAA-4BBB-BBFB-7190DA955AF5}" ShortID="948971546">
+														<Sound Name="pyro_R_blast" ID="{1C0955CC-AAE1-44B2-8853-6AE29FDE0ABD}" ShortID="807269429">
 															<PropertyList>
-																<Property Name="3DSpatialization" Type="int16" Value="1"/>
-																<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
-																<Property Name="Priority" Type="int16">
+																<Property Name="MakeUpGain" Type="Real64">
 																	<ValueList>
-																		<Value>75</Value>
+																		<Value>2</Value>
 																	</ValueList>
 																</Property>
-																<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
-																<Property Name="PriorityDistanceOffset" Type="int16">
+																<Property Name="Volume" Type="Real64">
 																	<ValueList>
-																		<Value>-75</Value>
+																		<Value>1</Value>
 																	</ValueList>
 																</Property>
-																<Property Name="SpeakerPanning" Type="int16" Value="1"/>
-																<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
 															</PropertyList>
 															<ReferenceList>
-																<Reference Name="Attenuation">
-																	<ObjectRef Name="Character" ID="{D229C5B6-E685-4792-9E71-9180CB9771C8}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
-																</Reference>
 																<Reference Name="Conversion">
 																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
 																</Reference>
@@ -9386,7 +9505,7 @@
 																</Reference>
 															</ReferenceList>
 															<ChildrenList>
-																<AudioFileSource Name="pyro_R_blast_01" ID="{5D1C52E7-C7A4-4C58-967C-CD296CA203C9}">
+																<AudioFileSource Name="Special_BurnEnemy_Boom" ID="{98BE31E4-9C78-42EB-962D-D721B6626EB8}">
 																	<PropertyList>
 																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
 																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
@@ -9394,119 +9513,14 @@
 																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
 																	</PropertyList>
 																	<Language>SFX</Language>
-																	<AudioFile>pyro_R_blast_01.wav</AudioFile>
+																	<AudioFile>Special_BurnEnemy_Boom.wav</AudioFile>
 																	<MediaIDList>
-																		<MediaID ID="710056715"/>
+																		<MediaID ID="34720922"/>
 																	</MediaIDList>
 																</AudioFileSource>
 															</ChildrenList>
-															<PositioningInfo>
-																<Panner Name="" ID="{B35B38DC-1815-4F1E-B036-2D44770286A5}"/>
-															</PositioningInfo>
 															<ActiveSourceList>
-																<ActiveSource Name="pyro_R_blast_01" ID="{5D1C52E7-C7A4-4C58-967C-CD296CA203C9}" Platform="Linked"/>
-															</ActiveSourceList>
-														</Sound>
-														<Sound Name="pyro_R_blast_02" ID="{EEB5994A-0316-455F-A109-A2845237C008}" ShortID="824715957">
-															<PropertyList>
-																<Property Name="3DSpatialization" Type="int16" Value="1"/>
-																<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
-																<Property Name="Priority" Type="int16">
-																	<ValueList>
-																		<Value>75</Value>
-																	</ValueList>
-																</Property>
-																<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
-																<Property Name="PriorityDistanceOffset" Type="int16">
-																	<ValueList>
-																		<Value>-75</Value>
-																	</ValueList>
-																</Property>
-																<Property Name="SpeakerPanning" Type="int16" Value="1"/>
-																<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
-															</PropertyList>
-															<ReferenceList>
-																<Reference Name="Attenuation">
-																	<ObjectRef Name="Character" ID="{D229C5B6-E685-4792-9E71-9180CB9771C8}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
-																</Reference>
-																<Reference Name="Conversion">
-																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
-																</Reference>
-																<Reference Name="OutputBus">
-																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
-																</Reference>
-															</ReferenceList>
-															<ChildrenList>
-																<AudioFileSource Name="pyro_R_blast_02" ID="{BF93EF9E-7442-4C66-821D-058B14CD51A1}">
-																	<PropertyList>
-																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
-																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
-																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
-																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
-																	</PropertyList>
-																	<Language>SFX</Language>
-																	<AudioFile>pyro_R_blast_02.wav</AudioFile>
-																	<MediaIDList>
-																		<MediaID ID="978220061"/>
-																	</MediaIDList>
-																</AudioFileSource>
-															</ChildrenList>
-															<PositioningInfo>
-																<Panner Name="" ID="{085CCD95-60C7-40C0-8851-72F89C3057F5}"/>
-															</PositioningInfo>
-															<ActiveSourceList>
-																<ActiveSource Name="pyro_R_blast_02" ID="{BF93EF9E-7442-4C66-821D-058B14CD51A1}" Platform="Linked"/>
-															</ActiveSourceList>
-														</Sound>
-														<Sound Name="pyro_R_blast_03" ID="{F8EBC3D0-5D4C-4C01-AC0A-2BE417ECFA8D}" ShortID="136891262">
-															<PropertyList>
-																<Property Name="3DSpatialization" Type="int16" Value="1"/>
-																<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
-																<Property Name="Priority" Type="int16">
-																	<ValueList>
-																		<Value>75</Value>
-																	</ValueList>
-																</Property>
-																<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
-																<Property Name="PriorityDistanceOffset" Type="int16">
-																	<ValueList>
-																		<Value>-75</Value>
-																	</ValueList>
-																</Property>
-																<Property Name="SpeakerPanning" Type="int16" Value="1"/>
-																<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
-															</PropertyList>
-															<ReferenceList>
-																<Reference Name="Attenuation">
-																	<ObjectRef Name="Character" ID="{D229C5B6-E685-4792-9E71-9180CB9771C8}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
-																</Reference>
-																<Reference Name="Conversion">
-																	<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
-																</Reference>
-																<Reference Name="OutputBus">
-																	<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
-																</Reference>
-															</ReferenceList>
-															<ChildrenList>
-																<AudioFileSource Name="pyro_R_blast_03" ID="{65574636-A1AB-4ADA-A778-FEE5128E6981}">
-																	<PropertyList>
-																		<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
-																		<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
-																		<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
-																		<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
-																	</PropertyList>
-																	<Language>SFX</Language>
-																	<AudioFile>pyro_R_blast_03.wav</AudioFile>
-																	<MediaIDList>
-																		<MediaID ID="566799755"/>
-																	</MediaIDList>
-																</AudioFileSource>
-															</ChildrenList>
-															<PositioningInfo>
-																<Panner Name="" ID="{F5562036-F7AE-4FBA-9AE3-12E1C3E6EDC6}"/>
-															</PositioningInfo>
-															<ActiveSourceList>
-																<ActiveSource Name="pyro_R_blast_03" ID="{65574636-A1AB-4ADA-A778-FEE5128E6981}" Platform="Linked"/>
+																<ActiveSource Name="Special_BurnEnemy_Boom" ID="{98BE31E4-9C78-42EB-962D-D721B6626EB8}" Platform="Linked"/>
 															</ActiveSourceList>
 														</Sound>
 													</ChildrenList>
@@ -9549,6 +9563,190 @@
 													</ChildrenList>
 													<ActiveSourceList>
 														<ActiveSource Name="Special_HitBurningEnemy" ID="{82D806FE-C1AE-4AC6-B079-E4E3303A15F7}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="pyro_R_blast_03" ID="{F8EBC3D0-5D4C-4C01-AC0A-2BE417ECFA8D}" ShortID="136891262">
+													<PropertyList>
+														<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
+														<Property Name="Priority" Type="int16">
+															<ValueList>
+																<Value>75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
+														<Property Name="PriorityDistanceOffset" Type="int16">
+															<ValueList>
+																<Value>-75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Attenuation">
+															<ObjectRef Name="Impact" ID="{F62CBFBF-6447-4262-A1CB-2F9787C095B7}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
+														</Reference>
+														<Reference Name="Conversion">
+															<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="pyro_R_blast_03" ID="{65574636-A1AB-4ADA-A778-FEE5128E6981}">
+															<PropertyList>
+																<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+															</PropertyList>
+															<Language>SFX</Language>
+															<AudioFile>pyro_R_blast_03.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="566799755"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="pyro_R_blast_03" ID="{65574636-A1AB-4ADA-A778-FEE5128E6981}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="pyro_R_blast_02" ID="{EEB5994A-0316-455F-A109-A2845237C008}" ShortID="824715957">
+													<PropertyList>
+														<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
+														<Property Name="Priority" Type="int16">
+															<ValueList>
+																<Value>75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
+														<Property Name="PriorityDistanceOffset" Type="int16">
+															<ValueList>
+																<Value>-75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Attenuation">
+															<ObjectRef Name="Impact" ID="{F62CBFBF-6447-4262-A1CB-2F9787C095B7}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
+														</Reference>
+														<Reference Name="Conversion">
+															<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="pyro_R_blast_02" ID="{BF93EF9E-7442-4C66-821D-058B14CD51A1}">
+															<PropertyList>
+																<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+															</PropertyList>
+															<Language>SFX</Language>
+															<AudioFile>pyro_R_blast_02.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="978220061"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="pyro_R_blast_02" ID="{BF93EF9E-7442-4C66-821D-058B14CD51A1}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="pyro_R_blast_01" ID="{42A1E7ED-BCAA-4BBB-BBFB-7190DA955AF5}" ShortID="948971546">
+													<PropertyList>
+														<Property Name="BelowThresholdBehavior" Type="int16" Value="3"/>
+														<Property Name="Priority" Type="int16">
+															<ValueList>
+																<Value>75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="PriorityDistanceFactor" Type="bool" Value="True"/>
+														<Property Name="PriorityDistanceOffset" Type="int16">
+															<ValueList>
+																<Value>-75</Value>
+															</ValueList>
+														</Property>
+														<Property Name="VirtualVoiceQueueBehavior" Type="int16" Value="0"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Attenuation">
+															<ObjectRef Name="Impact" ID="{F62CBFBF-6447-4262-A1CB-2F9787C095B7}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
+														</Reference>
+														<Reference Name="Conversion">
+															<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="pyro_R_blast_01" ID="{5D1C52E7-C7A4-4C58-967C-CD296CA203C9}">
+															<PropertyList>
+																<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+															</PropertyList>
+															<Language>SFX</Language>
+															<AudioFile>pyro_R_blast_01.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="710056715"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="pyro_R_blast_01" ID="{5D1C52E7-C7A4-4C58-967C-CD296CA203C9}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="pyro_R_flight_loop" ID="{B9F3EDD4-2B0C-4F36-9FE5-4E1E1FEC005A}" ShortID="15566022">
+													<PropertyList>
+														<Property Name="3DSpatialization" Type="int16" Value="2"/>
+														<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+														<Property Name="MakeUpGain" Type="Real64">
+															<ValueList>
+																<Value>-2</Value>
+															</ValueList>
+														</Property>
+														<Property Name="OverridePositioning" Type="bool" Value="True"/>
+														<Property Name="Volume" Type="Real64">
+															<ValueList>
+																<Value>-2</Value>
+															</ValueList>
+														</Property>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Attenuation">
+															<ObjectRef Name="FlightLoop" ID="{029340E0-4617-4965-9C7C-7B4800820460}" WorkUnitID="{01E36904-BE25-433F-9547-3A046044CA56}"/>
+														</Reference>
+														<Reference Name="Conversion">
+															<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{94E9A332-4F75-42A2-884C-469412070470}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{8B449195-16F5-41A2-9626-CB3E0D2C3C12}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="Special_Flight_Loop" ID="{E241BF32-7708-4DEC-8340-044DE851B6F2}">
+															<PropertyList>
+																<Property Name="LoopBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="LoopEnd" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimBegin" Type="Real64" Value="-0.001"/>
+																<Property Name="TrimEnd" Type="Real64" Value="-0.001"/>
+															</PropertyList>
+															<Language>SFX</Language>
+															<AudioFile>Special_Flight_Loop.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="306018369"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="Special_Flight_Loop" ID="{E241BF32-7708-4DEC-8340-044DE851B6F2}" Platform="Linked"/>
 													</ActiveSourceList>
 												</Sound>
 											</ChildrenList>

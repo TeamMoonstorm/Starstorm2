@@ -41,8 +41,8 @@ namespace EntityStates.Pyro
 
         private PyroController heat;
 
-        private ParticleSystem hoverL;
-        private ParticleSystem hoverR;
+        private Transform hoverL;
+        private Transform hoverR;
         private Animator animator;
 
         public override void OnEnter()
@@ -54,11 +54,11 @@ namespace EntityStates.Pyro
             ChildLocator cl = GetModelChildLocator();
             if (cl != null)
             {
-                cl.FindChild("HoverLParticles").TryGetComponent(out ParticleSystem left);
+                Transform left = cl.FindChild("HoverLParticles");
                 {
                     hoverL = left;
                 }
-                cl.FindChild("HoverRParticles").TryGetComponent(out ParticleSystem right);
+                Transform right = cl.FindChild("HoverRParticles");
                 {
                     hoverR = right;
                 }
@@ -66,8 +66,8 @@ namespace EntityStates.Pyro
 
             if (hoverL != null && hoverR != null)
             {
-                hoverL.Play();
-                hoverR.Play();
+                hoverL.gameObject.SetActive(true);
+                hoverR.gameObject.SetActive(true);
             }
 
             Util.PlaySound(enterSoundString, gameObject);
@@ -166,8 +166,8 @@ namespace EntityStates.Pyro
 
             if (hoverL != null && hoverR != null)
             {
-                hoverL.Stop();
-                hoverR.Stop();
+                hoverL.gameObject.SetActive(false);
+                hoverR.gameObject.SetActive(false);
             }
 
             if (NetworkServer.active)

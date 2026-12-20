@@ -90,22 +90,27 @@ MonoBehaviour:
   catalogIndex: 101
   ghostPrefab: {fileID: 1209228865669084, guid: 156081b3571ee8648a36e1c3a79602ae,
     type: 3}
-  ghostPrefabReference:
+  ghostPrefabAddress:
     m_AssetGUID: 
     m_SubObjectName: 
     m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
-  flightSoundLoop: {fileID: 0}
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
+  flightSoundLoop: {fileID: 11400000, guid: 5dc9e979528a4174c9e9c319a859bf00, type: 2}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
   localCollisionHappened: 0
   procCoefficient: 1
   combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!54 &54449759084335744
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -153,7 +158,6 @@ MonoBehaviour:
   m_Script: {fileID: -1819008361, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnEffect: {fileID: 0}
   lifetime: 10
   lifetimeExpiredEffect: {fileID: 0}
   desiredForwardSpeed: 90
@@ -219,6 +223,7 @@ MonoBehaviour:
     damageType: 0
     damageTypeExtended: 32768
     damageSource: 8
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &114036614515238730
@@ -234,6 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &114342844513018528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,10 +257,12 @@ MonoBehaviour:
   blastDamageCoefficient: 0
   blastProcCoefficient: 0
   blastAttackerFiltering: 0
+  blastAttackOriginPreference: 1
   bonusBlastForce: {x: 0, y: 400, z: 0}
   canRejectForce: 1
   projectileHealthComponent: {fileID: 0}
   explosionEffect: {fileID: 0}
+  preserveExplosionScale: 0
   blastImpactEffect: {fileID: 0}
   preserveExplosionOrientation: 0
   explosionSoundString: 
@@ -274,6 +282,7 @@ MonoBehaviour:
   rangeYawDegrees: 0
   useLocalSpaceForChildren: 0
   useChildRotation: 0
+  childInheritsRotation: 0
   applyDot: 0
   dotIndex: -1
   dotDuration: 0
@@ -285,6 +294,7 @@ MonoBehaviour:
   timedDebuffs: []
   impactEffect: {fileID: 2375021254577694854, guid: 5877d0e6739ca9941b5643a9cf3813b5,
     type: 3}
+  expiredEffect: {fileID: 0}
   lifetimeExpiredSoundString: 
   lifetimeExpiredSound: {fileID: 0}
   offsetForLifetimeExpiredSound: 0
@@ -299,8 +309,8 @@ MonoBehaviour:
   lifetimeAfterImpact: 0
   lifetimeRandomOffset: 0
   minimumPhysicsStepsToKeepAliveAfterImpact: 0
+  onlyFireChildrenOnWorld: 0
   transformSpace: 0
-  explodeOnLifeTimeExpiration: 0
 --- !u!114 &114913654118877948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,6 +325,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 54449759084335744}
   antiGravityCoefficient: 0.7
+  useCurve: 0
+  duration: 0
+  antiGravityCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4618471330047062734
 GameObject:
   m_ObjectHideFlags: 0

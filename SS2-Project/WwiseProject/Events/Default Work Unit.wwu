@@ -2859,6 +2859,34 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Stop_pyro_R_flight_loop" ID="{F5F743AC-14B9-4CE3-BE26-724D2E2102D2}">
+							<ChildrenList>
+								<Action Name="" ID="{F269C658-A96E-4A5A-A797-D60B323F3706}" ShortID="709458482">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_R_flight_loop" ID="{B9F3EDD4-2B0C-4F36-9FE5-4E1E1FEC005A}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_pyro_R_flight_loop" ID="{FC66DF0E-69F7-4CC4-9A23-A45029BE8C37}">
+							<ChildrenList>
+								<Action Name="" ID="{56F32B3A-E0BA-4179-831A-84FAD5A3FDAC}" ShortID="20324290">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="pyro_R_flight_loop" ID="{B9F3EDD4-2B0C-4F36-9FE5-4E1E1FEC005A}" WorkUnitID="{3D683E44-DAC0-4717-B7E2-3D4C4555FE6A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>
