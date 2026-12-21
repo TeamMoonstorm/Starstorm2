@@ -1,11 +1,14 @@
 using RoR2;
 using RoR2.Hologram;
+using System.Collections;
 using UnityEngine; 
 using UnityEngine.Networking; 
 namespace SS2 
 { 
     public class ShrineEtherealBehavior : NetworkBehaviour, IHologramContentProvider
     {
+        private static NetworkSoundEventDef activationSound;
+
         private MeshRenderer difficultyDisplay;
  
         [SerializeField] 
@@ -17,6 +20,14 @@ namespace SS2
 
         [SyncVar(hook = nameof(OnShrineEnabledChanged))]
         private bool shrineEnabled = true;
+
+        [MSU.AsyncAssetLoad]
+        internal static IEnumerator Init()
+        {
+            activationSound = SS2Assets.LoadAsset<NetworkSoundEventDef>("nseShrineEtherealActivation", SS2Bundle.Indev);
+            SS2Content.SS2ContentPack.networkSoundEventDefs.Add(new NetworkSoundEventDef[] { activationSound });
+            yield return null;
+        }
 
         // Awake rather than Start so childLocator is set before OnStartClient
         public void Awake()
@@ -106,7 +117,7 @@ namespace SS2
                 baseToken = "SS2_SHRINE_ETHEREAL_USE_MESSAGE",
             }); 
                 
-            Util.PlaySound("EtherealBell", gameObject); 
+            EffectManager.SimpleSoundEffect(activationSound.index, transform.position, transmit: true);
         } 
         
         // difficulty hologram stuff ,.,.
