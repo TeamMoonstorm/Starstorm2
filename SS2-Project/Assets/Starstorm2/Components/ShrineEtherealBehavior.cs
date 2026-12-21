@@ -50,6 +50,7 @@ namespace SS2
         public void OnDisable()
         {
             TeleporterInteraction.onTeleporterBeginChargingGlobal -= OnTeleporterBeginCharging;
+            purchaseInteraction.onDetailedPurchaseServer.RemoveListener(ActivateEtherealTerminal);
         }
 
         // Late joiners get the SyncVar without its hook, so apply the disabled look without the one-off effects
