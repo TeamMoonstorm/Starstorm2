@@ -821,6 +821,7 @@ MonoBehaviour:
     ignoreOverlays: 0
     hideOnDeath: 0
     ignoresMaterialOverrides: 0
+  canBeEliteRecolored: 0
   hideOnDeathObjects: []
 --- !u!114 &5576944399449076337
 MonoBehaviour:
@@ -837,8 +838,23 @@ MonoBehaviour:
   itemDisplay: {fileID: 560585769608919035}
   skinBulbTokens:
   - SS2_SKIN_CHIRR_ISOPOD
+  - SS2_SKIN_CHIRR_ANGEL
+  - SS2_SKIN_CHIRR_DEMON
+  - SS2_SKIN_CHIRR_BEE
+  - SS2_SKIN_CHIRR_GRANDMASTERY
+  - SS2_SKIN_CHIRR_DROWNED
+  - SS2_SKIN_CHIRR_ORCHID
   skinBulbMaterials:
+  - {fileID: 2100000, guid: 5b58d15a62b595943aa774a22196b5f1, type: 2}
+  - {fileID: 2100000, guid: acdfb6bd57c3624fc8601b11fe4332f0, type: 2}
   - {fileID: 2100000, guid: 0f7880f7216a63d1495cfeacb6f9381d, type: 2}
+  - {fileID: 2100000, guid: 86cef911b4a6f8b98b551e24a6eaa12a, type: 2}
+  - {fileID: 2100000, guid: 494aca5217074a0108b6d6c12947c15c, type: 2}
+  - {fileID: 2100000, guid: 5fabc723612f5e6f998a6aa3cbc46852, type: 2}
+  - {fileID: 2100000, guid: af7fd2b96fee2b39e99d6396247f102b, type: 2}
+  - {fileID: 2100000, guid: b40464b6c6948bd19943d589e260341d, type: 2}
+  characterModel: {fileID: 0}
+  friend: {fileID: 0}
 --- !u!1 &8923014097099011546
 GameObject:
   m_ObjectHideFlags: 0

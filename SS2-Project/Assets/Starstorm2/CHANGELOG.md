@@ -1,4 +1,28 @@
 **Warning: content spoilers below!**
+### 0.6.51
+* General
+    * Merry Chirrmas!
+* Items
+    * White Flag
+        * Fixed Pride Flag year long round config option
+        * Fixed Pride Flag SteamID overrides config 
+        * Added new item displays for SOTS and HC survivors
+* Chirr
+    * Officially implemented Starnoenas' [ChirrStorm2](https://thunderstore.io/c/riskofrain2/p/Stars_In_The_Sky/ChirrStorm2/) skin pack with achievements and new vfx! 
+        * CH1R - Grand Mastery
+            * As Chirr, beat the game or obliterate on Typhoon or harder.
+        * Pollen - Honor Majesty
+            * As Chirr, have 30 allies under your rule at once.
+        * Demon - Midst of life
+            * As Chirr, befriend the Altar to N'kuhana in Wetland Aspect.
+        * Drowned - Brea??ch
+            * As Chirr, befriend two Void Reavers suspended in time and either contain the Void Locus or escape the moon with them by your side.
+        * Ethereal - Friends List
+            * As Chirr, befriend 20 different types of monsters in a single run.
+        * Orchid - Full Bloom
+            * As Chirr, complete a teleporter event where every boss dies with a stack of Insecticide poison.
+    * Reworked Isopod's achievement to no longer require SOTV.
+        * As Chirr, keep an Elder Lemurian airborne for 9 seconds.
 ### 0.6.50
 * 0.7 Beta
     * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage

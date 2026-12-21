@@ -3432,10 +3432,10 @@ MonoBehaviour:
           m_AssetGUID: 
           m_SubObjectName: 
           m_SubObjectType: 
-        childName: Base
-        localPos: {x: 0, y: 0, z: 0}
-        localAngles: {x: 0, y: 0, z: 0}
-        localScale: {x: 0, y: 0, z: 0}
+        childName: Chest
+        localPos: {x: -0.15189, y: 0.29027, z: -0.21627}
+        localAngles: {x: 16.40299, y: 340.3225, z: 358.3937}
+        localScale: {x: 1, y: 1, z: 1}
         limbMask: 0
   - keyAsset: {fileID: 11400000, guid: 191b35a7f9fda9c40a2651397d099235, type: 2}
     keyAssetAddress:
@@ -3620,4 +3620,23 @@ MonoBehaviour:
         localPos: {x: -0.44773, y: 1.83707, z: -0.27039}
         localAngles: {x: 0, y: 283.3109, z: 0}
         localScale: {x: 0.00196, y: 0.00196, z: 0.00196}
+        limbMask: 0
+  - keyAsset: {fileID: 11400000, guid: dbae92ff9ca3c8a45937772e442a88c4, type: 2}
+    keyAssetAddress:
+      m_AssetGUID: 
+      m_SubObjectName: 
+      m_SubObjectType: 
+    displayRuleGroup:
+      rules:
+      - ruleType: 0
+        followerPrefab: {fileID: 5468005610609009024, guid: 6256950137ea21242a8c14d5ba615c64,
+          type: 3}
+        followerPrefabAddress:
+          m_AssetGUID: 
+          m_SubObjectName: 
+          m_SubObjectType: 
+        childName: Chest
+        localPos: {x: 0.1891, y: 0.22746, z: -0.19405}
+        localAngles: {x: 345.3943, y: 161.201, z: 9.52649}
+        localScale: {x: 1, y: 1, z: 1}
         limbMask: 0

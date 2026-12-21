@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: uberSkinChirrIsopod
   m_EditorClassIdentifier: 
   targetSkinDef: {fileID: 11400000, guid: 17d9f79ad25cb3b8281efbfe17784943, type: 2}
-  baseSkins: []
+  baseSkins:
+  - _asset: {fileID: 11400000, guid: 81666155377897646b71916d18b7ccfc, type: 2}
+    _address: 
+    _useDirectReference: 1
+    _canLoadFromCatalog: 0
   targetObject:
     _asset: {fileID: 5486166245231735535, guid: e2a9bcebef4867e4490dda09d2cf7bbe,
       type: 3}
