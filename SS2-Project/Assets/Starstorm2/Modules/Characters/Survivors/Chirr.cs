@@ -20,12 +20,7 @@ namespace SS2.Survivors
     public sealed class Chirr : SS2Survivor
     {
         public override SS2AssetRequest<SurvivorAssetCollection> AssetRequest => SS2Assets.LoadAssetAsync<SurvivorAssetCollection>("acChirr", SS2Bundle.Chirr);
-
-        public static Vector3 chirristmasPos = new Vector3(-6.8455f, -7.0516f, 57.0163f);
-        public static Vector3 chirristmasRot = new Vector3(0, 178.3926f, 0);
-
-        private static GameObject chirristmas;
-
+        
         [RiskOfOptionsConfigureField(SS2Config.ID_SURVIVOR, configDescOverride = "Can Weightless Frame be activated by toggling.")]
         public static bool toggleHover = false;
 
@@ -49,11 +44,6 @@ namespace SS2.Survivors
             if (SS2Main.ScepterInstalled)
             {
                 ScepterCompat();
-            }
-
-            if (SS2Main.ChristmasTime)
-            {
-                On.RoR2.UI.MainMenu.BaseMainMenuScreen.OnEnter += HiChirrHiiiiii;
             }
             
             Stage.onStageStartGlobal += FixGoolakeRaycasts;
@@ -81,15 +71,6 @@ namespace SS2.Survivors
 
             cb._defaultCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/UI/StandardCrosshair.prefab").WaitForCompletion();
             cb.GetComponent<ModelLocator>().modelTransform.GetComponent<FootstepHandler>().footstepDustPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/GenericFootstepDust.prefab").WaitForCompletion();
-        }
-
-        // This is used for Chirr appearing on the menu during the holiday event
-        private void HiChirrHiiiiii(On.RoR2.UI.MainMenu.BaseMainMenuScreen.orig_OnEnter orig, RoR2.UI.MainMenu.BaseMainMenuScreen self, RoR2.UI.MainMenu.MainMenuController mainMenuController)
-        {
-            orig(self, mainMenuController);
-            if (chirristmas) return;
-            chirristmas = GameObject.Instantiate(SS2Assets.LoadAsset<GameObject>("ChirrDisplay", SS2Bundle.Chirr), chirristmasPos, Quaternion.Euler(chirristmasRot));
-            chirristmas.transform.localScale = Vector3.one * 2.4f;
         }
 
         //Disables CookForFasterSimulation on the terrain in goolake, since it fucks up world raycasts
