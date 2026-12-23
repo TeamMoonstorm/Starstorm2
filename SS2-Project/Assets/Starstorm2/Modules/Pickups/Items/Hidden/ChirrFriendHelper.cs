@@ -220,7 +220,8 @@ namespace SS2.Items
                     ai.stateMachine.nextStateModifier -= ModifyNextState;
                     ai.scanState = new EntityStates.SerializableEntityStateType(typeof(Wander)); // this should be fine. all ai uses wander.
                     ai.fullVision = wasFullVision;
-                    ai.leader.gameObject = originalLeader;
+                    if(ai.leader != null) 
+                        ai.leader.gameObject = originalLeader;
                     ai.currentEnemy.Reset();
                     ai.customTarget.Reset();
                     ai.buddy.Reset();

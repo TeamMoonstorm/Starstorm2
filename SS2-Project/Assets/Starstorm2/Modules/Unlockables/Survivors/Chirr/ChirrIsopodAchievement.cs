@@ -16,6 +16,7 @@ namespace SS2.Unlocks.Chirr
         private const float requirement = 9f;
         private GrabController chirrGrabController;
         private float timer;
+        private bool addedListener;
         
         public override void OnBodyRequirementMet()
         {
@@ -23,7 +24,7 @@ namespace SS2.Unlocks.Chirr
             lemurianBruiserBodyIndex = BodyCatalog.FindBodyIndex("LemurianBruiserBody");
             
             chirrGrabController = localUser.cachedBody.GetComponent<GrabController>();
-            chirrGrabController.onVictimGrabbedGlobal += ChirrGrabControllerOnVictimGrabbed;
+            chirrGrabController.onVictimGrabbedGlobal += ChirrGrabControllerOnVictimGrabbed; // onVictimGrabbedGlobal runs twice on server ,.,. fix properly later, dont want to introduce unforseen consequences while trying to fix,..,
             chirrGrabController.onVictimReleasedGlobal += ChirrGrabControllerOnVictimReleased;
         }
 
@@ -31,11 +32,13 @@ namespace SS2.Unlocks.Chirr
         {
             base.OnBodyRequirementBroken();
             RoR2Application.onFixedUpdate -= CheckGrounded;
+            addedListener = false;
         }
 
         private void ChirrGrabControllerOnVictimReleased(GameObject bodyObj)
         {
             RoR2Application.onFixedUpdate -= CheckGrounded;
+            addedListener = false;
         }
 
         private void ChirrGrabControllerOnVictimGrabbed(GameObject bodyObj)
@@ -45,8 +48,12 @@ namespace SS2.Unlocks.Chirr
             if (!grabbedBody.AsValidOrNull()) return;
             if (grabbedBody.bodyIndex != lemurianBruiserBodyIndex) return;
 
-            timer = 0f;
-            RoR2Application.onFixedUpdate += CheckGrounded;
+            if (!addedListener)
+            {
+                RoR2Application.onFixedUpdate += CheckGrounded;
+                addedListener = true;
+                timer = 0f;
+            }
         }
 
         public override BodyIndex LookUpRequiredBodyIndex()
