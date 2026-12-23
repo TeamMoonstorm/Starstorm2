@@ -2,11 +2,27 @@
 ### 0.6.51
 * General
     * Merry Chirrmas!
+    * Fixed Chirrmas whiteout upon loading the main menu for the first time 
+    * Merged fixes from Phreel's [BaseGameFixes](https://thunderstore.io/c/riskofrain2/p/Phreel/BaseGameFixes/) (thank you Phreel!)
+        * Fixed some NREs from rng being seeded on clients
+        * Fixed an NRE from Empyrean's buff when the elite aspect is an item instead of an equipment ([ZetAspects](https://thunderstore.io/c/riskofrain2/p/William758/ZetAspects/))
+        * Fixed an NRE when storms had missing rain post processing
+        * Fixed an NRE when SS2 Mimics had missing pickup pivots 
+        * Fixed an NRE with Relic of Termination for bosses without a drop table, now dropping a random boss item instead
+        * Elite events should now properly drop shards in multiplayer
+        * Fixed NRE spam from Ice Tool when given to a body without a charactermotor (Engineer Turrets, etc)
+        * Fixed an occasional NRE from Clay Monger's trail
+        * Fixed NRE spam from Sticky Overloader when it gets stuck onto a body without hurtboxes
+        * Fixed an NRE from Sticky Overloader when it's target is destroyed
+        * Teleporters that were missing charging effects should no longer cause errors on spawn, allowing for ethereal upgrades to still get boss items, extra credits and portal
+        * Fixed an NRE on offering Zanzan an invalid choice or trading with a disabled item
 * Items
     * White Flag
         * Fixed Pride Flag year long round config option
         * Fixed Pride Flag SteamID overrides config 
         * Added new item displays for SOTS and HC survivors
+        * Added a config to have the item display always active
+        * Added to Bottled Chaos's blacklist
 * Chirr
     * Officially implemented Starnoenas' [ChirrStorm2](https://thunderstore.io/c/riskofrain2/p/Stars_In_The_Sky/ChirrStorm2/) skin pack with achievements and new vfx! 
         * CH1R - Grand Mastery
@@ -23,6 +39,10 @@
             * As Chirr, complete a teleporter event where every boss dies with a stack of Insecticide poison.
     * Reworked Isopod's achievement to no longer require SOTV.
         * As Chirr, keep an Elder Lemurian airborne for 9 seconds.
+    * Fixed an NRE from FootstepHandler upon selection
+* 0.7 Beta
+    * Fixed more Ethereal Sapling networking issues
+
 ### 0.6.50
 * 0.7 Beta
     * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage

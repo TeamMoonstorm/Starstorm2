@@ -1,4 +1,5 @@
-﻿using RoR2;
+﻿using HG;
+using RoR2;
 using UnityEngine;
 namespace SS2.Components
 {
@@ -32,7 +33,7 @@ namespace SS2.Components
 
         private void FixedUpdate()
         {
-            if(WindZoneController.instance.windZone) // windzone doesnt exist for one frame?
+            if(WindZoneController.instance?.AsValidOrNull()?.windZone?.AsValidOrNull()) // windzone doesnt exist for one frame?
             {
                 float angle = Vector2.SignedAngle(transform.eulerAngles, WindZoneController.instance.windZone.transform.eulerAngles);
                 if (Mathf.Approximately(0f, angle))

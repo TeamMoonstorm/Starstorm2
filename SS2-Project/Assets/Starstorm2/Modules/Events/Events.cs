@@ -11,6 +11,8 @@ using System.Collections.Generic;
 using RoR2;
 using RoR2.ContentManagement;
 using System.Linq;
+using RoR2.UI.MainMenu;
+
 namespace SS2
 {
     public sealed class Events : IContentPieceProvider<GameObject>
@@ -101,12 +103,12 @@ namespace SS2
                 {
                     if (b1)
                     {
-                        SceneManager.sceneLoaded -= StormOnMenu;
-                        SceneManager.sceneLoaded += StormOnMenu;
+                        MainMenuController.OnMainMenuInitialised -= StormOnMenu;
+                        MainMenuController.OnMainMenuInitialised += StormOnMenu;
                     }
                     else
                     {
-                        SceneManager.sceneLoaded -= StormOnMenu;
+                        MainMenuController.OnMainMenuInitialised -= StormOnMenu;
                     }
                 };
             }).DoConfigure();
@@ -114,22 +116,29 @@ namespace SS2
             yield return null;
         }
 
-        private static void StormOnMenu(Scene scene, LoadSceneMode mode)
+        public static Vector3 chirristmasPos = new Vector3(-6.8455f, -7.0516f, 57.0163f);
+        public static Vector3 chirristmasRot = new Vector3(0, 178.3926f, 0);
+        private static void StormOnMenu()
         {
-            if (scene.name.Equals("title"))
+            if (SS2Main.ChristmasTime)
             {
-                if (SS2Main.ChristmasTime)
-                {
-                    Object.Instantiate(SS2Assets.LoadAsset<GameObject>("ChristmasMenuEffect", SS2Bundle.Events), Vector3.zero, Quaternion.identity);
-                    Debug.Log("Merry Christmas from TeamMoonstorm!! :)");
-                }
-                else
-                {
-                    Object.Instantiate(SS2Assets.LoadAsset<GameObject>("StormMainMenuEffect", SS2Bundle.Events), Vector3.zero, Quaternion.identity);
-                }
-            }   
-        }
+                Object.Instantiate(SS2Assets.LoadAsset<GameObject>("ChristmasMenuEffect", SS2Bundle.Events), Vector3.zero, Quaternion.identity);
+                Debug.Log("Merry Chirrmas from TeamMoonstorm!! :)");
+                
+                // HiChirrHiiiiii
+                GameObject chirristmas = Object.Instantiate(SS2Assets.LoadAsset<GameObject>("ChirrDisplay", SS2Bundle.Chirr), chirristmasPos, Quaternion.Euler(chirristmasRot));
+                chirristmas.transform.localScale = Vector3.one * 2.4f;
 
-        
+                //without this chirr's mdl was having some weird behavior where her mesh would be set to disabled but only on first load ?.,,. 
+                // my best guess is the game was partially loading when spawned and thought the model shouldnt be visible ,.,.
+                GameObject chirrMdl = chirristmas.transform.Find("mdlChirr")?.gameObject;
+                if (chirrMdl)
+                    chirrMdl.GetComponent<CharacterModel>().enabled = false;
+            }
+            else
+            {
+                Object.Instantiate(SS2Assets.LoadAsset<GameObject>("StormMainMenuEffect", SS2Bundle.Events), Vector3.zero, Quaternion.identity);
+            }
+        }   
     }
 }
