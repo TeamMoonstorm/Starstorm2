@@ -66,7 +66,7 @@ namespace Starstorm2.Components.Chirr
 
             if (!NetworkServer.active) return;
             
-            foreach (CharacterMaster friend in instance.friends.ToArray())
+            foreach (CharacterMaster friend in instance.friends)
             {
                 friend?.AsValidOrNull()?.TrueKill();
             }
@@ -177,12 +177,6 @@ namespace Starstorm2.Components.Chirr
         {
             foreach (CharacterMaster friend in friends)
             {
-                if (!friend.AsValidOrNull())
-                {
-                    friends.Remove(friend);
-                    continue;
-                }
-                
                 if (friend?.AsValidOrNull()?.lostBodyToDeath == false || friend?.AsValidOrNull()?.IsDeadAndOutOfLivesServer() == false) continue;
                 FailedMission();
                 return;
