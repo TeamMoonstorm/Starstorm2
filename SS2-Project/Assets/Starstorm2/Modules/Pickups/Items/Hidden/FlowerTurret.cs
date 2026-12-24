@@ -22,7 +22,7 @@ namespace SS2.Items
 
         public sealed class BodyBehavior : BaseItemBodyBehavior
         {
-            [ItemDefAssociation]
+            [ItemDefAssociation(useOnServer = true, useOnClient = false)]
             private static ItemDef GetItemDef() => SS2Content.Items.FlowerTurret;
 
 

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9057f7f601990a4883b2cb295c4f43e, type: 3}
   m_Name: ThunderKitSettings
   m_EditorClassIdentifier: 
-  FirstLoad: 1
+  FirstLoad: 0
   ShowOnStartup: 1
-  GameExecutable: 
-  GamePath: 
-  Is64Bit: 0
+  GameExecutable: Risk of Rain 2.exe
+  GamePath: C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2
+  Is64Bit: 1
   DateTimeFormat: HH:mm:ss:fff
   CreatedDateFormat: MMM/dd HH:mm:ss
   ShowLogWindow: 1
@@ -27,11 +27,14 @@ MonoBehaviour:
   CachedImageCount: 0
   CacheSize: 0
   MarkdownOpenMode: 1
-  SelectedPipeline: {fileID: 0}
-  SelectedManifest: {fileID: 0}
+  SelectedPipeline: {fileID: 11400000, guid: 68c7b121b5b62de4bb13463a5f5c89ad, type: 2}
+  SelectedManifest: {fileID: -3892906877110538616, guid: bcbdefdb47e2f8f45bdd7a2a4559b405,
+    type: 2}
   QuickAccessPipelines:
+  - {fileID: 11400000, guid: 1c60dcfcbb0a6594c9b325a8089d9be5, type: 2}
   - {fileID: 11400000, guid: 4ca85e634dc2335479b864b471c5184c, type: 2}
   - {fileID: 11400000, guid: 82be5eb040e6b904da2e986f2951a106, type: 2}
+  - {fileID: 11400000, guid: 69869c9c0aafac241bffcb52a0be3d10, type: 2}
   - {fileID: 11400000, guid: 00bbc80fe004c7b4ca79ec7027dd4858, type: 2}
   - {fileID: 11400000, guid: 026ffab2599a1bd40a16e330a22ae578, type: 2}
   - {fileID: 11400000, guid: e30deea31be13f04bb22833911e8bac0, type: 2}
@@ -41,10 +44,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c517bb88d98991849b16129e77d5d02b, type: 2}
   - {fileID: 11400000, guid: d424f9d32be64004b8e7493770703b56, type: 2}
   - {fileID: 11400000, guid: 1eeec3fcc15b1ab42bdba19f1f5d5b36, type: 2}
-  - {fileID: 11400000, guid: 69869c9c0aafac241bffcb52a0be3d10, type: 2}
   - {fileID: 11400000, guid: 0c2abf0684efa36448a4b64b4ab39247, type: 2}
   - {fileID: 11400000, guid: 0259fe54bcbfb654ca31bd2d69b2dd9b, type: 2}
   - {fileID: 11400000, guid: 95e68a7280e4b1f4f8e5711f4d396ac3, type: 2}
+  - {fileID: 11400000, guid: 68c7b121b5b62de4bb13463a5f5c89ad, type: 2}
   - {fileID: 11400000, guid: 09fcc6baa3547bb4dbdf20b4864f7032, type: 2}
   - {fileID: 11400000, guid: bddd3e87f7613274a9ac0a2e9bf85d33, type: 2}
   - {fileID: 11400000, guid: 8b7f2e733b295fb4ebbaa9360adbee0a, type: 2}
@@ -54,6 +57,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5c00d8b8ed789204da01150b17abd26f, type: 2}
   QuickAccessManifests:
   - {fileID: -3892906877110538616, guid: bcbdefdb47e2f8f45bdd7a2a4559b405, type: 2}
-  - {fileID: -3892906877110538616, guid: e8898db4e89ccab9a80732c5643b7eea, type: 2}
+  - {fileID: -3892906877110538616, guid: 3d23e8dfeed6fda459a85207971f1cdf, type: 2}
   - {fileID: 11400000, guid: 5ceb1d8ed3af40d4d806e9756b403649, type: 2}
-  ImportConfiguration: {fileID: 0}
+  ImportConfiguration: {fileID: 11400000, guid: c17ec88d6a898a94b8c4f34789d75c6c,
+    type: 2}
