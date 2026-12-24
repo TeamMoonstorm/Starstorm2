@@ -433,7 +433,9 @@ namespace SS2
         {
             foreach (EtherealDifficulty diff in instances)
             {
-                DifficultyCatalog.GetDifficultyDef(diff.index).scalingValue = diff.defaultScalingValue;
+                DifficultyDef def = DifficultyCatalog.GetDifficultyDef(diff.index);
+                if (def != null) // null when quitting the game mid-run
+                    def.scalingValue = diff.defaultScalingValue;
             }
         }
         public DifficultyIndex index;

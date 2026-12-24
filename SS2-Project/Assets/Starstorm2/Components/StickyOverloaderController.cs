@@ -123,6 +123,11 @@ namespace SS2.Components
         {
             InstanceTracker.Remove(this);
         }
+        private void OnDestroy()
+        {
+            // indicator gets unparented in Start and isn't networked, so everyone has to clean up their own
+            if (indicator) Destroy(indicator.gameObject);
+        }
         private void FixedUpdate()
         {
             if(stuckBody)
@@ -243,8 +248,8 @@ namespace SS2.Components
                     stuckBody.SetBuffCount(SS2Content.Buffs.BuffStickyOverloader.buffIndex, 0);
             }
 
-            NetworkServer.Destroy(gameObject);
-            if (indicator) NetworkServer.Destroy(indicator.gameObject);
+            if (NetworkServer.active)
+                NetworkServer.Destroy(gameObject);
         }
     }
 }

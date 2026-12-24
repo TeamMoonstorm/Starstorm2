@@ -254,16 +254,22 @@ namespace SS2.Items
                 beam = GameObject.Find("TeleporterBaseMesh/BuiltInEffects/ChargingEffect/BetweenProngs/Loop/Beam")?.GetComponent<ParticleSystem>();
                 rangeIndicator = hzc.radiusIndicator;
 
+                // modded teleporters might not have any of these objects, so everything has to be null checked
+
                 //resize & recolor large teleporter particles
-                var tppMain = telePassiveParticles.main;
-                tppMain.startColor = new Color(0.8f, .42f, 0f);
+                if (telePassiveParticles)
+                {
+                    var tppMain = telePassiveParticles.main;
+                    tppMain.startColor = new Color(0.8f, .42f, 0f);
+                }
 
                 //resize & recolor particles above teleporter well
                 /*var tcpMain = teleCenterParticles.main;
                 tcpMain.startColor = new Color(0.8f, .42f, 0f);*/
 
                 //re-material the range indicator
-                rangeIndicator.material = SS2Assets.LoadAsset<Material>("matAcceleratorTeleporterRangeIndicator", SS2Bundle.Items);
+                if (rangeIndicator)
+                    rangeIndicator.material = SS2Assets.LoadAsset<Material>("matAcceleratorTeleporterRangeIndicator", SS2Bundle.Items);
 
                 //lightning effects
                 /*var lightningPSR = lightningParticles.GetComponent<ParticleSystemRenderer>();
@@ -271,20 +277,31 @@ namespace SS2.Items
                 lightningLightRef.color = new Color(0.8f, .42f, 0f);*/
 
                 //idletocharging
-                var corePSR = betweenProngsCore.GetComponent<ParticleSystemRenderer>();
-                corePSR.material = SS2Assets.LoadAsset<Material>("matAcceleratorTPFire", SS2Bundle.Items);
-                coreLightRef.color = new Color(0.8f, .42f, 0f);
+                if (betweenProngsCore)
+                {
+                    var corePSR = betweenProngsCore.GetComponent<ParticleSystemRenderer>();
+                    corePSR.material = SS2Assets.LoadAsset<Material>("matAcceleratorTPFire", SS2Bundle.Items);
+                }
+                if (coreLightRef)
+                    coreLightRef.color = new Color(0.8f, .42f, 0f);
 
                 //3DDebris
-                var debrisPSR = debris.GetComponent<ParticleSystemRenderer>();
-                debrisPSR.trailMaterial = SS2Assets.LoadAsset<Material>("matAcceleratorExplosion", SS2Bundle.Items);
+                if (debris)
+                {
+                    var debrisPSR = debris.GetComponent<ParticleSystemRenderer>();
+                    debrisPSR.trailMaterial = SS2Assets.LoadAsset<Material>("matAcceleratorExplosion", SS2Bundle.Items);
+                }
 
                 //charging effects
-                var ringPSR = chargingRing.GetComponent<ParticleSystemRenderer>();
-                ringPSR.material = SS2Assets.LoadAsset<Material>("matAcceleratorTPShockwave", SS2Bundle.Items);
+                if (chargingRing)
+                {
+                    var ringPSR = chargingRing.GetComponent<ParticleSystemRenderer>();
+                    ringPSR.material = SS2Assets.LoadAsset<Material>("matAcceleratorTPShockwave", SS2Bundle.Items);
+                }
 
                 //center beam
-                loopLight.color = new Color(0.8f, .42f, 0f);
+                if (loopLight)
+                    loopLight.color = new Color(0.8f, .42f, 0f);
                 var beamCorePSR = core?.GetComponent<ParticleSystemRenderer>();
                 if(beamCorePSR)
                     beamCorePSR.material = SS2Assets.LoadAsset<Material>("matAcceleratorTPFire", SS2Bundle.Items);

@@ -16,6 +16,9 @@
         * Fixed an NRE from Sticky Overloader when it's target is destroyed
         * Teleporters that were missing charging effects should no longer cause errors on spawn, allowing for ethereal upgrades to still get boss items, extra credits and portal
         * Fixed an NRE on offering Zanzan an invalid choice or trading with a disabled item
+    * Fixed an NRE on clients when a teleporter is started during an elite event
+    * Fixed an NRE from Ethereal difficulties when quitting the game mid-run
+    * Fixed broken unicode characters in NemMercs tokens, likely harmed nobody but a quick scan of searching for broken tokens found it
 * Items
     * White Flag
         * Fixed Pride Flag year long round config option
@@ -23,6 +26,8 @@
         * Added new item displays for SOTS and HC survivors
         * Added a config to have the item display always active
         * Added to Bottled Chaos's blacklist
+    * Field Accelerator
+        * Fixed an NRE with modded teleporters that are missing vanilla teleporter effects (Specifically for SnowtimeStages)
 * Chirr
     * Officially implemented Starnoenas' [ChirrStorm2](https://thunderstore.io/c/riskofrain2/p/Stars_In_The_Sky/ChirrStorm2/) skin pack with achievements and new vfx! 
         * CH1R - Grand Mastery
@@ -40,9 +45,14 @@
     * Reworked Isopod's achievement to no longer require SOTV.
         * As Chirr, keep an Elder Lemurian airborne for 9 seconds.
     * Fixed an NRE from FootstepHandler upon selection
+    * Fixed an NRE when a friend dies after its original leader was destroyed
+    * Fixed clients creating an extra unattached flower turret for each friend
+    * Removed log spam while aiming a grabbed target
 * 0.7 Beta
     * Fixed more Ethereal Sapling networking issues
-
+    * Fixed Sticky Overloader's blast indicator not being cleaned up after exploding (I hope this time)
+    * Fixed Neurotoxin Gland log spamming warnings on clients
+    
 ### 0.6.50
 * 0.7 Beta
     * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage

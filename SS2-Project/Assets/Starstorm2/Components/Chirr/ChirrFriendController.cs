@@ -330,7 +330,8 @@ namespace SS2.Components
 			
 			if (master.TryGetComponent(out BaseAI ai))
 			{
-				ai.leader.gameObject = this.currentFriend.leaderObject;
+				// Call GetComponent on anything that isnt truly null, so we dont give it a destroyed object
+				ai.leader.gameObject = this.currentFriend.leaderObject ? this.currentFriend.leaderObject : null;
 			}
 
 			this.currentFriend = default(Friend);

@@ -13,9 +13,13 @@ Starstorm 2 is a work-in-progress RoR2 port/sequel of Starstorm, a diverse gamep
 
 ## Developing/Contributions
 
-Currently Starstorm 2 is a team-driven effort and many ideas are heavily baked in-house before making it to the mod. As a result of this, it is heavily recommended to discuss any planned large-scale contributions (content such as new survivors, items, etc.) before developing them to ensure everything is good to go. Contact of this type can be made in our Discord server, or you can directly message swuff★#2224.
+Currently Starstorm 2 is a team-driven effort and many ideas are heavily baked in-house before making it to the mod. As a result of this, it is heavily recommended to discuss any planned large-scale contributions (content such as new survivors, items, etc.) before developing them to ensure everything is good to go. Contact of this type can be made in our Discord server.
 
 Understand that **large-scale pull requests may be turned down if not discussed beforehand!!!** Please come to us before implementing.
+
+We do not allow any GenAI assisted/generated or developed contributions, translations, or bug fixes. 
+
+We additionally do not allow GenAI assisted or generated reuploads/fixes/patches of Starstorm 2 on any mod hosting platform.
 
 That said, if you are looking to contribute to the project, set-up instructions can be found below:
 

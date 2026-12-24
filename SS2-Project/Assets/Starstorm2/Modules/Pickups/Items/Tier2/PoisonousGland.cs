@@ -167,7 +167,8 @@ namespace SS2.Items
                         debuff++;
                     }
                 }
-                DotController dotController = DotController.FindDotController(base.gameObject);
+                // FindDotController is server only and always returns null on clients
+                DotController dotController = NetworkServer.active ? DotController.FindDotController(base.gameObject) : null;
                 if (dotController)
                 {
                     for (DotController.DotIndex dotIndex = DotController.DotIndex.Bleed; dotIndex < DotController.DotIndex.Count; dotIndex++)

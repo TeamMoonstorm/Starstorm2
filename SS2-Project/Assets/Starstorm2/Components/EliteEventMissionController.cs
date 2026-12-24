@@ -130,7 +130,10 @@ namespace SS2
                 director.onSpawnedServer.RemoveListener(OnSpawnedServer);
             }
             GlobalEventManager.onCharacterDeathGlobal -= OnCharacterDeathGlobal;
-            gameplayEvent.EndEvent();
+            
+            // never assigned on clients
+            if (NetworkServer.active && gameplayEvent) 
+                gameplayEvent.EndEvent();
             
         }
 

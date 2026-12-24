@@ -23,7 +23,7 @@ namespace SS2.Survivors
         // TODO Make these statics configurable
         public static float tranqDuration = 5f;
 
-        [FormatToken("SS2_BANDIT_TRANQ_GUN_DESC", FormatTokenAttribute.OperationTypeEnum.MultiplyByN, 100, 1)]
+        [FormatToken("SS2_BANDIT_TRANQ_GUN_DESC", FormatTokenAttribute.OperationTypeEnum.MultiplyByN, 100, 0)]
         public static float tranqDamageAmount = 3.0f;
 
         public static float tranqBulletRadius = 1.2f;

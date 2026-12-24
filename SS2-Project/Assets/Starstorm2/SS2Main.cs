@@ -30,7 +30,7 @@ namespace SS2
     {
         public const string GUID = "com.TeamMoonstorm.Starstorm2";
         public const string MODNAME = "Starstorm 2";
-        public const string VERSION = "0.6.50";
+        public const string VERSION = "0.6.51";
 
         internal static SS2Main Instance { get; private set; }
 
