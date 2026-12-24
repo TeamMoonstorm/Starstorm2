@@ -90,16 +90,6 @@ namespace EntityStates.Chirr
 			float hSpeed = hDistance / flightDuration;
 			
 			this.desiredTrajectory = hSpeed * hBetween.normalized;
-
-
-			SS2Log.Info("aimOrigin " + aimOrigin);
-			SS2Log.Info("hitPoint " + hitPoint);
-			SS2Log.Info("victimFootPosition " + victimFootPosition);
-			SS2Log.Info("flightDuration " + flightDuration);
-			SS2Log.Info("hBetween " + hBetween);
-			SS2Log.Info("hSpeed " + hSpeed);
-			SS2Log.Info("hDistance " + hDistance);
-			SS2Log.Info("desiredTrajectory " + desiredTrajectory);
 		}
 
 		public Vector3 GetBetterFootPosition()
