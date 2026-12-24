@@ -52,6 +52,7 @@
     * Fixed more Ethereal Sapling networking issues
     * Fixed Sticky Overloader's blast indicator not being cleaned up after exploding (I hope this time)
     * Fixed Neurotoxin Gland log spamming warnings on clients
+    
 ### 0.6.50
 * 0.7 Beta
     * Fixed an issue where not hitting an Ethereal Sapling would break the teleporter on the next stage
