@@ -56,7 +56,7 @@ namespace SS2.Artifacts
 
         public override bool IsAvailable(ContentPack contentPack)
         {
-            return true;
+            return base.IsAvailable(contentPack);
         }
 
         public override void OnArtifactDisabled()

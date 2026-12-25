@@ -22,7 +22,8 @@ namespace SS2
         public const string ID_SURVIVOR = PREFIX + "Survivors";
         public const string ID_MONSTER = PREFIX + "Monsters";
         public const string ID_EVENT = PREFIX + "Events";
-        public const string ID_INTERACTABLE = PREFIX + "Interactable";
+        public const string ID_ELITE = PREFIX + "Elites";
+        public const string ID_INTERACTABLE = PREFIX + "Interactables";
         public const string ID_MISC = PREFIX + "Miscellaneous";
         public const string ID_BETA = PREFIX + "Beta Content";
         public const string ID_ACCESSIBILITY = PREFIX + "Accessibility";
@@ -35,7 +36,8 @@ namespace SS2
         public static ConfigFile ConfigSurvivor { get; private set; }
         public static ConfigFile ConfigMonster { get; private set; }
         public static ConfigFile ConfigEvent { get; private set; }
-        //public static ConfigFile ConfigInteractable { get; private set; }
+        public static ConfigFile ConfigElite { get; private set; }
+        public static ConfigFile ConfigInteractable { get; private set; }
         public static ConfigFile ConfigMisc { get; private set; }
         public static ConfigFile ConfigBeta { get; private set; }
         public static ConfigFile ConfigAccessibility { get; private set; }
@@ -67,7 +69,8 @@ namespace SS2
             ModSettingsManager.SetModIcon(icon, GUID(ID_SURVIVOR), MODNAME(ID_SURVIVOR));
             ModSettingsManager.SetModIcon(icon, GUID(ID_MONSTER), MODNAME(ID_MONSTER));
             ModSettingsManager.SetModIcon(icon, GUID(ID_EVENT), MODNAME(ID_EVENT));
-            //ModSettingsManager.SetModIcon(icon, GUID(ID_INTERACTABLE), MODNAME(ID_INTERACTABLE));
+            ModSettingsManager.SetModIcon(icon, GUID(ID_ELITE), MODNAME(ID_ELITE));
+            ModSettingsManager.SetModIcon(icon, GUID(ID_INTERACTABLE), MODNAME(ID_INTERACTABLE));
             ModSettingsManager.SetModIcon(icon, GUID(ID_ARTIFACT), MODNAME(ID_ARTIFACT));
             ModSettingsManager.SetModIcon(icon, GUID(ID_MISC), MODNAME(ID_MISC));
             ModSettingsManager.SetModIcon(icon, GUID(ID_BETA), MODNAME(ID_BETA));
@@ -78,14 +81,14 @@ namespace SS2
 
         internal SS2Config(BaseUnityPlugin bup)
         {
-
             ConfigFactory = new ConfigFactory(bup, true);          
             ConfigMain = CreateConfigFile(ID_MAIN, true);
             ConfigItem = CreateConfigFile(ID_ITEM, true);           
             ConfigSurvivor = CreateConfigFile(ID_SURVIVOR, true);
             ConfigMonster = CreateConfigFile(ID_MONSTER, true);
             ConfigEvent = CreateConfigFile(ID_EVENT, true);
-            //ConfigInteractable = CreateConfigFile(ID_INTERACTABLE, true);
+            ConfigElite = CreateConfigFile(ID_ELITE, true);
+            ConfigInteractable = CreateConfigFile(ID_INTERACTABLE, true);
             
             ConfigArtifact = CreateConfigFile(ID_ARTIFACT, true);
             ConfigMisc = CreateConfigFile(ID_MISC, true);

@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MSU.Config;
+using RiskOfOptions.OptionConfigs;
 using UnityEngine;
 using RoR2.ContentManagement;
 
@@ -27,7 +29,24 @@ namespace SS2
         public EquipmentDef EquipmentDef { get; protected set; }
         public abstract SS2AssetRequest<EliteAssetCollection> AssetRequest { get; }
         public abstract void Initialize();
-        public abstract bool IsAvailable(ContentPack contentPack);
+        
+        public virtual bool IsAvailable(ContentPack contentPack)
+        {
+            ConfiguredBool isDisabled = SS2Config.ConfigFactory.MakeConfiguredBool(false, b =>
+            {
+                b.section = "00 - Elite Disabling";
+                b.key = $"Disable Elite: {MSUtil.NicifyString(GetType().Name)}";
+                b.description = "Set this to true if you want to disable this elite from appearing in game.";
+                b.configFile = SS2Config.ConfigElite;
+                b.checkBoxConfig = new CheckBoxConfig
+                {
+                    restartRequired = true
+                };
+            }).DoConfigure();
+
+            return !isDisabled;
+        }
+        
         public virtual IEnumerator LoadContentAsync()
         {
             using SS2AssetRequest<EliteAssetCollection> request = AssetRequest;

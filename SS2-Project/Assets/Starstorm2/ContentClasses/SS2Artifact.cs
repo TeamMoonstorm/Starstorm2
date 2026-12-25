@@ -4,6 +4,8 @@ using RoR2;
 using RoR2.ContentManagement;
 using System.Collections;
 using System.Collections.Generic;
+using MSU.Config;
+using RiskOfOptions.OptionConfigs;
 using UnityEngine;
 
 namespace SS2
@@ -23,7 +25,23 @@ namespace SS2
         public abstract SS2AssetRequest assetRequest { get; }
 
         public abstract void Initialize();
-        public abstract bool IsAvailable(ContentPack contentPack);
+        
+        public virtual bool IsAvailable(ContentPack contentPack)
+        {
+            ConfiguredBool isDisabled = SS2Config.ConfigFactory.MakeConfiguredBool(false, b =>
+            {
+                b.section = "00 - Artifact Disabling";
+                b.key = $"Disable Artifact: {MSUtil.NicifyString(GetType().Name)}";
+                b.description = "Set this to true if you want to disable this artifact from appearing in game.";
+                b.configFile = SS2Config.ConfigArtifact;
+                b.checkBoxConfig = new CheckBoxConfig
+                {
+                    restartRequired = true
+                };
+            }).DoConfigure();
+
+            return !isDisabled;
+        }
 
         public virtual IEnumerator LoadContentAsync()
         {

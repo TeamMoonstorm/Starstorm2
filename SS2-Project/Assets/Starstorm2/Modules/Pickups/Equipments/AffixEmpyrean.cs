@@ -29,10 +29,6 @@ namespace SS2.Equipments
             Run.onRunStartGlobal += CreateWhitelist;
             IL.RoR2.CharacterBody.RecalculateStats += RecalculateStatsEmpyreanIL;
         }
-        public override bool IsAvailable(ContentPack contentPack)
-        {
-            return true;
-        }
 
         #region Hooks
         private void RecalculateStatsEmpyreanIL(ILContext il)

@@ -26,15 +26,14 @@ namespace SS2.Interactables
             return !card.GetSpawnCard().prefab.GetComponent<PedestalBehavior>();
         }
 
-    private void PingIndicator_RebuildPing(MonoMod.Cil.ILContext il)
+        private void PingIndicator_RebuildPing(MonoMod.Cil.ILContext il)
         {
             // TODO: check for PedestalBehavior component and add the pickup's name to the string
         }
 
         public override bool IsAvailable(ContentPack contentPack)
         {
-            return SS2Config.enableBeta;
+            return base.IsAvailable(contentPack) && SS2Config.enableBeta;
         }
-
     }
 }

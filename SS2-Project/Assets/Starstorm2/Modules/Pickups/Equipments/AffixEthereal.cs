@@ -42,12 +42,7 @@ namespace SS2.Equipments
             // Used for suicide buff
             BuffOverlays.AddBuffOverlay(buffHakai, matHakaiOverlay);
         }
-
-
-        public override bool IsAvailable(ContentPack contentPack)
-        {
-            return true;
-        }
+        
         public override void OnEquipmentLost(CharacterBody body)
         {
         }
