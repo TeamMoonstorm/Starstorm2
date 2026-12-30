@@ -67,6 +67,14 @@ namespace SS2.Survivors
 
             //reduce armor
             args.armorAdd -= sicknessBuffCount * 5;
+
+            //Small stat boost while nucleator's special is active
+            if (sender.HasBuff(SS2Content.Buffs.bdNukeSpecial))
+            {
+                args.attackSpeedMultAdd += 0.1f;
+                args.damageMultAdd += 0.1f;
+                args.moveSpeedMultAdd += 0.1f;
+            }
         }
 
         private void FindAndInitAssets()
@@ -126,7 +134,7 @@ namespace SS2.Survivors
 
         public override bool IsAvailable(ContentPack contentPack)
         {
-            return false;
+            return SS2Config.enableBeta && base.IsAvailable(contentPack);
         }
 
         /// <summary>
