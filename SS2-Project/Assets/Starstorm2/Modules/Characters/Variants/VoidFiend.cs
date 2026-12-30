@@ -1,4 +1,4 @@
-﻿using MSU;
+using MSU;
 using RoR2;
 using RoR2.ContentManagement;
 using RoR2.Skills;
@@ -16,7 +16,7 @@ namespace SS2.Survivors
         SkillDef sdCorruptedSwipe;
         public override void Initialize()
         {
-            sdUncorruptedSwipe = assetCollection.FindAsset<SkillDef>("sdUncorruptedSwipe");
+            /*sdUncorruptedSwipe = assetCollection.FindAsset<SkillDef>("sdUncorruptedSwipe");
             sdCorruptedSwipe = assetCollection.FindAsset<SkillDef>("sdCorruptedSwipe");
 
             GameObject voidSurvivorBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/DLC1/VoidSurvivor/VoidSurvivorBody.prefab").WaitForCompletion();
@@ -35,7 +35,7 @@ namespace SS2.Survivors
                 viewableNode = new ViewablesCatalog.Node(sdUncorruptedSwipe.skillNameToken, false, null)
             };
 
-            On.EntityStates.VoidSurvivor.CorruptMode.CorruptMode.OnEnter += FixAlts;
+            On.EntityStates.VoidSurvivor.CorruptMode.CorruptMode.OnEnter += FixAlts;*/
 
         }
 

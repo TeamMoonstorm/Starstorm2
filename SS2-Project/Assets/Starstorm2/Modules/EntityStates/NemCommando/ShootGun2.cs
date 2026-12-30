@@ -49,14 +49,7 @@ namespace EntityStates.NemCommando
             {
                 tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/GoldGat/TracerGoldGat.prefab").WaitForCompletion();
             }
-            if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_GM")
-            {
-                muzzleString = "Suppressor";
-            }
-            else
-            {
-                muzzleString = "Muzzle";
-            }
+            muzzleString = skinNameToken == "SS2_SKIN_NEMCOMMANDO_GM" ? "Suppressor" : "Muzzle";
 
             animator.SetBool("shouldAdditiveReload", false);
 

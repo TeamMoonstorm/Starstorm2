@@ -15,6 +15,8 @@ using Path = System.IO.Path;
 using SS2;
 using UnityEngine.Networking;
 using System.Linq;
+using Object = UnityEngine.Object;
+
 namespace Moonstorm.Starstorm2.Editor
 {
     [CustomEditor(typeof(ExtendedAssetCollection), editorForChildClasses: true)]
@@ -246,11 +248,169 @@ namespace Moonstorm.Starstorm2.Editor
     //public class SceneAssetCollectionEditor : AssetCollectionEditor
     //{
     //}
+    
+    /*[CustomPropertyDrawer(typeof(SkinAssetCollectionEntry))]
+    public class SkinAssetCollectionEditor : PropertyDrawer
+    {
+        private List<Object> skinObjects = new();
+        private bool firstRun;
+        
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            EditorGUI.BeginProperty(position, label, property);
+            
+            SerializedProperty baseObject = property.FindPropertyRelative("baseObject");
+            SerializedProperty skinObject = property.FindPropertyRelative("skinObject");
 
-    //[CustomEditor(typeof(VanillaSurvivorAssetCollection))]
-    //public class VanillaSurvivorAssetCollectionEditor : AssetCollectionEditor
-    //{
+            if (baseObject.objectReferenceValue)
+            {
+                if (skinObjects.Count == 0 && skinObject.objectReferenceValue != null)
+                {
+                    Debug.Log("regnerating skin list .,,.");
+                    skinObjects = new();
+                    RegenerateSkinList(property);
+                    Debug.Log("skin lis = ");
+                    foreach (var skin in skinObjects)
+                    {
+                        Debug.Log(skin.name);
+                    }
+                }
 
-    //}
+                if (skinObject.objectReferenceValue == null)
+                {
+                    Debug.Log("skinobject was null .,,.");
+                    skinObjects = new();
+                    RegenerateSkinList(property);
+                    
+                    var assets = property.serializedObject.FindProperty("assets");
+                    for (int j = 0; j < assets.arraySize; j++)
+                    {
+                        var element = assets.GetArrayElementAtIndex(j);
+                        if (!skinObjects.Contains(element.objectReferenceValue))
+                        {
+                            assets.MoveArrayElement(assets.arraySize - 1, j);
+                            assets.arraySize--;
+                            break;
+                        }
+                    }
+                }
+                else if (!skinObjects.Contains(skinObject.objectReferenceValue))
+                {
+                    Debug.Log("skinobject was replaced .,,.");
+                    //try to find new object
+                    if(property.serializedObject.targetObject is SkinAssetCollection sac)
+                    {
+                        Debug.Log("asd");
+                        List<Object> instanceList = new();
+                        foreach (var asset in sac.skinOriginAssets)
+                        {
+                            if(asset.skinObject != null)
+                                instanceList.Add(asset.skinObject);
+                        }
+                        
+                        Object newObj = null;
+                        Object oldObj = null;
+                        foreach (var instance in instanceList)
+                        {
+                            if (!skinObjects.Contains(instance))
+                            {
+                                Debug.Log("2");
+                                newObj = instance;
+                                break;
+                            }
+                        }
+                        foreach (var instance in skinObjects)
+                        {
+                            if (!instanceList.Contains(instance))
+                            {
+                                Debug.Log("2");
+                                oldObj = instance;
+                                break;
+                            }
+                        }
+
+                        Debug.Log($"looking for {oldObj} to replace wiht {newObj}");
+
+                        bool replaced = false;
+                        //replace object in asset collection
+                        for (int i = 0; i < sac.assets.Length; i++)
+                        {
+                            if (sac.assets[i] == oldObj)
+                            {
+                                Debug.Log($"found !! replacing {oldObj} with {newObj}");
+                                sac.assets[i] = newObj;
+                                replaced = true;
+                                break;
+                            }
+                        }
+
+                        if (!replaced)
+                        {
+                            Debug.Log("couldnt find ,., appending !");
+                            HG.ArrayUtils.ArrayAppend(ref sac.assets, newObj);
+                        }
+                        
+                        skinObjects = new();
+                        RegenerateSkinList(property);
+                    }
+                    else
+                    {
+                        skinObjects = new();
+                        RegenerateSkinList(property);
+                    }
+                }
+            }
+            
+
+            Rect labelRect = new Rect(position.x, position.y, position.width, position.height);
+            
+            position = EditorGUI.PrefixLabel(labelRect, 
+                GUIUtility.GetControlID(FocusType.Passive), 
+                new GUIContent( baseObject.objectReferenceValue != null ?
+                baseObject.objectReferenceValue.name : 
+                "empty"));
+            
+            int indent = EditorGUI.indentLevel;
+            EditorGUI.indentLevel = 0;
+            
+            float widthSize = position.width / 2;
+            
+            Rect pos1 = new Rect(position.x, position.y, widthSize, position.height);
+            Rect pos2 = new Rect(position.x + widthSize, position.y, widthSize, position.height);
+            
+            EditorGUI.PropertyField(pos1, baseObject, GUIContent.none);
+            EditorGUI.PropertyField(pos2, skinObject, GUIContent.none);
+            
+            EditorGUI.indentLevel = indent;
+            
+            EditorGUI.EndProperty();
+        }
+
+        private void RegenerateSkinList(SerializedProperty property)
+        {
+            //build a local list of skin objects to make sur ethe base asset collection has ,..,
+            if(property.serializedObject.targetObject is SkinAssetCollection sac)
+            {
+                foreach (var asset in sac.skinOriginAssets)
+                {
+                    if(asset.skinObject != null)
+                        skinObjects.Add(asset.skinObject);
+                }
+                
+                //make sure the base asset collection has every skin object ,.,.
+                foreach (var skin in skinObjects)
+                {
+                    bool hasSkin = sac.assets.Any(element => element == skin);
+
+                    if (!hasSkin)
+                    {
+                        HG.ArrayUtils.ArrayAppend(ref sac.assets, skin);
+                    }
+                }
+            }
+          
+            
+        }
+    }*/
 }
 #endif
