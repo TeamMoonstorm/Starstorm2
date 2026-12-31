@@ -1,6 +1,8 @@
 ﻿using SS2;
 using RoR2;
+using SS2.Modules;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
 namespace EntityStates.NemCommmando
@@ -23,6 +25,7 @@ namespace EntityStates.NemCommmando
         private EntityStateMachine swordSM;
         private NetworkStateMachine nsm;
         private string skinNameToken;
+        private GameObject JetEffectSkinned;
 
         public override void OnEnter()
         {
@@ -64,26 +67,28 @@ namespace EntityStates.NemCommmando
 
             skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
 
-            if ((bool)JetEffect && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
+            JetEffectSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, JetEffect);
+
+            if (JetEffectSkinned && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
             {
-                //red
-                if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_DEFAULT")
-                    JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJets", SS2Bundle.NemCommando);
-                //yellow
-                if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY")
-                    JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJetsYellow", SS2Bundle.NemCommando);
-                //blue
-                if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO")
-                    JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJetsBlue", SS2Bundle.NemCommando);
+                // //red
+                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_DEFAULT")
+                //     JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJets", SS2Bundle.NemCommando);
+                // //yellow
+                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY")
+                //     JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJetsYellow", SS2Bundle.NemCommando);
+                // //blue
+                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO")
+                //     JetEffect = SS2Assets.LoadAsset<GameObject>("NemCommandoDashJetsBlue", SS2Bundle.NemCommando);
                 Transform transform = childLocator.FindChild(DashJetL);
                 Transform transform2 = childLocator.FindChild(DashJetR);
                 if ((bool)transform)
                 {
-                    Object.Instantiate(JetEffect, transform);
+                    Object.Instantiate(JetEffectSkinned, transform);
                 }
                 if ((bool)transform2)
                 {
-                    Object.Instantiate(JetEffect, transform2);
+                    Object.Instantiate(JetEffectSkinned, transform2);
                 }
             }
 

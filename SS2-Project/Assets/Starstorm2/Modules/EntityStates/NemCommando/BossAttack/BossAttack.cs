@@ -4,6 +4,7 @@ using R2API;
 using RoR2;
 using UnityEngine;
 using MSU;
+using SS2.Modules;
 
 namespace EntityStates.Nemmando
 {
@@ -24,7 +25,7 @@ namespace EntityStates.Nemmando
         public static float minEmission;
         public static GameObject effectPrefab;
         public static GameObject hitEffectPrefab;
-
+        
         private float hitStopwatch;
         private float duration;
         private int hitCount;
@@ -36,7 +37,8 @@ namespace EntityStates.Nemmando
         public Material swordMat;
         public Material matInstance;
         private float minimumEmission;
-        private string skinNameToken;
+        private GameObject effectPrefabSkinned;
+        private GameObject hitEffectPrefabSkinned;
 
         public CameraTargetParams.CameraParamsOverrideHandle camOverrideHandle;
         
@@ -58,7 +60,10 @@ namespace EntityStates.Nemmando
 
             characterBody.bodyFlags |= CharacterBody.BodyFlags.IgnoreFallDamage;
 
-            skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
+            effectPrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, effectPrefab);
+            hitEffectPrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, hitEffectPrefab);
+            
+            /*skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
 
             if (skinNameToken != "SS2_SKIN_NEMCOMMANDO_DEFAULT" && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
             {
@@ -80,6 +85,7 @@ namespace EntityStates.Nemmando
             {
                 effectPrefab = SS2Assets.LoadAsset<GameObject>("DecisiveStrikeSlash", SS2Bundle.NemCommando);
             }
+            */
 
             DamageTypeCombo damageType = DamageType.Stun1s;
             damageType.damageSource = DamageSource.Special;
@@ -100,7 +106,7 @@ namespace EntityStates.Nemmando
                 procChainMask = default,
                 procCoefficient = 1f,
                 radius = radius,
-                impactEffect = EffectCatalog.FindEffectIndexFromPrefab(hitEffectPrefab),
+                impactEffect = EffectCatalog.FindEffectIndexFromPrefab(hitEffectPrefabSkinned),
                 teamIndex = GetTeam()
             };
             DamageAPI.AddModdedDamageType(blastAttack, SS2.Survivors.NemCommando.GougeDamageType);
@@ -114,7 +120,7 @@ namespace EntityStates.Nemmando
                 EffectData data = new EffectData();
                 data.scale = characterBody.bestFitRadius * 10;
                 data.origin = characterBody.corePosition;
-                EffectManager.SpawnEffect(effectPrefab, data, true);
+                EffectManager.SpawnEffect(effectPrefabSkinned, data, true);
 
             }
             FireAttack();
@@ -149,7 +155,7 @@ namespace EntityStates.Nemmando
                 EffectData data = new EffectData();
                 data.scale = characterBody.bestFitRadius * 10;
                 data.origin = characterBody.corePosition;
-                EffectManager.SpawnEffect(effectPrefab, data, true);
+                EffectManager.SpawnEffect(effectPrefabSkinned, data, true);
 
             }
         }

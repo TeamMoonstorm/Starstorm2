@@ -91,17 +91,27 @@ MonoBehaviour:
   catalogIndex: -1
   ghostPrefab: {fileID: 3428315936417622212, guid: 0cc8433b12ca39248acb5d3a07e8158e,
     type: 3}
+  ghostPrefabAddress:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: 
   cannotBeDeleted: 0
+  doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 1
   owner: {fileID: 0}
   localCollisionHappened: 0
   procCoefficient: 1
+  combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
+  CanBeParried: 1
 --- !u!114 &114470748325285162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,6 +150,8 @@ MonoBehaviour:
   damageType:
     damageType: 0
     damageTypeExtended: 0
+    damageSource: 0
+    attackIdentityIndex: 0
   useDotMaxStacksFromAttacker: 0
   dotMaxStacksFromAttacker: 4294967295
 --- !u!114 &114814612895842725
@@ -155,6 +167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultTeam: -1
+  maintainDefault: 0
 --- !u!114 &114404445773257635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,17 +199,30 @@ MonoBehaviour:
   impactEffect: {fileID: 5126768821261840775, guid: 16da2512471676b43b604f7209790ece,
     type: 3}
   forceVector: {x: 0, y: 0, z: 0}
+  pushAwayForce: 0
   overlapProcCoefficient: 1
   maximumOverlapTargets: 100
   onServerHit:
     m_PersistentCalls:
       m_Calls: []
+  onServerHitGameObject:
+    m_PersistentCalls:
+      m_Calls: []
+  onServerHitHurtBox:
+    m_PersistentCalls:
+      m_Calls: []
   fireFrequency: 60
   resetInterval: -1
+  isSphereOverlap: 0
   requireDelayOnePhysicsFrame: 0
   ScaleWithVelocity: 0
   ScaleVelocitySource: {fileID: 0}
   ScaleWithVelocityAxis: {x: 0, y: 0, z: 1}
+  isOverrideTeam: 0
+  OverrideTeamIndex: 0
+  attackFiltering: 2
+  attackOriginPreference: 0
+  HitBoxGroupName: 
 --- !u!54 &54927083119751394
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -310,3 +336,4 @@ MonoBehaviour:
   m_Script: {fileID: 1783796254, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  showAsSphere: 0

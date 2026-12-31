@@ -3,6 +3,7 @@ using RoR2;
 using RoR2.Projectile;
 using UnityEngine;
 using MSU;
+using SS2.Modules;
 
 namespace EntityStates.NemCommando
 {
@@ -20,16 +21,16 @@ namespace EntityStates.NemCommando
         public static float projectileSpeed;
         public static float baseDuration;
         public static GameObject projectilePrefab;
+        public static GameObject muzzleFlash;
 
         private float recoil;
         private float duration;
         private float fireDuration;
         private bool hasFired;
         private string muzzleString;
-
-        private string skinNameToken;
-        private GameObject muzzleFlash;
-
+        public GameObject projectilePrefabSkinned;
+        public GameObject muzzleFlashSkinned;
+        
         public override void OnEnter()
         {
             base.OnEnter();
@@ -56,27 +57,24 @@ namespace EntityStates.NemCommando
             {
                 hasFired = true;
 
-                skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
+                //skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
 
-                //red
-                muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoRed", SS2Bundle.NemCommando);
-                projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectile", SS2Bundle.NemCommando);
+                muzzleFlashSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, muzzleFlash);
+                projectilePrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, projectilePrefab);
 
+                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO" || skinNameToken.Contains("BLUE"))
+                // {
+                //     muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoBlue", SS2Bundle.NemCommando);
+                //     projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileBlue", SS2Bundle.NemCommando);
+                // }
+                // //Yellow
+                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
+                // {
+                //     muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoYellow", SS2Bundle.NemCommando);
+                //     projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileYellow", SS2Bundle.NemCommando);
+                // }
 
-                if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO" || skinNameToken.Contains("BLUE"))
-                {
-                    muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoBlue", SS2Bundle.NemCommando);
-                    projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileBlue", SS2Bundle.NemCommando);
-                }
-                //Yellow
-                if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
-                {
-                    muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoYellow", SS2Bundle.NemCommando);
-                    projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileYellow", SS2Bundle.NemCommando);
-                }
-
-
-                EffectManager.SimpleMuzzleFlash(muzzleFlash, gameObject, muzzleString, false);
+                EffectManager.SimpleMuzzleFlash(muzzleFlashSkinned, gameObject, muzzleString, false);
 
                 if (isAuthority)
                 {
@@ -87,7 +85,7 @@ namespace EntityStates.NemCommando
 
                     DamageTypeCombo damageType = DamageType.Generic;
                     damageType.damageSource = DamageSource.Secondary;
-                    ProjectileManager.instance.FireProjectile(projectilePrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), gameObject, damage, 0f, RollCrit(), DamageColorIndex.Default, null, projectileSpeed, damageType);
+                    ProjectileManager.instance.FireProjectile(projectilePrefabSkinned, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), gameObject, damage, 0f, RollCrit(), DamageColorIndex.Default, null, projectileSpeed, damageType);
                 }
             }
         }

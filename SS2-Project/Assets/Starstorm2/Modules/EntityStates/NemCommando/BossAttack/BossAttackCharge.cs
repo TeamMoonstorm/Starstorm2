@@ -1,5 +1,6 @@
 ﻿using SS2;
 using RoR2;
+using SS2.Modules;
 using UnityEngine;
 
 namespace EntityStates.Nemmando
@@ -7,8 +8,8 @@ namespace EntityStates.Nemmando
     public class BossAttackCharge : BaseSkillState
     {
         public static float baseChargeDuration;
-        public static GameObject chargeEffect;
         public static string childName;
+        public static GameObject chargeEffect;
 
         private float chargeDuration;
         private bool finishedCharge;
@@ -23,6 +24,7 @@ namespace EntityStates.Nemmando
         private GameObject chargeEffectInstance;
         private Transform areaIndicator;
         private string skinNameToken;
+        private GameObject chargeEffectSkinned;
 
         public CameraTargetParams.CameraParamsOverrideHandle camOverrideHandle;
         private CharacterCameraParamsData decisiveCameraParams = new CharacterCameraParamsData
@@ -46,7 +48,8 @@ namespace EntityStates.Nemmando
             {
                 Transform chargeTransform = childLocator.FindChild(childName);
 
-                skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
+                chargeEffectSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, chargeEffect);
+                /*skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
 
                 if (skinNameToken != "SS2_SKIN_NEMCOMMANDO_DEFAULT" && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
                 {
@@ -64,10 +67,9 @@ namespace EntityStates.Nemmando
                 //Red
                 else
                 {
-                    chargeEffect = SS2Assets.LoadAsset<GameObject>("DecisiveStrikeCharge", SS2Bundle.NemCommando);
-                }
+                }*/
 
-                chargeEffectInstance = Object.Instantiate(chargeEffect, chargeTransform);
+                chargeEffectInstance = Object.Instantiate(chargeEffectSkinned, chargeTransform);
                 //I hate this code but it just works
                 if ((bool)chargeEffectInstance)
                 {

@@ -24,6 +24,7 @@ namespace SS2.Survivors
         private GameObject distantGashProjectile;
         private GameObject distantGashProjectileBlue;
         private GameObject distantGashProjectileYellow;
+        private GameObject distantGashProjectileOrange;
         private GameObject grenadeProjectile;
         private GameObject bodyPrefab;
         private CharacterBody characterBody;
@@ -36,6 +37,7 @@ namespace SS2.Survivors
             distantGashProjectile = AssetCollection.FindAsset<GameObject>("NemCommandoSwordBeamProjectile");
             distantGashProjectileBlue = AssetCollection.FindAsset<GameObject>("NemCommandoSwordBeamProjectileBlue");
             distantGashProjectileYellow = AssetCollection.FindAsset<GameObject>("NemCommandoSwordBeamProjectileYellow");
+            distantGashProjectileOrange = AssetCollection.FindAsset<GameObject>("NemCommandoSwordBeamProjectileOrange");
             bodyPrefab = AssetCollection.FindAsset<GameObject>("NemCommandoBody");
 
             characterBody = bodyPrefab.GetComponent<CharacterBody>();
@@ -47,9 +49,19 @@ namespace SS2.Survivors
 
             ModifyProjectiles();
             CreatePod();
-
+            
             //characterBody.preferredPodPrefab = nemesisPodPrefab;
             // https://tenor.com/view/larry-david-unsure-uncertain-cant-decide-undecided-gif-3529136
+        }
+
+        public override void ModifyContentPack(ContentPack contentPack)
+        {
+            base.ModifyContentPack(contentPack);
+            
+            foreach (var skinAssetCollection in AssetCollection.GetAssetsOfType<SkinAssetCollection>())
+            {
+                skinAssetCollection.Initialize(contentPack);
+            }
         }
 
         private void TakeDamageGouge(On.RoR2.HealthComponent.orig_TakeDamage orig, HealthComponent self, DamageInfo damageInfo)
@@ -134,6 +146,8 @@ namespace SS2.Survivors
             damageAPIComponent = distantGashProjectileBlue.AddComponent<DamageAPI.ModdedDamageTypeHolderComponent>();
             damageAPIComponent.Add(GougeDamageType);
             damageAPIComponent = distantGashProjectileYellow.AddComponent<DamageAPI.ModdedDamageTypeHolderComponent>();
+            damageAPIComponent.Add(GougeDamageType);
+            damageAPIComponent = distantGashProjectileOrange.AddComponent<DamageAPI.ModdedDamageTypeHolderComponent>();
             damageAPIComponent.Add(GougeDamageType);
 
             //var pie = grenadeProjectile.GetComponent<RoR2.Projectile.ProjectileImpactExplosion>();

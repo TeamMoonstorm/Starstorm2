@@ -5,6 +5,7 @@ using RoR2.Skills;
 using UnityEngine;
 using UnityEngine.Networking;
 using MSU;
+using SS2.Modules;
 
 namespace EntityStates.NemCommando
 {
@@ -34,10 +35,10 @@ namespace EntityStates.NemCommando
             }*/
 
             //red default
-            swingEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwingEffect", SS2Bundle.NemCommando);
-            hitEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoImpactSlashEffect", SS2Bundle.NemCommando);
+            swingEffectPrefab = SkinSpecificOverrides.GetSkinnedObject(gameObject, swingEffectPrefab);
+            hitEffectPrefab = SkinSpecificOverrides.GetSkinnedObject(gameObject, hitEffectPrefab);
 
-            //Yellow
+            /*//Yellow
             if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
             {
                 swingEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwingEffectYellow", SS2Bundle.NemCommando);
@@ -48,7 +49,7 @@ namespace EntityStates.NemCommando
             {
                 swingEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwingEffectBlue", SS2Bundle.NemCommando);
                 hitEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoImpactSlashEffectBlue", SS2Bundle.NemCommando);
-            }
+            }*/
 
             base.OnEnter();
 

@@ -3,6 +3,7 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using MSU;
+using SS2.Modules;
 
 namespace EntityStates.NemCommando
 {
@@ -33,6 +34,9 @@ namespace EntityStates.NemCommando
         private Transform modelTransform;
         private float duration;
         private string skinNameToken;
+        public GameObject tracerPrefabSkinned;
+        public GameObject muzzleFlashPrefabSkinned;
+        public GameObject hitSparkPrefabSkinned;
         
         private GameObject muzzleFlashEffect = Resources.Load<GameObject>("Prefabs/Effects/ImpactEffects/FusionCellExplosion");
         // ^ jesus wtf?
@@ -52,7 +56,11 @@ namespace EntityStates.NemCommando
             characterBody.SetAimTimer(2f);
             characterBody.outOfCombatStopwatch = 0f;
 
-            skinNameToken = modelTransform.GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
+            tracerPrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, tracerPrefab);
+            muzzleFlashPrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, muzzleFlashPrefab);
+            hitSparkPrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, hitSparkPrefab);
+            
+            /*skinNameToken = modelTransform.GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
 
             if (skinNameToken != "SS2_SKIN_NEMCOMMANDO_DEFAULT" && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
             {
@@ -77,7 +85,7 @@ namespace EntityStates.NemCommando
                 tracerPrefab = SS2Assets.LoadAsset<GameObject>("TracerNemCommandoShotgunRed", SS2Bundle.NemCommando);
                 muzzleFlashPrefab = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoRed", SS2Bundle.NemCommando);
                 hitSparkPrefab = SS2Assets.LoadAsset<GameObject>("HitsparkNemCommandoRed", SS2Bundle.NemCommando);
-            }
+            }*/
 
             FireBullet();
         }
@@ -87,7 +95,7 @@ namespace EntityStates.NemCommando
             Ray aimRay = GetAimRay();
             string muzzleName = "Muzzle";
 
-            EffectManager.SimpleMuzzleFlash(muzzleFlashPrefab, gameObject, muzzleName, false);
+            EffectManager.SimpleMuzzleFlash(muzzleFlashPrefabSkinned, gameObject, muzzleName, false);
             Util.PlaySound("NemmandoSubmissionFire", gameObject);
 
             if (modelAnimator.GetFloat("primaryPlaying") > 0.05) PlayCrossfade("Gesture, Override, LowerLeftArm", "FireGunSpecial", "Special.playbackRate", durationBetweenShots, durationBetweenShots / 2f);
@@ -109,9 +117,9 @@ namespace EntityStates.NemCommando
                     bulletCount = bulletCountPerShot,
                     damage = damageCoefficient * damageStat,
                     force = 0.5f * Commando.CommandoWeapon.FireBarrage.force,
-                    tracerEffectPrefab = tracerPrefab,
+                    tracerEffectPrefab = tracerPrefabSkinned,
                     muzzleName = muzzleName,
-                    hitEffectPrefab = hitSparkPrefab,
+                    hitEffectPrefab = hitSparkPrefabSkinned,
                     isCrit = RollCrit(),
                     radius = Commando.CommandoWeapon.FireBarrage.bulletRadius,
                     smartCollision = true,

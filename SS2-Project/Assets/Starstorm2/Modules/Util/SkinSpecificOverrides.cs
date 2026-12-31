@@ -4,18 +4,66 @@ using System.Collections.Generic;
 using System.Reflection;
 using MonoMod.RuntimeDetour;
 using MSU;
+using R2API.AddressReferencedAssets;
 using UnityEngine;
 using RoR2;
 using UnityEngine.AddressableAssets;
 using RoR2.Projectile;
 using RuneFoxMods.DynamicSkins;
 using UnityEngine.Networking;
+using Object = UnityEngine.Object;
 
 namespace SS2.Modules
 {
     // note for future starstormers .,., a lot of these effects can be done through r2api skinvfx but they appear to be broken atm so uhhh .,,.,. :soybrokenheart: ,.,
     public static class SkinSpecificOverrides
     {
+        public static Dictionary<SkinDef, SkinAssetCollection> skinReplacements = new();
+
+        public static void AddSkinReplacement(SkinAssetCollection skin)
+        {
+            SS2Log.Debug($"adding {skin.skinDef} tp dict`");
+            skinReplacements.TryAdd(skin.skinDef, skin);
+        }
+
+        public static GameObject GetSkinnedObject(GameObject bodyObject, GameObject baseObject)
+        {
+            SkinDef skinDef = SkinCatalog.FindCurrentSkinDefForBodyInstance(bodyObject);
+            SS2Log.Debug($"attempting to get skinned object for {baseObject} on {bodyObject} with skindef {skinDef.nameToken}");
+
+            if (!skinDef || !skinReplacements.TryGetValue(skinDef, out SkinAssetCollection skin))
+                return baseObject;
+            
+            SS2Log.Debug($"got skinasset collection {skin.colorName}");
+
+            foreach (var asset in skin.skinReplacements)
+            {
+                SS2Log.Debug($"base {asset.baseObject.Asset} replace {asset.skinObject.Asset}");
+            }
+
+            if (skin.objectReplacementsDict.TryGetValue(baseObject, out var skinnedObject))
+                return skinnedObject.Asset ? 
+                    skinnedObject.Asset : 
+                    skinnedObject.AsyncOperationHandle.WaitForCompletion();
+
+            return baseObject;
+        }
+        
+        public static GameObject GetSkinnedObject(GameObject bodyObject, string guid)
+        {
+            SkinDef skinDef = SkinCatalog.FindCurrentSkinDefForBodyInstance(bodyObject);
+
+            if (!skinDef || !skinReplacements.TryGetValue(skinDef, out SkinAssetCollection skin))
+                return Addressables.LoadAssetAsync<GameObject>(guid).WaitForCompletion();
+
+            if (skin.vanillaReplacementsDict.TryGetValue(guid, out var skinnedObject))
+                return skinnedObject.Asset ? 
+                    skinnedObject.Asset : 
+                    skinnedObject.AsyncOperationHandle.WaitForCompletion();
+
+            return Addressables.LoadAssetAsync<GameObject>(guid).WaitForCompletion();
+        }
+        
         //nemmando. ,.
         private static GameObject FMJRampingGhostRed;
         private static GameObject omniExplosionVFXFMJRed;
