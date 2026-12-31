@@ -14,7 +14,6 @@ namespace SS2
         // if unity wasnt chuddy this would be a dict ,.,. probably have to build it during runtime ,.,
         public List<SkinAssetCollectionEntry> skinOriginAssets;
         public SkinDef skinDef;
-        public AssetReferenceT<Object> baseObject;
         public string colorName;
     }
 
