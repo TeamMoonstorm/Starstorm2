@@ -56,23 +56,9 @@ namespace EntityStates.NemCommando
             if (!hasFired)
             {
                 hasFired = true;
-
-                //skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
-
+                
                 muzzleFlashSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, muzzleFlash);
                 projectilePrefabSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, projectilePrefab);
-
-                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO" || skinNameToken.Contains("BLUE"))
-                // {
-                //     muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoBlue", SS2Bundle.NemCommando);
-                //     projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileBlue", SS2Bundle.NemCommando);
-                // }
-                // //Yellow
-                // if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
-                // {
-                //     muzzleFlash = SS2Assets.LoadAsset<GameObject>("MuzzleflashNemCommandoYellow", SS2Bundle.NemCommando);
-                //     projectilePrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwordBeamProjectileYellow", SS2Bundle.NemCommando);
-                // }
 
                 EffectManager.SimpleMuzzleFlash(muzzleFlashSkinned, gameObject, muzzleString, false);
 

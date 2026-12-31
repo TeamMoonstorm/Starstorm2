@@ -34,22 +34,8 @@ namespace EntityStates.NemCommando
                 (skillLocator.secondary.skillDef as SS2ReloadSkillDef).SetDelayTimer(skillLocator.secondary, reloadDelay);
             }*/
 
-            //red default
             swingEffectPrefab = SkinSpecificOverrides.GetSkinnedObject(gameObject, swingEffectPrefab);
             hitEffectPrefab = SkinSpecificOverrides.GetSkinnedObject(gameObject, hitEffectPrefab);
-
-            /*//Yellow
-            if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
-            {
-                swingEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwingEffectYellow", SS2Bundle.NemCommando);
-                hitEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoImpactSlashEffectYellow", SS2Bundle.NemCommando);
-            }
-            //Blue
-            if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO" || skinNameToken.Contains("BLUE"))
-            {
-                swingEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoSwingEffectBlue", SS2Bundle.NemCommando);
-                hitEffectPrefab = SS2Assets.LoadAsset<GameObject>("NemCommandoImpactSlashEffectBlue", SS2Bundle.NemCommando);
-            }*/
 
             base.OnEnter();
 

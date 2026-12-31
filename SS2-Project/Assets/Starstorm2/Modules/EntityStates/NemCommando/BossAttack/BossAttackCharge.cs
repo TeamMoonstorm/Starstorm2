@@ -49,25 +49,6 @@ namespace EntityStates.Nemmando
                 Transform chargeTransform = childLocator.FindChild(childName);
 
                 chargeEffectSkinned = SkinSpecificOverrides.GetSkinnedObject(gameObject, chargeEffect);
-                /*skinNameToken = GetModelTransform().GetComponentInChildren<ModelSkinController>().skins[characterBody.skinIndex].nameToken;
-
-                if (skinNameToken != "SS2_SKIN_NEMCOMMANDO_DEFAULT" && skinNameToken != "SS2_SKIN_NEMCOMMANDO_GRANDMASTERY")
-                {
-                    //Yellow
-                    if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_MASTERY" || skinNameToken.Contains("YELLOW"))
-                    {
-                        chargeEffect = SS2Assets.LoadAsset<GameObject>("DecisiveStrikeChargeYellow", SS2Bundle.NemCommando);
-                    }
-                    //Blue
-                    if (skinNameToken == "SS2_SKIN_NEMCOMMANDO_COMMANDO" || skinNameToken.Contains("BLUE"))
-                    {
-                        chargeEffect = SS2Assets.LoadAsset<GameObject>("DecisiveStrikeChargeBlue", SS2Bundle.NemCommando);
-                    }
-                }
-                //Red
-                else
-                {
-                }*/
 
                 chargeEffectInstance = Object.Instantiate(chargeEffectSkinned, chargeTransform);
                 //I hate this code but it just works

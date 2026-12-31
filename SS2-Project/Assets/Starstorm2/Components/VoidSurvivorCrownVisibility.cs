@@ -37,7 +37,7 @@ namespace Starstorm2.Components
         public void Update()
         {
             //why didnt hopoo games think of adding an event when you go evil mode ,..
-            crownMesh.enabled = voidSurvivorController.AsValidOrNull()?.isCorrupted == true;
+            crownMesh.gameObject.SetActive(voidSurvivorController.AsValidOrNull()?.isCorrupted == true);
         }
     }
 }
