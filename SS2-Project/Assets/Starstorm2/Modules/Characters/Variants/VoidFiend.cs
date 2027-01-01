@@ -58,6 +58,7 @@ namespace SS2.Survivors
 
         public override void ModifyContentPack(ContentPack contentPack)
         {
+            contentPack.AddContentFromAssetCollection(assetCollection);
         }
     }
 }
