@@ -17,6 +17,7 @@ namespace SS2.Items
         {
             RecalculateStatsAPI.GetStatCoefficients += RecalculateStatsAPI_GetStatCoefficients;
         }
+        private const float _newMass = 1050f;
 
         private void RecalculateStatsAPI_GetStatCoefficients(CharacterBody sender, RecalculateStatsAPI.StatHookEventArgs args)
         {
@@ -25,6 +26,8 @@ namespace SS2.Items
                 args.healthMultAdd += 12;
                 args.damageMultAdd += 0.75f;
                 args.regenMultAdd = 0;
+                if (sender.characterMotor) sender.characterMotor.mass = _newMass;
+                if (sender.rigidbody) sender.rigidbody.mass = _newMass;
             }
         }
 

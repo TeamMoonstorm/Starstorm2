@@ -59,6 +59,11 @@ namespace EntityStates.CloneDrone
 
             foreach (Collider c in list)
             {
+                if (c == null || c.transform == null || c.transform.parent == null)
+                {
+                    continue;
+                }
+
                 GameObject obj = c.transform.parent.gameObject;
                 objectList.Add(obj);
             }
@@ -114,6 +119,11 @@ namespace EntityStates.CloneDrone
 
         private void Clone()
         {
+            if (gpc == null || gpc.pickup == null || gpc.pickup.isTempItem)
+            {
+                return;
+            }
+
             CloneDroneCook nextState = new CloneDroneCook();
             nextState.target = gpc.gameObject;
             outer.SetNextState(nextState); 
