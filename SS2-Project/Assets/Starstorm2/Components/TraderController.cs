@@ -127,7 +127,7 @@ namespace SS2.Components
             {
                 ItemIndex itemIndex = inventory.itemAcquisitionOrder[i];
                 PickupIndex pickupIndex = PickupCatalog.FindPickupIndex(itemIndex);
-                if (pickupIndex != PickupIndex.none && itemValues.ContainsKey(pickupIndex))
+                if (pickupIndex != PickupIndex.none && itemValues.ContainsKey(pickupIndex) && inventory.GetItemCountPermanent(itemIndex) > 0)
                 {
                     list.Add(new PickupPickerController.Option
                     {
@@ -147,10 +147,15 @@ namespace SS2.Components
             if (pickupDef != null && interactor)
             {
                 CharacterBody interactorBody = interactor.GetComponent<CharacterBody>();
-                if (interactorBody && interactorBody.inventory)
+                if (interactorBody && interactorBody.inventory && interactorBody.inventory.GetItemCountPermanent(pickupDef.itemIndex) > 0)
                 {
-                    interactorBody.inventory.RemoveItem(pickupDef.itemIndex, 1);
+                    interactorBody.inventory.RemoveItemPermanent(pickupDef.itemIndex, 1);
                     ScrapperController.CreateItemTakenOrb(interactorBody.corePosition, gameObject, pickupDef.itemIndex); // remove later
+                }
+                else if (esm)
+                {
+                    esm.SetNextState(new WaitToBeginTrade());
+                    return;
                 }
             }
             PickupIndex[] potentialRewards = null;

@@ -9,8 +9,8 @@ namespace SS2.Interactables
     {
         public override SS2AssetRequest<InteractableAssetCollection> AssetRequest => SS2Assets.LoadAssetAsync<InteractableAssetCollection>("acLunarGambler", SS2Bundle.Interactables);
 
-        public static Vector3 position = new Vector3(-101f, -25.4f, -49.3f); // placement sucks. temp
-        public static Vector3 rotation = new Vector3 (0, -90f, 0);
+        public static Vector3 position = new (-133.3f, -25.2f, -22f); // placement not as sucky?
+        public static Vector3 rotation = Vector3.zero;
 
         static Material FUCK;
         public override void Initialize()
